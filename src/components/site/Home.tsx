@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RegisterPanel } from "./RegisterPanel";
 import { guidelines, type GuidelineBlock } from "./guidelines";
@@ -50,22 +51,22 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <a href="#top" className="flex shrink-0 items-center gap-2">
+        <Link to="/" className="flex shrink-0 items-center gap-2">
           <img src={images.logo} alt="Cerebrexia Logo" className="h-9 w-9 object-contain" />
           <span className="font-display text-sm font-bold tracking-widest">CEREBREXIA</span>
-        </a>
-        <nav className="hidden gap-7 md:flex">
+        </Link>
+        <nav className="hidden gap-6 lg:flex">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className="text-sm text-muted-foreground transition-colors hover:text-primary">{n.label}</a>
           ))}
         </nav>
-        <a href="#register" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow">Register</a>
+        <Link to="/register" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow">Register</Link>
       </div>
     </header>
   );
 }
 
-function Hero() {
+export function Hero() {
   return (
     <section id="top" className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 text-center">
       <img src={images.heroPoster} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-40" />
@@ -83,7 +84,7 @@ function Hero() {
   );
 }
 
-function Lore() {
+export function Lore() {
   return (
     <section id="lore" className="mx-auto max-w-6xl px-5 py-28">
       <div className="grid items-center gap-14 md:grid-cols-2">
@@ -106,7 +107,7 @@ function Lore() {
   );
 }
 
-function Access() {
+export function Access() {
   const cards = [
     { tag: "70+ Competitions", sub: "All courts", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", href: "#events" },
     { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with default 9+1 group savings (1 free per 10 people) at checkout.", cta: "Basic Registration (BR) →", href: "#faq" },
@@ -163,7 +164,7 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
   return <span ref={ref}>{n}{suffix}</span>;
 }
 
-function Stats() {
+export function Stats() {
   return (
     <section className="border-y border-border bg-card/50 px-5 py-24 text-center">
       <Eyebrow>Unleashing The Fire Within</Eyebrow>
@@ -180,7 +181,7 @@ function Stats() {
   );
 }
 
-function Cases() {
+export function Cases() {
   const [filter, setFilter] = useState<EventFilter>("All Cases");
   const numbered = events.map((e, i) => ({ ...e, n: i + 1 }));
   const shown = filter === "All Cases" ? numbered : numbered.filter((e) => e.cat === filter);
@@ -216,7 +217,7 @@ function Cases() {
       {filter === "Basic Registration (BR)" ? (
         <p className="mx-auto mt-12 max-w-xl rounded-2xl border border-border bg-card p-8 text-center leading-relaxed text-muted-foreground">
           Basic Registration (BR) is your pass to the pronites — Opening Night, Star Night and Pro Night — not an event slot.{" "}
-          <a href="#register" className="font-semibold text-primary">See Basic Registration (BR) →</a>
+          <Link to="/register" className="font-semibold text-primary">See Basic Registration (BR) →</Link>
         </p>
       ) : (
         <>
@@ -240,7 +241,7 @@ function Cases() {
                   <h3 className="font-display text-lg leading-snug font-bold">{e.emoji} {e.title}</h3>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <button type="button" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="rounded-full border border-border px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition hover:border-primary hover:text-primary">Guidelines</button>
-                    <a href="#register" className="rounded-full bg-primary px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-foreground transition hover:bg-primary-glow">Sign in to register</a>
+                    <Link to="/register" className="rounded-full bg-primary px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-foreground transition hover:bg-primary-glow">Sign in to register</Link>
                   </div>
                 </div>
               </article>
@@ -296,7 +297,7 @@ function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; 
   );
 }
 
-function Gallery() {
+export function Gallery() {
   const [paused, setPaused] = useState(false);
   const Row = ({ imgs, reverse }: { imgs: string[]; reverse?: boolean }) => (
     <div className="overflow-hidden">
@@ -326,7 +327,7 @@ function Gallery() {
   );
 }
 
-function Sponsors() {
+export function Sponsors() {
   return (
     <section className="mx-auto grid max-w-6xl gap-8 px-5 py-24 md:grid-cols-2">
       <Reveal className="rounded-3xl border border-border bg-card p-8 text-center">
@@ -346,7 +347,7 @@ function Sponsors() {
   );
 }
 
-function Faq() {
+export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="mx-auto max-w-4xl px-5 py-24">
@@ -371,7 +372,7 @@ function Faq() {
   );
 }
 
-function Closing() {
+export function Closing() {
   return (
     <section className="relative overflow-hidden px-5 py-28 text-center">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--accent),transparent_70%)]" />
@@ -379,30 +380,36 @@ function Closing() {
         <Eyebrow>IGIMS's Biggest Annual Fest</Eyebrow>
         <h2 className="text-gold mt-4 font-display text-[11vw] font-black sm:text-7xl">CEREBREXIA'26</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Four days. Six courts of competition. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
-        <a href="#register" className="glow mt-10 inline-block rounded-full bg-primary px-8 py-4 font-display text-sm font-bold tracking-widest text-primary-foreground transition hover:bg-primary-glow">REGISTER NOW</a>
+        <Link to="/register" className="glow mt-10 inline-block rounded-full bg-primary px-8 py-4 font-display text-sm font-bold tracking-widest text-primary-foreground transition hover:bg-primary-glow">REGISTER NOW</Link>
       </div>
     </section>
   );
 }
 
-export function Home() {
+export function SiteLayout({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      <Loader />
+      {loader && <Loader />}
       <Header />
-      <main>
-        <Hero /><Lore /><About /><Access /><Stats /><Cases /><Pronites /><Accommodation /><Gallery /><Sponsors /><Faq /><Contact /><Policies /><Closing />
-      </main>
+      <main className={loader ? "" : "pt-16"}>{children}</main>
       <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
-        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <a href="#policies" className="text-primary">Policies</a>
+        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <Link to="/policies" className="text-primary">Policies</Link>
       </footer>
     </div>
   );
 }
 
+export function Home() {
+  return (
+    <SiteLayout loader>
+      <Hero /><Lore /><Stats /><Sponsors /><Closing />
+    </SiteLayout>
+  );
+}
+
 const card = "rounded-3xl border border-border bg-card p-7";
 
-function About() {
+export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal>
@@ -441,7 +448,7 @@ function About() {
   );
 }
 
-function Pronites() {
+export function Pronites() {
   return (
     <section id="pronites" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal className="text-center">
@@ -466,7 +473,7 @@ function Pronites() {
   );
 }
 
-function Accommodation() {
+export function Accommodation() {
   return (
     <section id="accommodation" className="mx-auto max-w-6xl px-5 py-24">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
@@ -507,7 +514,7 @@ function Accommodation() {
   );
 }
 
-function Contact() {
+export function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal className="text-center">
@@ -535,7 +542,7 @@ function Contact() {
   );
 }
 
-function Policies() {
+export function Policies() {
   const [tab, setTab] = useState<string>(policies[0].id);
   const active = policies.find((p) => p.id === tab) ?? policies[0];
   return (

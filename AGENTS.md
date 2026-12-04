@@ -33,3 +33,4 @@ use the editor.
 - Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
 - Images are hotlinked from cerebrexiaigims.com — the site is a copy of the original and reuses its media.
 - Registration: Google sign-in (Lovable broker) + public.profiles (college, location, mobile) edited in src/components/site/RegisterPanel.tsx — one place owns sign-up and details.
+- Each section is its own page (src/routes/<page>.tsx wrapping a Home.tsx section in SiteLayout); the homepage keeps only hero, lore, stats, sponsors, closing — user asked for separate pages.

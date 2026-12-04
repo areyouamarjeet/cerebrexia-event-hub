@@ -1,0 +1,17 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteLayout, Contact } from "../components/site/Home";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact | Cerebrexia'26" },
+      { name: "description", content: "Contact — Cerebrexia'26, IGIMS Patna, December 18–20, 2026." },
+      { property: "og:title", content: "Contact | Cerebrexia'26" },
+    ],
+  }),
+  component: () => (
+    <SiteLayout>
+      <Contact />
+    </SiteLayout>
+  ),
+});
