@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { faqs, galleryRowA, galleryRowB, images, stats } from "./content";
+import { eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
 const nav = [
   { id: "lore", label: "Lore" },
@@ -174,25 +174,73 @@ function Stats() {
   );
 }
 
-function Courts() {
+function Cases() {
+  const [filter, setFilter] = useState<EventFilter>("All Cases");
+  const numbered = events.map((e, i) => ({ ...e, n: i + 1 }));
+  const shown = filter === "All Cases" ? numbered : numbered.filter((e) => e.cat === filter);
+
   return (
-    <section id="events" className="mx-auto max-w-6xl px-5 py-28 text-center">
-      <Reveal>
-        <Eyebrow>Pick Your Court</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">ONE FEST. SIX COURTS.</h2>
+    <section id="events" className="mx-auto max-w-6xl px-5 py-28">
+      <Reveal className="text-center">
+        <Eyebrow>70+ Events on File</Eyebrow>
+        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR CASE</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Register for multiple events freely. Fill in your candidate details once, and claim spots across any case with single-click ease.</p>
       </Reveal>
-      <Reveal className="mt-14">
-        <div className="group relative overflow-hidden rounded-3xl border border-border">
-          <img src={images.eventsPoster} alt="Cerebrexia events" loading="lazy" className="aspect-[16/8] w-full object-cover transition duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-linear-to-t from-overlay via-overlay/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-8 text-left sm:p-12">
-            <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">70+ Events</span>
-            <h3 className="mt-4 font-display text-3xl font-bold sm:text-5xl">EVENTS</h3>
-            <p className="mt-2 max-w-lg text-foreground/80">Academic, literary, cultural, art, sports and informal — the main arena awaits.</p>
-            <a href="#register" className="mt-6 inline-block rounded-full border border-primary px-6 py-3 font-display text-sm font-bold tracking-widest text-primary transition hover:bg-primary hover:text-primary-foreground">ENTER THE ARENA</a>
+
+      <div className="mt-10 flex flex-wrap justify-center gap-2">
+        {eventFilters.map((f) => {
+          const active = filter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(f)}
+              className={`rounded-full border px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition ${
+                active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+              }`}
+            >
+              {f}
+            </button>
+          );
+        })}
+      </div>
+
+      {filter === "Basic Registration (BR)" ? (
+        <p className="mx-auto mt-12 max-w-xl rounded-2xl border border-border bg-card p-8 text-center leading-relaxed text-muted-foreground">
+          Basic Registration (BR) is your pass to the pronites — Opening Night, Star Night and Pro Night — not an event slot.{" "}
+          <a href="#register" className="font-semibold text-primary">See Basic Registration (BR) →</a>
+        </p>
+      ) : (
+        <>
+          <p className="mt-10 text-center text-xs tracking-[0.3em] text-muted-foreground uppercase">
+            {shown.length} of {events.length} cases listed
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((e) => (
+              <article key={e.title} className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary/60">
+                <div className="relative overflow-hidden">
+                  <img src={e.img} alt={e.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-overlay via-overlay/25 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full bg-background/75 px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.2em] text-primary backdrop-blur-sm">
+                    Nº {String(e.n).padStart(2, "0")}/{events.length}
+                  </span>
+                  <span className="absolute right-3 top-3 rounded-full border border-primary/40 bg-overlay/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-foreground/90 uppercase backdrop-blur-sm">
+                    {e.cat}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display text-lg leading-snug font-bold">{e.emoji} {e.title}</h3>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <a href="#faq" className="rounded-full border border-border px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition hover:border-primary hover:text-primary">Guidelines</a>
+                    <a href="#register" className="rounded-full bg-primary px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-foreground transition hover:bg-primary-glow">Sign in to register</a>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </Reveal>
+        </>
+      )}
     </section>
   );
 }
@@ -292,7 +340,7 @@ export function Home() {
       <Loader />
       <Header />
       <main>
-        <Hero /><Lore /><Access /><Stats /><Courts /><Gallery /><Sponsors /><Faq /><Closing />
+        <Hero /><Lore /><Access /><Stats /><Cases /><Gallery /><Sponsors /><Faq /><Closing />
       </main>
       <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
         © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026
