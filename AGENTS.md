@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
+- Images are hotlinked from cerebrexiaigims.com — the site is a copy of the original and reuses its media.
