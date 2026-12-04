@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { RegisterPanel } from "./RegisterPanel";
 import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
 const nav = [
@@ -116,6 +117,7 @@ function Access() {
         <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR ACCESS</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Compete across 70+ sports and cultural events, or secure access to star pronites with Basic Registration (BR).</p>
       </Reveal>
+      <RegisterPanel />
       <div className="mt-14 grid gap-6 text-left md:grid-cols-2">
         {cards.map((c) => (
           <Reveal key={c.title}>

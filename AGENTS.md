@@ -32,3 +32,4 @@ use the editor.
 ## Site structure
 - Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
 - Images are hotlinked from cerebrexiaigims.com — the site is a copy of the original and reuses its media.
+- Registration: Google sign-in (Lovable broker) + public.profiles (college, location, mobile) edited in src/components/site/RegisterPanel.tsx — one place owns sign-up and details.
