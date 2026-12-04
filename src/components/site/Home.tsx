@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RegisterPanel } from "./RegisterPanel";
+import { guidelines, type GuidelineBlock } from "./guidelines";
 import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
 const nav = [
@@ -183,6 +184,7 @@ function Cases() {
   const [filter, setFilter] = useState<EventFilter>("All Cases");
   const numbered = events.map((e, i) => ({ ...e, n: i + 1 }));
   const shown = filter === "All Cases" ? numbered : numbered.filter((e) => e.cat === filter);
+  const [open, setOpen] = useState<(typeof events)[number] | null>(null);
 
   return (
     <section id="events" className="mx-auto max-w-6xl px-5 py-28">
@@ -237,7 +239,7 @@ function Cases() {
                 <div className="p-5">
                   <h3 className="font-display text-lg leading-snug font-bold">{e.emoji} {e.title}</h3>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <a href="#faq" className="rounded-full border border-border px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition hover:border-primary hover:text-primary">Guidelines</a>
+                    <button type="button" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="rounded-full border border-border px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition hover:border-primary hover:text-primary">Guidelines</button>
                     <a href="#register" className="rounded-full bg-primary px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-foreground transition hover:bg-primary-glow">Sign in to register</a>
                   </div>
                 </div>
@@ -246,7 +248,51 @@ function Cases() {
           </div>
         </>
       )}
+      {open && <GuidelinesDialog event={open} onClose={() => setOpen(null)} />}
     </section>
+  );
+}
+
+function Block({ b }: { b: GuidelineBlock }) {
+  switch (b.type) {
+    case "h":
+      return <h4 className="mt-6 mb-2 text-xs font-bold tracking-[0.2em] text-primary uppercase">{b.text}</h4>;
+    case "tag":
+      return <p className="mt-5 rounded-r-xl border-l-2 border-primary bg-primary/10 px-4 py-3 text-sm font-semibold">{b.text}</p>;
+    case "ul":
+    case "ol": {
+      const L = b.type;
+      return <L className={`mb-2 space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground ${L === "ol" ? "list-decimal" : "list-disc"}`}>{b.items.map((t, i) => <li key={i}>{t}</li>)}</L>;
+    }
+    default:
+      return <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{b.text}</p>;
+  }
+}
+
+function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; onClose: () => void }) {
+  const g = guidelines[event.title];
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (k: KeyboardEvent) => k.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-overlay/80 p-4 backdrop-blur-sm" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={`${event.title} guidelines`} className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-primary/40 bg-card" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-4 border-b border-border p-5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold tracking-[0.25em] text-muted-foreground uppercase">{event.cat} · Guidelines</p>
+            <h3 className="mt-1 font-display text-xl font-bold">{event.emoji} {event.title}</h3>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 rounded-full border border-border px-3 py-1 text-lg leading-none hover:border-primary hover:text-primary">×</button>
+        </div>
+        <div className="overflow-y-auto p-5">
+          {g ? g.blocks.map((b, i) => <Block key={i} b={b} />) : <p className="text-sm text-muted-foreground">Guidelines for this event will be announced soon.</p>}
+        </div>
+      </div>
+    </div>
   );
 }
 
