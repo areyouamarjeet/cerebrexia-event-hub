@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
+import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
 const nav = [
-  { id: "lore", label: "Lore" },
+  { id: "about", label: "About" },
   { id: "register", label: "Register" },
   { id: "events", label: "Events" },
+  { id: "pronites", label: "Pronites" },
+  { id: "accommodation", label: "Stay" },
   { id: "gallery", label: "Gallery" },
   { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
 ];
 
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -340,11 +343,177 @@ export function Home() {
       <Loader />
       <Header />
       <main>
-        <Hero /><Lore /><Access /><Stats /><Cases /><Gallery /><Sponsors /><Faq /><Closing />
+        <Hero /><Lore /><About /><Access /><Stats /><Cases /><Pronites /><Accommodation /><Gallery /><Sponsors /><Faq /><Contact /><Policies /><Closing />
       </main>
       <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
-        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026
+        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <a href="#policies" className="text-primary">Policies</a>
       </footer>
     </div>
+  );
+}
+
+const card = "rounded-3xl border border-border bg-card p-7";
+
+function About() {
+  return (
+    <section id="about" className="mx-auto max-w-6xl px-5 py-24">
+      <Reveal>
+        <Eyebrow>The Host Campus</Eyebrow>
+        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">WHERE MEDICINE MEETS CULTURE</h2>
+        <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{about.intro}</p>
+        <p className="mt-4 font-display text-primary">A journey of talent, knowledge, creativity and celebration.</p>
+      </Reveal>
+      <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <Reveal className={card}>
+          <h3 className="font-display text-xl font-bold">INSTITUTE AT A GLANCE</h3>
+          <p className="text-sm text-muted-foreground">Indira Gandhi Institute of Medical Sciences (IGIMS), Patna</p>
+          <dl className="mt-6 grid grid-cols-2 gap-5">
+            {about.facts.map((f) => (
+              <div key={f.label} className="min-w-0">
+                <dt className="text-[11px] tracking-[0.2em] text-muted-foreground uppercase">{f.label}</dt>
+                <dd className="mt-1 font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="https://igims.org" target="_blank" rel="noreferrer" className="mt-6 inline-block font-semibold text-primary">Visit IGIMS.org ↗</a>
+        </Reveal>
+        <Reveal className={card}>
+          <Eyebrow>Director's Message</Eyebrow>
+          <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5">
+            <img src={about.directorPhoto} alt="Prof. (Dr.) Bindey Kumar, Director, IGIMS Patna" loading="lazy" className="h-28 w-24 rounded-xl border border-primary object-cover object-top" />
+            <div className="min-w-0">
+              <p className="text-sm leading-relaxed text-muted-foreground">"{about.message}"</p>
+              <p className="mt-4 font-semibold">Prof. (Dr.) Bindey Kumar</p>
+              <p className="text-sm text-primary">Director, IGIMS Patna</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Pronites() {
+  return (
+    <section id="pronites" className="mx-auto max-w-6xl px-5 py-24">
+      <Reveal className="text-center">
+        <Eyebrow>The Headline Evenings</Eyebrow>
+        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">PRONITES</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Three nights, one growing crescendo. Included with Basic Registration (BR) — artist names to be announced.</p>
+      </Reveal>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {pronites.map((n) => (
+          <Reveal key={n.tag} className="overflow-hidden rounded-3xl border border-border bg-card">
+            <img src={n.img} alt={n.tag} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <div className="p-6">
+              <p className="text-[11px] tracking-[0.25em] text-primary uppercase">{n.day} · {n.date}</p>
+              <h3 className="mt-2 font-display text-2xl font-bold">{n.tag}</h3>
+              <p className="text-sm font-semibold text-muted-foreground">{n.title} — {n.act}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{n.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Accommodation() {
+  return (
+    <section id="accommodation" className="mx-auto max-w-6xl px-5 py-24">
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <Reveal>
+          <Eyebrow>Staying on Campus · 17 to 20 Dec</Eyebrow>
+          <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
+          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '26, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹150/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
+        </Reveal>
+        <Reveal className="glow rounded-2xl border border-primary/40 bg-card px-7 py-5">
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>
+          <p className="font-display text-3xl font-bold">₹150 <span className="font-sans text-sm text-muted-foreground">/ day</span></p>
+        </Reveal>
+      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {([["Boys Hostel Rooms", accommodation.boys], ["Girls Lodgings", accommodation.girls]] as const).map(([t, list]) => (
+          <Reveal key={t} className={card}>
+            <h3 className="font-display text-xl font-bold text-primary">{t}</h3>
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{list.map((i) => <li key={i}>✦ {i}</li>)}</ul>
+          </Reveal>
+        ))}
+      </div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <Reveal className={card}>
+          <h3 className="font-display text-xl font-bold">HOSTEL RULES</h3>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{accommodation.rules.map((i) => <li key={i}>• {i}</li>)}</ul>
+        </Reveal>
+        <Reveal className={card}>
+          <h3 className="font-display text-xl font-bold">NEED HELP?</h3>
+          <p className="mt-2 text-sm text-muted-foreground">Reach out to the accommodation team using the contact numbers below.</p>
+          <ul className="mt-4 space-y-3">
+            {accommodation.contacts.map((c) => (
+              <li key={c.phone} className="flex justify-between gap-4 text-sm"><span>{c.name}</span><a href={`tel:+91${c.phone}`} className="font-semibold text-primary">+91 {c.phone}</a></li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
+      <Reveal className="text-center">
+        <Eyebrow>Referral Desk</Eyebrow>
+        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">GET IN TOUCH</h2>
+      </Reveal>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <Reveal className={card}>
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Email</p>
+          <a href={`mailto:${contact.email}`} className="mt-2 block break-all font-semibold">{contact.email}</a>
+        </Reveal>
+        <Reveal className={card}>
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">WhatsApp Support</p>
+          {contact.whatsapp.map((w) => (
+            <a key={w.phone} href={`https://wa.me/${w.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="mt-2 block font-semibold">{w.name}: {w.phone}</a>
+          ))}
+        </Reveal>
+        <Reveal className={card}>
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Venue</p>
+          <p className="mt-2 font-semibold">{contact.address}</p>
+          <a href="https://instagram.com/igimsfest" target="_blank" rel="noreferrer" className="mt-2 block text-sm text-primary">Instagram {contact.instagram}</a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Policies() {
+  const [tab, setTab] = useState<string>(policies[0].id);
+  const active = policies.find((p) => p.id === tab) ?? policies[0];
+  return (
+    <section id="policies" className="mx-auto max-w-5xl px-5 py-24">
+      <Reveal className="text-center">
+        <Eyebrow>Official Institutional Compliance</Eyebrow>
+        <h2 className="text-gold mt-4 font-display text-3xl font-bold sm:text-5xl">POLICIES & COMPLIANCE</h2>
+      </Reveal>
+      <div className="mt-10 flex flex-wrap justify-center gap-2">
+        {policies.map((p) => (
+          <button key={p.id} type="button" aria-pressed={tab === p.id} onClick={() => setTab(p.id)} className={`rounded-full border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition ${tab === p.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}>{p.title}</button>
+        ))}
+      </div>
+      <div className={`${card} mt-8`}>
+        <p className="text-[11px] tracking-[0.2em] text-primary uppercase">{active.tag} · Effective October 2026</p>
+        <h3 className="mt-2 font-display text-2xl font-bold">{active.title}</h3>
+        <ol className="mt-6 space-y-5">
+          {active.points.map(([h, t], i) => (
+            <li key={h}>
+              <h4 className="font-semibold">{i + 1}. {h}</h4>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 text-xs text-muted-foreground">Payments secured by Razorpay Software Pvt. Ltd. · Queries: {contact.email}</p>
+      </div>
+    </section>
   );
 }

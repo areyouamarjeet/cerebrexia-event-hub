@@ -98,3 +98,93 @@ export const faqs = [
   { q: "Is accommodation available?", a: "A confirmed Delegate Registration makes the user eligible to apply for accommodation. Accommodation is separately charged, subject to availability and not guaranteed." },
   { q: "Are Pronites included with Basic Registration (BR)?", a: "Opening Night, Star Night and Pro Night are included with Basic Registration (BR). Event-only registration covers only the selected competitions or workshops and does not automatically include Pronite admission. Entry requires an active personal QR credential and valid identity card and remains subject to security checks and venue capacity." },
 ];
+
+export const about = {
+  directorPhoto: `${A}/assets/director_photo-BivuYAuU.webp`,
+  campusImage: `${A}/assets/campus_blueprint-Cf2SMJd9.webp`,
+  intro:
+    "CEREBREXIA is the annual socio-cultural and academic festival of the Indira Gandhi Institute of Medical Sciences, Patna — an autonomous institute of the Government of Bihar founded in 1983 and spread across a 131-acre campus at Sheikhpura. Since its first formal edition in 2017, the fest has brought together medical and non-medical students through academics, culture, sport and creative competition.",
+  message:
+    "It is a matter of great pride and privilege to welcome you all to Cerebrexia '26. Over the years, this festival has grown into a symbol of our vibrant campus life, blending rigorous academics with extraordinary cultural and sports talents. I invite every student to participate, explore their potential, and make memories that will last a lifetime.",
+  facts: [
+    { label: "Established", value: "19 November 1983" },
+    { label: "Campus", value: "131 acres, Sheikhpura, Patna" },
+    { label: "Hospital", value: "≈1,070 beds" },
+    { label: "MBBS Seats", value: "150 per year" },
+    { label: "Governance", value: "Autonomous — Government of Bihar" },
+    { label: "Fest Dates", value: "December 18–20, 2026" },
+  ],
+};
+
+export const pronites = [
+  { tag: "Opening Night", day: "Day 1", date: "December 18, 2026", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
+  { tag: "Star Night", day: "Day 2", date: "December 19, 2026", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
+  { tag: "Pro Night", day: "Day 3", date: "December 20, 2026", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
+];
+
+export const accommodation = {
+  boys: ["24×7 security and CCTV-monitored hostel premises", "Purified drinking water", "Attached/nearby washrooms with regular housekeeping", "Common area for relaxation & interaction", "High-speed Wi-Fi access", "Medical support available on campus", "Healthy and hygienic meals at the designated mess/dining area. Meal timings shared upon arrival."],
+  girls: ["Safe, clean, and furnished rooms", "24×7 female security personnel & CCTV surveillance", "Purified drinking water", "Well-maintained washrooms with daily housekeeping", "High-speed Wi-Fi access", "On-campus medical support available round the clock", "Vegetarian and non-vegetarian meals in the designated mess area. Meal schedule provided during registration."],
+  rules: ["A BR is mandatory for accommodation; no accommodation will be provided without availing Basic Registration.", "All residents must carry their college ID card or Aadhaar card at all times.", "Maintain hostel decorum and cleanliness.", "No late-night entry/exit without prior permission.", "Participants are responsible for their personal belongings."],
+  contacts: [
+    { name: "Ankit Kumar", phone: "8405060345" },
+    { name: "Mritunjay", phone: "7903660938" },
+    { name: "Swati Singh", phone: "6200337540" },
+  ],
+};
+
+export const contact = {
+  email: "cerebrexia26igims@gmail.com",
+  whatsapp: [
+    { name: "Divyansh", phone: "+91 82717 91542" },
+    { name: "Veer", phone: "+91 91281 87476" },
+  ],
+  address: "IGIMS, Sheikhpura, Patna – 800014",
+  instagram: "@igimsfest",
+};
+
+export const policies = [
+  {
+    id: "terms", title: "Terms & Conditions", tag: "Legal Agreement",
+    points: [
+      ["Introduction & Scope", "By creating an account, registering for events, or making payment on this portal, you agree to comply with and be bound by these terms. If you disagree with any part of these terms, please do not use this portal or register for the festival."],
+      ["Delegate Eligibility & Identity", "Participation is open to bonafide undergraduate and postgraduate students from recognized colleges, universities, and medical institutes. Carry your original College ID and a valid Government photo ID (Aadhaar, Driving Licence or Passport) at all times. Fraudulent credentials result in immediate disqualification and forfeiture of fees."],
+      ["Basic Registration (BR) & Access", "Basic Registration (BR) (₹2,000) confers a personal, non-transferable licence to enter the festival grounds and attend the Pronites. The digital QR credential cannot be transferred, resold, or exchanged. Wristbands must remain intact for the festival's duration."],
+      ["Campus Discipline", "Alcohol, narcotics, contraband or weapons are strictly forbidden. Ragging, altercations, harassment, vandalism or unauthorized entry into hospital areas lead to police reporting and expulsion. The committee and campus security may refuse entry or evict anyone violating safety protocols."],
+      ["Event Rules & Jury", "Rules for all 70+ events are in the official rulebooks. Decisions of judges, coordinators and juries are final. No appeals are entertained once results are declared."],
+      ["Media Consent", "Participants grant IGIMS and the Cerebrexia organizing body a non-exclusive, royalty-free licence to photograph, film and broadcast their performances and likeness on official channels."],
+      ["Limitation of Liability", "Participants are responsible for their belongings. IGIMS and the festival committee bear no liability for personal losses, theft, accidental injuries, or delays from unforeseen weather or civic emergencies."],
+      ["Governing Law", "These terms are governed by the laws of India, with jurisdiction in Patna, Bihar."],
+    ],
+  },
+  {
+    id: "privacy", title: "Privacy Policy", tag: "Data Protection",
+    points: [
+      ["Our Commitment", "The Cerebrexia '26 Organising Committee at IGIMS respects your privacy. This policy details what we collect, how we store it, and how we protect it."],
+      ["Information We Collect", "Identity and contact data, institutional data, event selections, sign-in data and payment identifiers — only what is needed to register you and issue credentials."],
+      ["Payment Security", "We do NOT store or process your banking passwords, card CVVs, or UPI PINs. Payments are handled by Razorpay Software Private Limited."],
+      ["How We Use It", "To generate QR festival credentials, enrol you in events, send schedule changes, alerts, winner notices and receipts, and verify hostel rosters and security checkpoints."],
+      ["Zero Data-Selling", "We never sell your data. It is shared only with authorized IGIMS Fest Committee members, campus security, and authorities when required by law."],
+      ["Grievances", "For privacy questions or corrections, write to cerebrexia26igims@gmail.com."],
+    ],
+  },
+  {
+    id: "refunds", title: "Refund & Cancellation", tag: "Payments & Refunds",
+    points: [
+      ["Summary", "All festival registration fees and accommodation charges are non-refundable once payment is completed. Accidental duplicate deductions are reversed automatically within 5 to 7 business days."],
+      ["Duplicate Payments", "Razorpay's automated reconciliation typically detects duplicate charges and refunds the excess within 5 to 7 business days."],
+      ["Reporting a Discrepancy", "If you were debited but your status isn't confirmed within 24 hours, email cerebrexia26igims@gmail.com with subject \"[Payment Discrepancy] – Your Registered Email\", including your name, email, payment ID, UTR/RRN, date and time, and a screenshot of the debit."],
+      ["Force Majeure", "If the fest is cancelled entirely due to circumstances beyond IGIMS's control, the management will announce a resolution regarding partial refunds or transfer to rescheduled dates."],
+      ["Disqualification", "Participants evicted or disqualified for misconduct forfeit all fees and accommodation rights with no refund."],
+    ],
+  },
+  {
+    id: "pricing", title: "Pricing & Delivery", tag: "Registration Fulfillment",
+    points: [
+      ["Fee Schedule", "Basic Registration (BR): ₹2,000 — admission to the Pronites and festival credential kit. Hostel Accommodation (optional): ₹150 / day, 17 – 20 Dec, in secured Boys' Hostel rooms or Girls' Lodgings. All prices in INR."],
+      ["Electronic Delivery", "Credentials are issued digitally on your dashboard and by email. Nothing is shipped by post or courier."],
+      ["Wristband Collection", "Security wristbands and event badges are collected in person at the campus registration counter on arrival."],
+      ["Billing", "No hidden booking fees or surcharges. Invoices are delivered digitally; email the finance desk for a reimbursement receipt."],
+    ],
+  },
+] as const;
