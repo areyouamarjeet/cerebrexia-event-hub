@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_login_attempts: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       basic_registration_orders: {
         Row: {
           buyer_id: string
@@ -171,6 +190,25 @@ export type Database = {
           },
         ]
       }
+      festival_configuration: {
+        Row: {
+          config: NonNullable<Json>
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          config: NonNullable<Json>
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          config?: NonNullable<Json>
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           college: string | null
@@ -250,21 +288,27 @@ export type Database = {
       registration_promo_codes: {
         Row: {
           active: boolean
+          amount_off: number
           code: string
           created_at: string
+          discount_type: string
           percent_off: number
         }
         ComputedFields: never
         Insert: {
           active?: boolean
+          amount_off?: number
           code: string
           created_at?: string
+          discount_type?: string
           percent_off: number
         }
         Update: {
           active?: boolean
+          amount_off?: number
           code?: string
           created_at?: string
+          discount_type?: string
           percent_off?: number
         }
         Relationships: []
@@ -303,6 +347,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      consume_admin_attempt: { Args: { p_key: string }; Returns: boolean }
       create_basic_registration_order: {
         Args: {
           p_order_id: string

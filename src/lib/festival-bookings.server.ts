@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { bookingInput, bookingFeePaise, hasPaidBR, validateAnswers, eventForms, ID_BUCKET, MAX_ID_BYTES, validIdBytes, type BookingInput } from "./festival-registration";
+import { bookingInput, bookingFeePaise, hasPaidBR, validateAnswers, ID_BUCKET, MAX_ID_BYTES, validIdBytes, type BookingInput } from "./festival-registration";
+import { readFestivalConfig } from "./festival-config.server";
 import { razorpay, razorpayEnv } from "./razorpay.server";
 
 const orderSchema = z.object({ id: z.string(), amount: z.number().int(), amount_paid: z.number().int(), currency: z.string(), status: z.string() });
@@ -36,7 +37,9 @@ export async function confirmFestivalBooking(id: string, userId?: string) {
 
 export async function startFestivalBooking(raw: BookingInput, userId: string) {
   const input = bookingInput.parse(raw);
-  validateAnswers(input.kind, input.slug, input.answers);
+  const config = await readFestivalConfig();
+  const form = config.events.filter(e => e.active).flatMap(e => e.variants).find(v => v.slug === input.slug)?.form;
+  validateAnswers(input.kind, input.slug, input.answers, config);
   let paidBR = false;
   if (input.kind === "event") {
     const [orders, credentials] = await Promise.all([
@@ -47,7 +50,7 @@ export async function startFestivalBooking(raw: BookingInput, userId: string) {
     if (credentials.error) throw credentials.error;
     paidBR = hasPaidBR(orders.data ?? [], credentials.data);
   }
-  const amount = bookingFeePaise(input.kind, input.slug, input.answers, paidBR);
+  const amount = bookingFeePaise(input.kind, input.slug, input.answers, paidBR, config);
   const { data: profile, error: profileError } = await supabaseAdmin.from("profiles").select("full_name,college,location,mobile").eq("id", userId).single();
   if (profileError) throw profileError;
   if (!profile.full_name?.trim() || !profile.college?.trim() || !profile.location?.trim() || !profile.mobile) throw new Error("Complete your profile before payment");
@@ -56,7 +59,7 @@ export async function startFestivalBooking(raw: BookingInput, userId: string) {
     if (error) throw error;
     if (!passes.length) throw new Error("An active paid Basic Registration is required for accommodation");
   } else {
-    for (const field of eventForms[input.slug]?.fields ?? []) {
+    for (const field of form?.fields ?? []) {
       if (field.type !== "file_upload") continue;
       const path = input.answers[field.entry_id];
       if (!path && !field.required) continue;
@@ -70,7 +73,7 @@ export async function startFestivalBooking(raw: BookingInput, userId: string) {
   if (existing && (existing.buyer_id !== userId || existing.kind !== input.kind || existing.item_slug !== input.slug || existing.total_paise !== amount || JSON.stringify(existing.answers, Object.keys(input.answers).sort()) !== JSON.stringify(input.answers, Object.keys(input.answers).sort()))) throw new Error("Booking details changed; start a new checkout");
   let booking = existing;
   if (!booking) {
-    const { data, error } = await supabaseAdmin.from("festival_bookings").insert({ id: input.orderId, buyer_id: userId, kind: input.kind, item_slug: input.slug, item_title: input.kind === "accommodation" ? "Campus accommodation" : eventForms[input.slug]?.title ?? input.slug, answers: input.answers, total_paise: amount }).select().single();
+    const { data, error } = await supabaseAdmin.from("festival_bookings").insert({ id: input.orderId, buyer_id: userId, kind: input.kind, item_slug: input.slug, item_title: input.kind === "accommodation" ? "Campus accommodation" : form?.title ?? input.slug, answers: input.answers, total_paise: amount }).select().single();
     if (error) throw error;
     booking = data;
   }

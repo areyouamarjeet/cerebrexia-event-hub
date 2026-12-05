@@ -23,3 +23,5 @@
 - [x] Test group pricing, promo rules and signed-in order creation
 - [ ] Complete a Razorpay test payment and confirm pass activation (waiting for a user-completed test payment)
 - [ ] Configure Razorpay test and live webhooks in the Razorpay dashboard
+- [x] Build unlisted server-password admin access, live promo management, event editing and fee management
+- [x] Verify admin protection, saved changes, event publishing and signed-in checkout pricing

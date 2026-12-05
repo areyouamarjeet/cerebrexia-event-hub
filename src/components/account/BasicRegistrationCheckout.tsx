@@ -5,16 +5,21 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, BadgePercent, Check, Minus, Plus, ShieldCheck, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccountDetails } from "./AccountContext";
-import { BASIC_REGISTRATION_FEE, MAX_GROUP_PAID_QUANTITY, promoPercent, quoteRegistration, quoteWithPromo, registrationStatus } from "./registration";
+import { MAX_GROUP_PAID_QUANTITY, quoteRegistration, registrationStatus } from "./registration";
+import { discountRupees, type ManagedPromo } from "@/lib/festival-config";
+import { previewBRQuote } from "@/lib/festival-config.functions";
+import { useFestivalConfig } from "@/components/site/FestivalConfigContext";
 import { detailsSchema } from "@/components/site/RegisterPanel";
 import { startRazorpayCheckout, confirmRazorpayOrder } from "@/lib/razorpay.functions";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import { syncRegistrationToFirebase } from "@/lib/firebase-sync.functions";
 
-const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
-const fee = formatFee(BASIC_REGISTRATION_FEE);
+const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
 
 export function BasicRegistrationCheckout() {
+  const config = useFestivalConfig();
+  const fee = formatFee(config.brFee);
+  const previewPromo = useServerFn(previewBRQuote);
   const account = useAccountDetails();
   const client = useQueryClient();
   const startCheckout = useServerFn(startRazorpayCheckout);
@@ -22,32 +27,37 @@ export function BasicRegistrationCheckout() {
   const syncToFirebase = useServerFn(syncRegistrationToFirebase);
   const [quantity, setQuantity] = useState(1);
   const [promoInput, setPromoInput] = useState("");
-  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [appliedPromo, setAppliedPromo] = useState<ManagedPromo | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const quote = quoteRegistration(quantity);
-  const pricing = quoteWithPromo(quote, appliedPromo ?? undefined);
+  const quote = quoteRegistration(quantity, config.brFee);
+  const promoDiscount = discountRupees(quote.subtotal - quote.groupDiscount, appliedPromo);
+  const pricing = { promoDiscount, total: quote.subtotal - quote.groupDiscount - promoDiscount };
   const complete = account.data && detailsSchema.safeParse(account.data.profile).success;
   const credentials = account.data?.credentials;
 
   useEffect(() => {
     setOrderId(null);
     setNotice(null);
-  }, [quantity, appliedPromo]);
+  }, [quantity, appliedPromo, config.brFee]);
 
-  function applyPromo(event: FormEvent) {
+  async function applyPromo(event: FormEvent) {
     event.preventDefault();
-    const percent = promoPercent(promoInput);
-    if (percent === null) {
+    setBusy(true);
+    try {
+      const result = await previewPromo({ data: { quantity, code: promoInput } });
+      if (!result.valid) throw new Error("That promo code is invalid or inactive.");
+      setAppliedPromo(result.promo);
+      setPromoError(null);
+    } catch (caught) {
       setAppliedPromo(null);
-      setPromoError("That promo code isn't valid. Check the spelling and try again.");
-      return;
+      setPromoError(caught instanceof Error ? caught.message : "Promo code could not be checked.");
+    } finally {
+      setBusy(false);
     }
-    setAppliedPromo(promoInput.trim().toUpperCase());
-    setPromoError(null);
   }
 
   const confirm = useCallback(async (id: string) => {
@@ -83,7 +93,7 @@ export function BasicRegistrationCheckout() {
     setOrderId(id);
     try {
       const result = await startCheckout({
-        data: { orderId: id, paidQuantity: quantity, ...(appliedPromo ? { promoCode: appliedPromo } : {}) },
+        data: { orderId: id, paidQuantity: quantity, ...(appliedPromo ? { promoCode: appliedPromo.code } : {}) },
       });
       if (result.status === "error") throw new Error(result.error);
       if (result.status === "paid") {
@@ -131,9 +141,9 @@ export function BasicRegistrationCheckout() {
       </div>
       <form onSubmit={applyPromo} className="mt-6">
         <label htmlFor="br-promo" className="flex items-center gap-2 text-sm font-semibold"><BadgePercent className="size-4 text-accent" />Have a promo code?</label>
-        <div className="mt-2 flex gap-2"><input id="br-promo" value={promoInput} onChange={(event) => setPromoInput(event.target.value)} placeholder="Enter code" autoComplete="off" className="min-w-0 flex-1 rounded-sm border border-border bg-background/70 px-4 py-2.5 font-mono text-sm uppercase outline-hidden focus:border-primary" /><Button type="submit" variant="outline">Apply</Button></div>
+        <div className="mt-2 flex gap-2"><input id="br-promo" value={promoInput} onChange={(event) => setPromoInput(event.target.value)} placeholder="Enter code" autoComplete="off" className="min-w-0 flex-1 rounded-sm border border-border bg-background/70 px-4 py-2.5 font-mono text-sm uppercase outline-hidden focus:border-primary" /><Button type="submit" variant="outline" disabled={busy}>Apply</Button></div>
         {promoError && <p role="alert" className="mt-2 text-xs text-destructive">{promoError}</p>}
-        {appliedPromo && <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-primary"><span>{appliedPromo} applied · {pricing.promoPercent}% off</span><button type="button" className="underline underline-offset-4" onClick={() => { setAppliedPromo(null); setPromoInput(""); }}>Remove</button></p>}
+        {appliedPromo && <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-primary"><span>{appliedPromo.code} applied · {appliedPromo.discount_type === "amount" ? formatFee(appliedPromo.amount_off) : `${appliedPromo.percent_off}%`} off</span><Button type="button" variant="link" size="sm" onClick={() => { setAppliedPromo(null); setPromoInput(""); }}>Remove</Button></p>}
       </form>
       <dl className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
         <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{quote.totalQuantity} BR at {fee}</dt><dd>{formatFee(quote.subtotal)}</dd></div>

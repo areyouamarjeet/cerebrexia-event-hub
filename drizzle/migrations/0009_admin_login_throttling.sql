@@ -1,0 +1,6 @@
+CREATE TABLE public.admin_login_attempts (key text PRIMARY KEY, attempts integer NOT NULL DEFAULT 0, window_start timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.admin_login_attempts TO service_role;
+ALTER TABLE public.admin_login_attempts ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.consume_admin_attempt(p_key text) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ DECLARE n integer; BEGIN INSERT INTO public.admin_login_attempts(key, attempts, window_start) VALUES (p_key,1,now()) ON CONFLICT(key) DO UPDATE SET attempts = CASE WHEN admin_login_attempts.window_start < now() - interval '15 minutes' THEN 1 ELSE admin_login_attempts.attempts + 1 END, window_start = CASE WHEN admin_login_attempts.window_start < now() - interval '15 minutes' THEN now() ELSE admin_login_attempts.window_start END RETURNING attempts INTO n; RETURN n <= 5; END; $$;
+REVOKE ALL ON FUNCTION public.consume_admin_attempt(text) FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.consume_admin_attempt(text) TO service_role;

@@ -1,4 +1,5 @@
 import { NeuralBackground } from "./NeuralBackground";
+import { useFestivalConfig } from "./FestivalConfigContext";
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
 import heroVideo from "@/assets/videos/cerebrexia-hero-loop.mp4.asset.json";
@@ -227,6 +228,7 @@ export function Stats() {
 }
 
 export function Cases() {
+  const events = useFestivalConfig().events.filter(e => e.active);
   const [filter, setFilter] = useState<EventFilter>("All Cases");
   const numbered = events.map((e, i) => ({ ...e, n: i + 1 }));
   const shown = filter === "All Cases" ? numbered : numbered.filter((e) => e.cat === filter);
@@ -317,6 +319,7 @@ function Block({ b }: { b: GuidelineBlock }) {
 }
 
 function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; onClose: () => void }) {
+  const configured = useFestivalConfig().events.find(e => e.title === event.title)?.guidelines;
   const g = guidelines[event.title];
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -336,7 +339,7 @@ function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; 
           <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 rounded-full border border-border px-3 py-1 text-lg leading-none hover:border-primary hover:text-primary">×</button>
         </div>
         <div className="overflow-y-auto p-5">
-          {g ? g.blocks.map((b, i) => <Block key={i} b={b} />) : <p className="text-sm text-muted-foreground">Guidelines for this event will be announced soon.</p>}
+          {configured ? <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{configured}</p> : g ? g.blocks.map((b, i) => <Block key={i} b={b} />) : <p className="text-sm text-muted-foreground">Guidelines for this event will be announced soon.</p>}
         </div>
       </div>
     </div>
@@ -394,6 +397,7 @@ export function Sponsors() {
 }
 
 export function Faq() {
+  const config = useFestivalConfig();
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="mx-auto max-w-4xl px-5 py-24">
@@ -409,7 +413,7 @@ export function Faq() {
                 <h3 className="min-w-0 font-semibold">{f.q}</h3>
                 <span className={`text-2xl text-primary transition-transform ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
-              {isOpen && <p className="pb-6 pl-12 leading-relaxed text-muted-foreground">{f.a}</p>}
+              {isOpen && <p className="pb-6 pl-12 leading-relaxed text-muted-foreground">{f.a.replaceAll("₹2,000", `₹${config.brFee.toLocaleString("en-IN")}`)}</p>}
             </div>
           );
         })}
@@ -522,17 +526,18 @@ export function Pronites() {
 }
 
 export function Accommodation() {
+  const config = useFestivalConfig();
   return (
     <section id="accommodation" className="mx-auto max-w-6xl px-5 py-24">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <Reveal>
           <Eyebrow>Staying on Campus · 17 to 20 Dec</Eyebrow>
           <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹150/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
+          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹{config.stayFee}/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
         </Reveal>
         <Reveal className="cyber-panel glow px-7 py-5">
           <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>
-          <p className="font-display text-3xl font-bold">₹150 <span className="font-sans text-sm text-muted-foreground">/ day</span></p>
+          <p className="font-display text-3xl font-bold">₹{config.stayFee} <span className="font-sans text-sm text-muted-foreground">/ day</span></p>
         </Reveal>
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -592,6 +597,7 @@ export function Contact() {
 }
 
 export function Policies() {
+  const config = useFestivalConfig();
   const [tab, setTab] = useState<string>(policies[0].id);
   const active = policies.find((p) => p.id === tab) ?? policies[0];
   return (
@@ -612,7 +618,7 @@ export function Policies() {
           {active.points.map(([h, t], i) => (
             <li key={h}>
               <h4 className="font-semibold">{i + 1}. {h}</h4>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.replaceAll("₹2,000", `₹${config.brFee.toLocaleString("en-IN")}`).replaceAll("₹150", `₹${config.stayFee}`)}</p>
             </li>
           ))}
         </ol>

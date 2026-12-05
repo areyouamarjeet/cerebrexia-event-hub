@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ from: vi.fn(), razorpay: vi.fn(), update: vi.fn() }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: mocks.from } }));
 vi.mock("@/lib/razorpay.server", () => ({ razorpay: mocks.razorpay, razorpayEnv: () => ({ keyId: "public-test-key" }) }));
+vi.mock("@/lib/festival-config.server", async () => { const { defaultFestivalConfig } = await import("@/lib/festival-config"); return { readFestivalConfig: async () => defaultFestivalConfig() }; });
 import { confirmFestivalBooking, startFestivalBooking } from "@/lib/festival-bookings.server";
 import { eventForms } from "@/lib/festival-registration";
 

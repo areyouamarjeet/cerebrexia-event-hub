@@ -10,9 +10,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { bookingFeePaise, bookingInput, hasPaidBR, eventIncludedWithBR, formsForEvent, validateAnswers, validIdBytes, ID_BUCKET, ID_TYPES, MAX_ID_BYTES, STAY_DATES, type Answers, type EventForm, type FormField } from "@/lib/festival-registration";
 import { startFestivalCheckout, confirmFestivalPayment } from "@/lib/festival-bookings.functions";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
+import { useFestivalConfig } from "@/components/site/FestivalConfigContext";
 
 const inputClass = "mt-2 w-full min-w-0 rounded-sm border border-border bg-background/70 px-3 py-2.5 text-sm outline-hidden focus:border-primary";
-const money = (paise: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(paise / 100);
+const money = (paise: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(paise / 100);
 
 function initialAnswers(form: EventForm | undefined, profile: { full_name: string | null; email: string | null; college: string | null; location: string | null; mobile: string | null } | undefined) {
   const answers: Answers = {};
@@ -29,6 +30,7 @@ function initialAnswers(form: EventForm | undefined, profile: { full_name: strin
 }
 
 function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation"; slug: string; form?: EventForm }) {
+  const config = useFestivalConfig();
   const account = useAccountDetails();
   const client = useQueryClient();
   const start = useServerFn(startFestivalCheckout);
@@ -45,8 +47,8 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
   }, [slug, kind, form, account.data?.profile]);
   function change(key: string, value: string | string[]) { setAnswers(current => ({ ...current, [key]: value })); setOrderId(null); setMessage(null); }
   let total: number | null = null;
-  const includedWithBR = kind === "event" && hasPaidBR(account.data?.orders ?? [], account.data?.credentials) && eventIncludedWithBR(slug);
-  try { total = bookingFeePaise(kind, slug, answers, includedWithBR); } catch { /* Await required pricing selections. */ }
+  const includedWithBR = kind === "event" && hasPaidBR(account.data?.orders ?? [], account.data?.credentials) && eventIncludedWithBR(slug, config);
+  try { total = bookingFeePaise(kind, slug, answers, includedWithBR, config); } catch { /* Await required pricing selections. */ }
   async function upload(field: FormField, file: File | undefined) {
     if (!file || !account.user) return;
     setUploading(field.entry_id); setError(null);
@@ -74,7 +76,7 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
     event.preventDefault(); setError(null); setMessage(null);
     if (!account.user) return;
     try {
-      validateAnswers(kind, slug, answers);
+      validateAnswers(kind, slug, answers, config);
       const id = orderId ?? crypto.randomUUID();
       const data = bookingInput.parse({ orderId: id, kind, slug, answers });
       setBusy(true); setOrderId(id);
@@ -94,14 +96,16 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
     const value = answers[field.entry_id];
     const label = <span className="text-sm font-semibold">{field.label.trim()}{field.required && <span className="ml-1 text-accent">*</span>}</span>;
     if (field.type === "file_upload") return <div key={field.entry_id}>{label}<label className="mt-2 flex cursor-pointer items-center gap-3 rounded-sm border border-dashed border-primary/50 bg-primary/5 p-4"><Upload className="size-5 text-primary" /><span className="text-sm">{uploading === field.entry_id ? "Uploading…" : value ? "Replace ID (image / PDF)" : "Choose file (image / PDF)"}</span><input className="sr-only" type="file" aria-label={field.label.trim()} accept="image/jpeg,image/png,image/webp,application/pdf" disabled={Boolean(uploading) || busy} onChange={e => void upload(field, e.target.files?.[0])} /></label>{value && <p className="mt-2 flex items-center gap-2 text-xs text-primary"><FileCheck className="size-4" />ID uploaded privately</p>}<p className="mt-2 text-xs text-muted-foreground">JPG, PNG, WebP or PDF · Up to 5 MB</p></div>;
-    if (field.options) return <fieldset key={field.entry_id}><legend>{label}</legend><div className="mt-2 flex flex-wrap gap-x-5 gap-y-3">{field.options.map(option => { const isCheckbox = field.type === "checkbox"; const checked = isCheckbox ? Array.isArray(value) && value.includes(option) : value === option; return <label key={option} className="flex items-start gap-2 text-sm"><input className="mt-1 accent-primary" type={isCheckbox ? "checkbox" : "radio"} name={field.entry_id} value={option} checked={checked} onChange={() => { if (!isCheckbox) change(field.entry_id, option); else { const current = Array.isArray(value) ? value : []; change(field.entry_id, checked ? current.filter(v => v !== option) : [...current, option]); } }} /><span>{option}</span></label>; })}</div></fieldset>;
+    if (field.type === "paragraph") return <label key={field.entry_id} className="block">{label}<textarea className={inputClass} rows={4} value={typeof value === "string" ? value : ""} maxLength={1000} onChange={e => change(field.entry_id, e.target.value)} /></label>;
+    if (field.type === "dropdown") return <label key={field.entry_id} className="block">{label}<select className={inputClass} value={typeof value === "string" ? value : ""} onChange={e => change(field.entry_id, e.target.value)}><option value="">Select</option>{field.options?.map(o => <option key={o}>{o}</option>)}</select></label>;
+    if (field.options && ["radio", "checkbox"].includes(field.type)) return <fieldset key={field.entry_id}><legend>{label}</legend><div className="mt-2 flex flex-wrap gap-x-5 gap-y-3">{field.options.map(option => { const isCheckbox = field.type === "checkbox"; const checked = isCheckbox ? Array.isArray(value) && value.includes(option) : value === option; return <label key={option} className="flex items-start gap-2 text-sm"><input className="mt-1 accent-primary" type={isCheckbox ? "checkbox" : "radio"} name={field.entry_id} value={option} checked={checked} onChange={() => { if (!isCheckbox) change(field.entry_id, option); else { const current = Array.isArray(value) ? value : []; change(field.entry_id, checked ? current.filter(v => v !== option) : [...current, option]); } }} /><span>{option}</span></label>; })}</div></fieldset>;
     return <label key={field.entry_id} className="block">{label}<input className={inputClass} value={typeof value === "string" ? value : ""} maxLength={1000} type={/email/i.test(field.label) ? "email" : /contact/i.test(field.label) ? "tel" : "text"} onChange={e => change(field.entry_id, e.target.value)} />{field.help && <span className="mt-1 block text-xs text-muted-foreground">{field.help}</span>}</label>;
   }
   return <form onSubmit={pay} noValidate className="space-y-6">
     {includedWithBR && <p className="flex items-center gap-2 text-sm text-primary"><Check className="size-4" />Included with your paid BR · No event fee</p>}
     {kind === "event" ? form?.fields.map(renderField) : <>
       <fieldset><legend className="text-sm font-semibold text-accent">1. Accommodation type</legend><div className="mt-3 grid gap-3 sm:grid-cols-2">{[["BOYS", "Boys Hostel Rooms"], ["GIRLS", "Girls Lodgings"]].map(([value, label]) => <Button type="button" key={value} variant={answers["lodging"] === value ? "default" : "outline"} className="h-auto min-h-16 whitespace-normal" aria-pressed={answers["lodging"] === value} onClick={() => value && change("lodging", value)}>{answers["lodging"] === value && <Check />}{label}</Button>)}</div></fieldset>
-      <fieldset><div className="flex flex-wrap items-center justify-between gap-2"><legend className="text-sm font-semibold text-accent">2. Choose stay dates</legend><Button type="button" variant="ghost" size="sm" onClick={() => change("dates", [...STAY_DATES])}>Select all 4 days</Button></div><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{STAY_DATES.map(date => { const dates = Array.isArray(answers["dates"]) ? answers["dates"] : []; const active = dates.includes(date); return <Button type="button" key={date} variant={active ? "default" : "outline"} className="h-24 flex-col gap-1" aria-pressed={active} onClick={() => change("dates", active ? dates.filter(d => d !== date) : [...dates, date])}><CalendarDays className="size-4" /><span>{date.slice(-2)} December</span><span className="text-xs">{active ? "✓ ₹150" : "+ ₹150"}</span></Button>; })}</div></fieldset>
+      <fieldset><div className="flex flex-wrap items-center justify-between gap-2"><legend className="text-sm font-semibold text-accent">2. Choose stay dates</legend><Button type="button" variant="ghost" size="sm" onClick={() => change("dates", [...STAY_DATES])}>Select all 4 days</Button></div><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{STAY_DATES.map(date => { const dates = Array.isArray(answers["dates"]) ? answers["dates"] : []; const active = dates.includes(date); return <Button type="button" key={date} variant={active ? "default" : "outline"} className="h-24 flex-col gap-1" aria-pressed={active} onClick={() => change("dates", active ? dates.filter(d => d !== date) : [...dates, date])}><CalendarDays className="size-4" /><span>{date.slice(-2)} December</span><span className="text-xs">{active ? "✓" : "+"} {money(config.stayFee * 100)}</span></Button>; })}</div></fieldset>
       <div><h3 className="text-sm font-semibold text-accent">3. Resident details</h3><dl className="mt-3 grid gap-4 sm:grid-cols-3">{[["Name", account.data.profile.full_name], ["College", account.data.profile.college], ["Mobile", account.data.profile.mobile]].map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div>
       <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 accent-primary" checked={answers["rules"] === "accepted"} onChange={e => change("rules", e.target.checked ? "accepted" : "")} /><span>I accept the hostel rules and will carry my original college ID or Aadhaar at check-in.</span></label>
       {!hasBR && <p role="alert" className="text-sm text-accent">An active paid Basic Registration is required before booking accommodation.</p>}
@@ -115,14 +119,15 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
 }
 
 export function EventRegistrationDialog({ title, onClose }: { title: string; onClose: () => void }) {
-  const variants = formsForEvent(title);
+  const variants = formsForEvent(title, useFestivalConfig());
   const [selectedSlug, setSelectedSlug] = useState(variants[0]?.slug ?? "");
   const variant = variants.find(v => v.slug === selectedSlug);
   return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="max-h-[90dvh] overflow-y-auto border-primary/40 bg-background p-6 sm:max-w-2xl sm:p-8"><DialogTitle className="pr-6 font-display text-2xl font-bold">REGISTER: {title.toUpperCase()}</DialogTitle><DialogDescription className="whitespace-pre-line text-sm leading-relaxed">{variant?.form.description ?? "Registration details and fees will be announced by the event team."}</DialogDescription>{variants.length > 1 && <div className="flex flex-wrap gap-2">{variants.map(v => <Button type="button" key={v.slug} variant={v.slug === selectedSlug ? "default" : "outline"} onClick={() => setSelectedSlug(v.slug)}>{v.label}</Button>)}</div>}{variant && <RegistrationForm key={variant.slug} kind="event" slug={variant.slug} form={variant.form} />}</DialogContent></Dialog>;
 }
 
 export function AccommodationRegistration() {
-  return <section className="mt-14 border-y border-border py-10"><p className="text-xs font-semibold tracking-widest text-accent">INSTANT ONLINE RESERVATION</p><h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">BOOK YOUR STAY (₹150 / DAY)</h2><p className="mt-3 mb-8 text-sm text-muted-foreground">17–20 December 2027 · IGIMS Patna</p><div className="max-w-3xl"><RegistrationForm kind="accommodation" slug="campus-stay" /></div><FestivalBookingList kind="accommodation" /></section>;
+  const config = useFestivalConfig();
+  return <section className="mt-14 border-y border-border py-10"><p className="text-xs font-semibold tracking-widest text-accent">INSTANT ONLINE RESERVATION</p><h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">BOOK YOUR STAY ({money(config.stayFee * 100)} / DAY)</h2><p className="mt-3 mb-8 text-sm text-muted-foreground">17–20 December 2027 · IGIMS Patna</p><div className="max-w-3xl"><RegistrationForm kind="accommodation" slug="campus-stay" /></div><FestivalBookingList kind="accommodation" /></section>;
 }
 
 export function FestivalBookingList({ kind }: { kind?: "event" | "accommodation" }) {

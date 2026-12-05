@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
-import { BASIC_REGISTRATION_FEE, quoteRegistration } from "@/components/account/registration";
+import { quoteRegistration } from "@/components/account/registration";
+import { readFestivalConfig } from "./festival-config.server";
+import { discountRupees, promoSchema } from "./festival-config";
 
 type Order = Database["public"]["Tables"]["basic_registration_orders"]["Row"];
 type CheckoutResult =
@@ -190,7 +192,8 @@ export async function startBasicRegistrationCheckout(input: {
   userId: string;
 }): Promise<CheckoutResult> {
   const promoCode = input.promoCode?.trim().toUpperCase() || null;
-  const quote = quoteRegistration(input.paidQuantity);
+  const config = await readFestivalConfig();
+  const quote = quoteRegistration(input.paidQuantity, config.brFee);
 
   const { data: profile, error: profileError } = await supabaseAdmin
     .from("profiles")
@@ -218,20 +221,22 @@ export async function startBasicRegistrationCheckout(input: {
   }
 
   let percentOff = 0;
+  let selectedPromo = null;
   if (promoCode) {
     const { data: promo, error: promoError } = await supabaseAdmin
       .from("registration_promo_codes")
-      .select("percent_off")
+      .select("code,percent_off,discount_type,amount_off,active")
       .eq("code", promoCode)
       .eq("active", true)
       .maybeSingle();
     if (promoError) throw promoError;
     if (!promo) throw new Error("Invalid or inactive promo code");
-    percentOff = promo.percent_off;
+    selectedPromo = promoSchema.parse(promo);
+    percentOff = selectedPromo.discount_type === "percentage" ? selectedPromo.percent_off : 0;
   }
 
   const afterGroupOffer = quote.subtotal - quote.groupDiscount;
-  const promoDiscount = Math.round(afterGroupOffer * percentOff / 100);
+  const promoDiscount = discountRupees(afterGroupOffer, selectedPromo);
   const total = afterGroupOffer - promoDiscount;
   const { data: order, error: orderError } = await supabaseAdmin
     .from("basic_registration_orders")
@@ -240,13 +245,13 @@ export async function startBasicRegistrationCheckout(input: {
       buyer_id: input.userId,
       paid_quantity: quote.paidQuantity,
       free_quantity: quote.freeQuantity,
-      unit_amount_paise: BASIC_REGISTRATION_FEE * 100,
-      subtotal_paise: quote.subtotal * 100,
-      group_discount_paise: quote.groupDiscount * 100,
+      unit_amount_paise: Math.round(config.brFee * 100),
+      subtotal_paise: Math.round(quote.subtotal * 100),
+      group_discount_paise: Math.round(quote.groupDiscount * 100),
       promo_code: promoCode,
       promo_percent_off: percentOff,
-      promo_discount_paise: promoDiscount * 100,
-      total_paise: total * 100,
+      promo_discount_paise: Math.round(promoDiscount * 100),
+      total_paise: Math.round(total * 100),
     })
     .select()
     .single();

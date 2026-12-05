@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccommodationRouteImport } from './routes/accommodation'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BasicRegistrationRouteImport } from './routes/basic-registration'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -36,6 +37,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccommodationRoute = AccommodationRouteImport.update({
   id: '/accommodation',
   path: '/accommodation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BasicRegistrationRoute = BasicRegistrationRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/admin'
     | '/basic-registration'
     | '/contact'
     | '/dashboard'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/admin'
     | '/basic-registration'
     | '/contact'
     | '/dashboard'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/admin'
     | '/basic-registration'
     | '/contact'
     | '/dashboard'
@@ -188,6 +200,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccommodationRoute: typeof AccommodationRoute
+  AdminRoute: typeof AdminRoute
   BasicRegistrationRoute: typeof BasicRegistrationRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/accommodation'
       fullPath: '/accommodation'
       preLoaderRoute: typeof AccommodationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/basic-registration': {
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccommodationRoute: AccommodationRoute,
+  AdminRoute: AdminRoute,
   BasicRegistrationRoute: BasicRegistrationRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,

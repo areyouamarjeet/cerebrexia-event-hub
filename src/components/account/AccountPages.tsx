@@ -4,16 +4,17 @@ import { ArrowRight, Clock, LogOut, Ticket, Trophy, UserRound } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccountDetails } from "./AccountContext";
-import { BASIC_REGISTRATION_FEE, registrationStatus } from "./registration";
+import { registrationStatus } from "./registration";
+import { useFestivalConfig } from "@/components/site/FestivalConfigContext";
 import { BasicRegistrationCheckout } from "./BasicRegistrationCheckout";
 import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { pronites } from "@/components/site/content";
 import { FestivalBookingList } from "./FestivalRegistration";
 
-const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
-const fee = formatFee(BASIC_REGISTRATION_FEE);
+const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
 
 export function Dashboard() {
+  const fee = formatFee(useFestivalConfig().brFee);
   const account = useAccountDetails();
   const [editing, setEditing] = useState(false);
   if (!account.ready) return <Loading />;
