@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
-import eventBase from "@/assets/event-base-frame.svg.asset.json";
-import eventTitle from "@/assets/event-title-frame.svg.asset.json";
+import eventBase from "@/assets/event-base-theme.svg.asset.json";
+import eventTitle from "@/assets/event-title-theme.svg.asset.json";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -60,7 +60,7 @@ function Loader() {
     <div aria-hidden data-opening-transition className={`pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-background ${ready ? "loader-fade" : ""}`} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setFinished(true); }}>
       <div className="royal-ring relative size-48 rounded-full sm:size-60">
         <div className="animate-orbit absolute -inset-4 rounded-full border border-dashed border-primary/40" />
-        <img data-opening-old src={images.oldLogo} alt="" className={`absolute inset-0 size-full rounded-full object-cover ${ready ? "logo-old-transition" : ""}`} />
+        <img data-opening-old src={images.oldLogo} alt="" className={`logo-old-red absolute inset-0 size-full rounded-full object-cover ${ready ? "logo-old-transition" : ""}`} />
         <img data-opening-new src={images.logo} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} className={`absolute inset-0 size-full rounded-full object-contain p-2 ${ready ? "logo-new-transition" : "opacity-0"}`} />
       </div>
       <img src={images.wordmark} alt="" className="brand-wordmark h-auto w-72 max-w-[80vw]" />
