@@ -39,7 +39,7 @@ export function Dashboard() {
         <Button asChild className="mt-6"><Link to="/basic-registration">{credentials.br_code ? "View Basic Registration" : "Basic Registration"}<ArrowRight /></Link></Button>
       </article>
     </div>
-    {(editing || !complete) && <RegisterPanel />}
+    {(editing || !complete) && <RegisterPanel startEditing />}
     <section className="mt-12 border-y border-border py-8">
       <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="flex items-center gap-3 font-display text-xl font-bold"><Trophy className="text-primary" />MY EVENTS</h2><Button asChild variant="outline"><Link to="/events">Explore events<ArrowRight /></Link></Button></div>
       <p className="mt-6 text-sm text-muted-foreground">Event enrolment is not open yet. Browse the events and their guidelines.</p>

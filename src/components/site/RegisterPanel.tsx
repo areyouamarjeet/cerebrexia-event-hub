@@ -22,13 +22,13 @@ function GoogleG() {
   );
 }
 
-export function RegisterPanel() {
+export function RegisterPanel({ startEditing = false }: { startEditing?: boolean }) {
   const { user, ready } = useAccount();
   const account = useAccountDetails();
   const queryClient = useQueryClient();
   const [form, setForm] = useState<Details>(empty);
   const [saved, setSaved] = useState(false);
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(startEditing);
   const [errors, setErrors] = useState<Partial<Record<keyof Details, string>>>({});
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
