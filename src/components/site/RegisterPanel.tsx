@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { syncRegistrationToFirebase } from "@/lib/firebase-sync.functions";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { Link } from "@tanstack/react-router";
@@ -31,6 +33,7 @@ export function RegisterPanel({ startEditing = false }: { startEditing?: boolean
   const [editing, setEditing] = useState(startEditing);
   const [errors, setErrors] = useState<Partial<Record<keyof Details, string>>>({});
   const [msg, setMsg] = useState<string | null>(null);
+  const syncToFirebase = useServerFn(syncRegistrationToFirebase);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -62,6 +65,7 @@ export function RegisterPanel({ startEditing = false }: { startEditing?: boolean
     setBusy(false);
     if (error) { setMsg("Couldn't save your details. Please try again."); return; }
     setSaved(true); setEditing(false); setMsg(null);
+    void syncToFirebase().catch(() => undefined);
     void queryClient.invalidateQueries({ queryKey: ["festival-account"] });
   }
 

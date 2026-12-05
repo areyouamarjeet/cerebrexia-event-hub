@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { syncRegistrationToFirebase } from "@/lib/firebase-sync.functions";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -50,6 +52,7 @@ export function Dashboard() {
 export function BasicRegistration() {
   const account = useAccountDetails();
   const client = useQueryClient();
+  const syncToFirebase = useServerFn(syncRegistrationToFirebase);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function register() {
@@ -57,6 +60,7 @@ export function BasicRegistration() {
     try {
       const result = await supabase.rpc("request_basic_registration", {});
       if (result.error) throw result.error;
+      void syncToFirebase().catch(() => undefined);
       await client.invalidateQueries({ queryKey: ["festival-account"] });
     } catch { setError("Couldn't submit your registration. Check your profile details and try again."); }
     finally { setBusy(false); }
