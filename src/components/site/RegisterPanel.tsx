@@ -1,6 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
-import type { User } from "@supabase/supabase-js";
+import { Link } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAccount, useAccountDetails } from "@/components/account/AccountContext";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 
@@ -20,22 +23,15 @@ function GoogleG() {
 }
 
 export function RegisterPanel() {
-  const [user, setUser] = useState<User | null>(null);
-  const [ready, setReady] = useState(false);
+  const { user, ready } = useAccount();
+  const account = useAccountDetails();
+  const queryClient = useQueryClient();
   const [form, setForm] = useState<Details>(empty);
   const [saved, setSaved] = useState(false);
   const [editing, setEditing] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Details, string>>>({});
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => { setUser(data.user); setReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") setUser(session?.user ?? null);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
 
   useEffect(() => {
     if (!user) { setForm(empty); setSaved(false); return; }
@@ -66,6 +62,7 @@ export function RegisterPanel() {
     setBusy(false);
     if (error) { setMsg("Couldn't save your details. Please try again."); return; }
     setSaved(true); setEditing(false); setMsg(null);
+    void queryClient.invalidateQueries({ queryKey: ["festival-account"] });
   }
 
   const box = "mx-auto mt-12 max-w-xl rounded-3xl border border-primary/40 bg-card p-7 text-left glow";
@@ -75,9 +72,9 @@ export function RegisterPanel() {
     <div className={box}>
       <h3 className="font-display text-2xl font-bold">REGISTER WITH GOOGLE</h3>
       <p className="mt-2 text-sm text-muted-foreground">Sign in with your Google account, then add your college, location and mobile number to complete registration.</p>
-      <button type="button" onClick={signIn} className="mt-6 inline-flex items-center gap-[10px] rounded-full border border-[#8E918F] bg-[#131314] py-2.5 pr-3 pl-3 text-sm font-medium text-[#E3E3E3]">
+      <Button type="button" variant="outline" onClick={signIn} className="mt-6">
         <GoogleG />Continue with Google
-      </button>
+      </Button>
       {msg && <p role="alert" className="mt-3 text-sm text-destructive">{msg}</p>}
     </div>
   );
@@ -86,6 +83,7 @@ export function RegisterPanel() {
     <div className={box}>
       <p className="text-[11px] tracking-[0.25em] text-primary uppercase">Registration complete</p>
       <h3 className="mt-2 font-display text-2xl font-bold">WELCOME, {form.full_name.toUpperCase()}</h3>
+      {account.data && <p className="mt-3 font-mono text-sm text-primary">User ID: {account.data.credentials.user_code}</p>}
       <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
         <div><dt className="text-muted-foreground">Email</dt><dd className="break-all font-semibold">{user.email}</dd></div>
         <div><dt className="text-muted-foreground">Mobile</dt><dd className="font-semibold">{form.mobile}</dd></div>
@@ -93,8 +91,9 @@ export function RegisterPanel() {
         <div><dt className="text-muted-foreground">Location</dt><dd className="font-semibold">{form.location}</dd></div>
       </dl>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" onClick={() => setEditing(true)} className="rounded-full border border-border px-4 py-2 text-xs font-semibold tracking-wider uppercase hover:border-primary">Edit details</button>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="rounded-full border border-border px-4 py-2 text-xs font-semibold tracking-wider uppercase hover:border-primary">Sign out</button>
+        <Button asChild><Link to="/dashboard">My dashboard</Link></Button>
+        <Button variant="outline" onClick={() => setEditing(true)}>Edit details</Button>
+        <Button variant="ghost" onClick={() => supabase.auth.signOut()}>Sign out</Button>
       </div>
     </div>
   );
@@ -120,8 +119,8 @@ export function RegisterPanel() {
       </div>
       {msg && <p role="alert" className="mt-3 text-sm text-destructive">{msg}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="submit" disabled={busy} className="rounded-full bg-primary px-6 py-2.5 text-sm font-bold tracking-wider text-primary-foreground uppercase disabled:opacity-60">{busy ? "Saving…" : "Complete registration"}</button>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="rounded-full border border-border px-4 py-2 text-xs font-semibold tracking-wider uppercase">Sign out</button>
+        <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Complete registration"}</Button>
+        <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button>
       </div>
     </form>
   );

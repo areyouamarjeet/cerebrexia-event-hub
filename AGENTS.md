@@ -33,4 +33,7 @@ use the editor.
 - Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
 - Images are hotlinked from cerebrexiaigims.com — the site is a copy of the original and reuses its media.
 - Registration: Google sign-in (Lovable broker) + public.profiles (college, location, mobile) edited in src/components/site/RegisterPanel.tsx — one place owns sign-up and details.
-- Each section is its own page (src/routes/<page>.tsx wrapping a Home.tsx section in SiteLayout); the homepage keeps only hero, lore, stats, sponsors, closing — user asked for separate pages.
+- Each section is its own page (src/routes/<page>.tsx wrapping a Home.tsx section in SiteLayout); the homepage shows opening content and access/gallery previews; full sections retain separate pages.
+
+- Shared account state lives in AccountContext; public account pages show sign-in inline and private reads are owner-scoped through RLS.
+- Festival user IDs are assigned by the profile trigger; BR IDs are issued idempotently by the profile-validated database function, never by the browser. Payment state cannot be changed by users.

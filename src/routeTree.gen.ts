@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccommodationRouteImport } from './routes/accommodation'
+import { Route as BasicRegistrationRouteImport } from './routes/basic-registration'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -35,9 +37,19 @@ const AccommodationRoute = AccommodationRouteImport.update({
   path: '/accommodation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BasicRegistrationRoute = BasicRegistrationRouteImport.update({
+  id: '/basic-registration',
+  path: '/basic-registration',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -75,7 +87,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -87,7 +101,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -100,7 +116,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accommodation': typeof AccommodationRoute
+  '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -114,7 +132,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/basic-registration'
     | '/contact'
+    | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
@@ -126,7 +146,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/basic-registration'
     | '/contact'
+    | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
@@ -138,7 +160,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accommodation'
+    | '/basic-registration'
     | '/contact'
+    | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
@@ -151,7 +175,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccommodationRoute: typeof AccommodationRoute
+  BasicRegistrationRoute: typeof BasicRegistrationRoute
   ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
   EventsRoute: typeof EventsRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
@@ -183,11 +209,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccommodationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/basic-registration': {
+      id: '/basic-registration'
+      path: '/basic-registration'
+      fullPath: '/basic-registration'
+      preLoaderRoute: typeof BasicRegistrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -239,7 +279,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccommodationRoute: AccommodationRoute,
+  BasicRegistrationRoute: BasicRegistrationRoute,
   ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
   EventsRoute: EventsRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,

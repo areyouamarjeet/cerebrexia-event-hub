@@ -48,12 +48,60 @@ export type Database = {
         }
         Relationships: []
       }
+      registration_credentials: {
+        Row: {
+          br_code: string | null
+          br_requested_at: string | null
+          created_at: string
+          user_code: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          br_code?: string | null
+          br_requested_at?: string | null
+          created_at?: string
+          user_code?: string
+          user_id: string
+        }
+        Update: {
+          br_code?: string | null
+          br_requested_at?: string | null
+          created_at?: string
+          user_code?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_credentials_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      request_basic_registration: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          br_code: string | null
+          br_requested_at: string | null
+          created_at: string
+          user_code: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "registration_credentials"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never

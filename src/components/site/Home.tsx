@@ -1,19 +1,26 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { useAccount } from "@/components/account/AccountContext";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RegisterPanel } from "./RegisterPanel";
 import { guidelines, type GuidelineBlock } from "./guidelines";
 import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
 const nav = [
-  { id: "about", label: "About" },
-  { id: "register", label: "Register" },
-  { id: "events", label: "Events" },
-  { id: "pronites", label: "Pronites" },
-  { id: "accommodation", label: "Stay" },
-  { id: "gallery", label: "Gallery" },
-  { id: "faq", label: "FAQ" },
-  { id: "contact", label: "Contact" },
-];
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/events", label: "Events" },
+  { to: "/pronites", label: "Pronites" },
+  { to: "/accommodation", label: "Stay" },
+  { to: "/gallery", label: "Gallery" },
+] as const;
+const moreNav = [
+  { to: "/faq", label: "FAQ" },
+  { to: "/contact", label: "Contact" },
+  { to: "/policies", label: "Policies" },
+] as const;
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="font-display text-xs tracking-[0.35em] text-primary uppercase">{children}</p>;
@@ -41,7 +48,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 function Loader() {
   return (
     <div aria-hidden className="loader-fade pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-background">
-      <img src={images.logo} alt="" className="h-24 w-24 animate-pulse object-contain" />
+      <img src={images.logo} alt="" className="h-24 w-24 animate-pulse rounded-full object-cover" />
       <p className="font-display text-xs tracking-[0.4em] text-muted-foreground uppercase">Initializing</p>
     </div>
   );
@@ -49,38 +56,25 @@ function Loader() {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const linkCls = "text-sm text-muted-foreground transition-colors hover:text-primary";
+  const { user } = useAccount();
+  const more = <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="text-muted-foreground">More<ChevronDown /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="z-[70] w-44">{moreNav.map(n => <DropdownMenuItem key={n.to} asChild><Link to={n.to} onClick={() => setOpen(false)} activeProps={{ className: "text-primary" }}>{n.label}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2">
-          <img src={images.logo} alt="Cerebrexia Logo" className="h-9 w-9 object-contain" />
-          <span className="font-display text-sm font-bold tracking-widest">CEREBREXIA</span>
+        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2">
+          <img src={images.logo} alt="Cerebrexia Logo" className="h-10 w-10 rounded-full border border-primary/60 object-cover" />
+          <span className="hidden font-display text-sm font-bold sm:block">CEREBREXIA</span>
         </Link>
-        <nav className="hidden gap-6 lg:flex">
-          {nav.map((n) => (
-            <Link key={n.id} to={`/${n.id}` as "/"} activeProps={{ className: "text-primary" }} className={linkCls}>{n.label}</Link>
-          ))}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+          {nav.map(n => <Button asChild variant="ghost" key={n.to} className="px-3 text-muted-foreground"><Link to={n.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>{n.label}</Link></Button>)}
+          {more}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/register" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow">Register</Link>
-          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border lg:hidden">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
+          <Button asChild><Link to={user ? "/dashboard" : "/register"}>{user ? "Dashboard" : "Register"}</Link></Button>
+          <Button variant="outline" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="xl:hidden">{open ? <X /> : <Menu />}</Button>
         </div>
       </div>
-      {open && (
-        <nav className="border-t border-border bg-background px-5 py-3 lg:hidden">
-          <Link to="/" onClick={() => setOpen(false)} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }} className={`block py-2.5 ${linkCls}`}>Home</Link>
-          {nav.map((n) => (
-            <Link key={n.id} to={`/${n.id}` as "/"} onClick={() => setOpen(false)} activeProps={{ className: "text-primary" }} className={`block py-2.5 ${linkCls}`}>{n.label}</Link>
-          ))}
-          <Link to="/policies" onClick={() => setOpen(false)} activeProps={{ className: "text-primary" }} className={`block py-2.5 ${linkCls}`}>Policies</Link>
-        </nav>
-      )}
+      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[70dvh] overflow-y-auto border-t border-border bg-background px-5 py-3 xl:hidden"><div className="grid grid-cols-2 gap-1">{nav.map(n => <Button asChild variant="ghost" key={n.to} className="justify-start"><Link to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>{n.label}</Link></Button>)}<div>{more}</div><Button asChild variant="ghost" className="justify-start"><Link to="/basic-registration" onClick={() => setOpen(false)}>Basic Registration</Link></Button></div></nav>}
     </header>
   );
 }
@@ -115,7 +109,7 @@ export function Lore() {
         </Reveal>
         <Reveal>
           <div className="glow rounded-3xl border border-border bg-card p-8 text-center">
-            <img src={images.logo} alt="The Crowned Intellect" loading="lazy" className="mx-auto h-56 w-56 object-contain" />
+            <img src={images.logo} alt="The Crowned Intellect" loading="lazy" className="mx-auto h-56 w-56 rounded-full object-cover" />
             <p className="mt-6 text-xs tracking-[0.3em] text-muted-foreground uppercase">The Presiding Figure</p>
             <h3 className="mt-2 font-display text-2xl font-bold text-primary">THE CROWNED INTELLECT</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Part diagnosis, part decree. The Crowned Intellect presides over Cerebrexia the way a senior clinician reads a chart — missing nothing, rushing nothing. Every category, from the debate floor to the football pitch, unfolds under its watch. Step into any of the 70+ events and you step into its court.</p>
@@ -126,11 +120,11 @@ export function Lore() {
   );
 }
 
-export function Access() {
+export function Access({ showRegistration = true }: { showRegistration?: boolean }) {
   const cards = [
-    { tag: "70+ Competitions", sub: "All courts", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", href: "#events" },
-    { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with default 9+1 group savings (1 free per 10 people) at checkout.", cta: "Basic Registration (BR) →", href: "#faq" },
-  ];
+    { tag: "70+ Competitions", sub: "All courts", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", to: "/events" },
+    { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with default 9+1 group savings (1 free per 10 people) at checkout.", cta: "Basic Registration (BR) →", to: "/basic-registration" },
+  ] as const;
   return (
     <section id="register" className="mx-auto max-w-6xl px-5 py-24 text-center">
       <Reveal>
@@ -138,7 +132,7 @@ export function Access() {
         <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR ACCESS</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Compete across 70+ sports and cultural events, or secure access to star pronites with Basic Registration (BR).</p>
       </Reveal>
-      <RegisterPanel />
+      {showRegistration && <RegisterPanel />}
       <div className="mt-14 grid gap-6 text-left md:grid-cols-2">
         {cards.map((c) => (
           <Reveal key={c.title}>
@@ -149,7 +143,7 @@ export function Access() {
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold">{c.title}</h3>
               <p className="mt-3 text-muted-foreground">{c.body}</p>
-              <a href={c.href} className="mt-8 inline-block font-semibold text-primary">{c.cta}</a>
+              <Button asChild variant="link" className="mt-8 px-0"><Link to={c.to}>{c.cta}</Link></Button>
             </div>
           </Reveal>
         ))}
@@ -236,7 +230,7 @@ export function Cases() {
       {filter === "Basic Registration (BR)" ? (
         <p className="mx-auto mt-12 max-w-xl rounded-2xl border border-border bg-card p-8 text-center leading-relaxed text-muted-foreground">
           Basic Registration (BR) is your pass to the pronites — Opening Night, Star Night and Pro Night — not an event slot.{" "}
-          <Link to="/register" className="font-semibold text-primary">See Basic Registration (BR) →</Link>
+          <Link to="/basic-registration" className="font-semibold text-primary">See Basic Registration (BR) →</Link>
         </p>
       ) : (
         <>
@@ -399,7 +393,7 @@ export function Closing() {
         <Eyebrow>IGIMS's Biggest Annual Fest</Eyebrow>
         <h2 className="text-gold mt-4 font-display text-[11vw] font-black sm:text-7xl">CEREBREXIA'26</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Four days. Six courts of competition. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
-        <Link to="/register" className="glow mt-10 inline-block rounded-full bg-primary px-8 py-4 font-display text-sm font-bold tracking-widest text-primary-foreground transition hover:bg-primary-glow">REGISTER NOW</Link>
+        <Button asChild size="lg" className="glow mt-10"><Link to="/register">REGISTER NOW</Link></Button>
       </div>
     </section>
   );
@@ -421,7 +415,7 @@ export function SiteLayout({ children, loader = false }: { children: ReactNode; 
 export function Home() {
   return (
     <SiteLayout loader>
-      <Hero /><Lore /><Stats /><Sponsors /><Closing />
+      <Hero /><Lore /><Access showRegistration={false} /><Stats /><Gallery /><Sponsors /><Closing />
     </SiteLayout>
   );
 }
