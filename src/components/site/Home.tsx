@@ -23,7 +23,7 @@ const moreNav = [
 ] as const;
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="font-display text-xs tracking-[0.35em] text-primary uppercase">{children}</p>;
+  return <p className="inline-flex flex-wrap items-center gap-3 font-sans text-[10px] font-semibold tracking-[0.32em] text-accent uppercase"><span aria-hidden className="h-px w-6 bg-accent/70" />{children}</p>;
 }
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -48,8 +48,12 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 function Loader() {
   return (
     <div aria-hidden className="loader-fade pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-background">
-      <img src={images.logo} alt="" className="h-24 w-24 animate-pulse rounded-full object-cover" />
-      <p className="font-display text-xs tracking-[0.4em] text-muted-foreground uppercase">Initializing</p>
+      <div className="royal-ring relative rounded-full">
+        <div aria-hidden className="animate-orbit absolute -inset-3 rounded-full border border-dashed border-primary/40" />
+        <img src={images.logo} alt="" className="h-24 w-24 animate-pulse rounded-full object-cover" />
+      </div>
+      <p className="mt-3 font-display text-xs tracking-[0.4em] text-primary uppercase">Initializing</p>
+      <p className="text-[9px] tracking-[0.3em] text-accent uppercase">Neural link · Cerebrexia '26</p>
     </div>
   );
 }
@@ -59,11 +63,11 @@ function Header() {
   const { user } = useAccount();
   const more = <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="text-muted-foreground">More<ChevronDown /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="z-[70] w-44">{moreNav.map(n => <DropdownMenuItem key={n.to} asChild><Link to={n.to} onClick={() => setOpen(false)} activeProps={{ className: "text-primary" }}>{n.label}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 shadow-lg shadow-background/30 backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary before:to-transparent">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2">
-          <img src={images.logo} alt="Cerebrexia Logo" className="h-10 w-10 rounded-full border border-primary/60 object-cover" />
-          <span className="hidden font-display text-sm font-bold sm:block">CEREBREXIA</span>
+          <img src={images.logo} alt="Cerebrexia Logo" className="royal-ring h-10 w-10 rounded-full object-cover" />
+          <span className="hidden font-display text-sm font-bold tracking-[0.14em] sm:block">CEREBREXIA<span className="text-accent">'26</span></span>
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {nav.map(n => <Button asChild variant="ghost" key={n.to} className="px-3 text-muted-foreground"><Link to={n.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>{n.label}</Link></Button>)}
@@ -81,16 +85,27 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 text-center">
-      <img src={images.heroPoster} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-      <div className="absolute inset-0 bg-linear-to-b from-overlay/60 via-overlay/30 to-background" />
-      <div className="relative w-full max-w-6xl pt-20">
-        <Eyebrow>India's Biggest Medical College</Eyebrow>
-        <p className="mt-2 text-sm tracking-[0.25em] text-foreground/80 uppercase">Cultural &amp; Sports Festival</p>
-        <h1 className="text-gold mt-6 font-display text-[11vw] font-black tracking-tight lg:text-9xl">CEREBREXIA'26</h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg text-foreground/85">Four days. Hundreds of stages. One incredible story, and you're in it. The 51st edition returns louder than ever.</p>
-        <a href="#lore" className="mt-14 inline-flex flex-col items-center gap-2 text-xs tracking-[0.4em] text-muted-foreground">
-          SCROLL <span className="h-10 w-px animate-pulse bg-primary" />
+    <section id="top" className="relative flex min-h-[100svh] items-end justify-center overflow-hidden px-5 pb-16 text-center sm:pb-20">
+      <img src={images.heroPoster} alt="Cerebrexia festival crowd and fireworks" fetchPriority="high" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-sm" />
+      <img src={images.cyberHero} alt="The Crowned Intellect presiding over a neon festival crowd" fetchPriority="high" className="image-cyber absolute inset-0 mx-auto h-full w-full max-w-[1500px] object-cover object-center [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
+      <div className="hero-vignette absolute inset-0" />
+      <div aria-hidden className="absolute inset-x-0 top-16 mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-primary/60 to-transparent" />
+      <p aria-hidden className="absolute left-5 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[9px] tracking-[0.4em] text-primary/70 uppercase lg:block">Neural Festival · IGIMS Patna</p>
+      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">18—20 December 2026</p>
+      <div className="relative w-full max-w-7xl pt-32">
+        <div className="mx-auto inline-flex items-center gap-3 border border-accent/40 bg-overlay/45 px-4 py-2 backdrop-blur-md">
+          <span className="size-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
+          <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Crowned Diagnosis · 51st Edition</p>
+        </div>
+        <h1 className="hero-title text-cyber mt-5 font-display font-black">CEREBREXIA<span className="text-gold">'26</span></h1>
+        <p className="mt-3 text-[10px] font-medium tracking-[0.28em] text-foreground/85 uppercase sm:text-xs sm:tracking-[0.38em]">India's Biggest Medical College Cultural &amp; Sports Festival</p>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">Four days. Hundreds of stages. One incredible story, and you're in it. The 51st edition returns louder than ever.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg" className="glow"><Link to="/events">Explore the arena</Link></Button>
+          <Button asChild size="lg" variant="outline" className="bg-overlay/45 backdrop-blur-md"><Link to="/basic-registration">Basic Registration</Link></Button>
+        </div>
+        <a href="#lore" className="mt-10 inline-flex flex-col items-center gap-2 text-[9px] tracking-[0.4em] text-muted-foreground uppercase">
+          Neural link active <span className="h-8 w-px animate-pulse bg-linear-to-b from-primary to-transparent" />
         </a>
       </div>
     </section>
@@ -103,13 +118,15 @@ export function Lore() {
       <div className="grid items-center gap-14 md:grid-cols-2">
         <Reveal>
           <Eyebrow>The Lore</Eyebrow>
-          <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">THE CROWNED DIAGNOSIS</h2>
+          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">THE CROWNED DIAGNOSIS</h2>
           <p className="mt-6 leading-relaxed text-muted-foreground">Once a year, IGIMS puts down its stethoscopes and picks up something louder. The wards go quiet, the mic checks begin, and a different kind of examination takes over — one measured in applause, not vitals.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">High above it all watches the Crowned Intellect — a mind crowned in gold and grief, weeping starlight over every raised hand in the crowd below. It does not reward the loudest symptom. It rewards the one that holds composure under the brightest lights.</p>
         </Reveal>
         <Reveal>
-          <div className="glow rounded-3xl border border-border bg-card p-8 text-center">
-            <img src={images.logo} alt="The Crowned Intellect" loading="lazy" className="mx-auto h-56 w-56 rounded-full object-cover" />
+          <div className="cyber-panel glow p-8 text-center">
+            <div className="royal-ring relative mx-auto size-56 overflow-hidden rounded-full">
+              <img src={images.cyberHero} alt="The Crowned Intellect" loading="lazy" className="image-cyber h-full w-full scale-150 object-cover object-[50%_20%]" />
+            </div>
             <p className="mt-6 text-xs tracking-[0.3em] text-muted-foreground uppercase">The Presiding Figure</p>
             <h3 className="mt-2 font-display text-2xl font-bold text-primary">THE CROWNED INTELLECT</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Part diagnosis, part decree. The Crowned Intellect presides over Cerebrexia the way a senior clinician reads a chart — missing nothing, rushing nothing. Every category, from the debate floor to the football pitch, unfolds under its watch. Step into any of the 70+ events and you step into its court.</p>
@@ -129,14 +146,14 @@ export function Access({ showRegistration = true }: { showRegistration?: boolean
     <section id="register" className="mx-auto max-w-6xl px-5 py-24 text-center">
       <Reveal>
         <Eyebrow>Official Registration</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR ACCESS</h2>
+        <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR ACCESS</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Compete across 70+ sports and cultural events, or secure access to star pronites with Basic Registration (BR).</p>
       </Reveal>
       {showRegistration && <RegisterPanel />}
       <div className="mt-14 grid gap-6 text-left md:grid-cols-2">
         {cards.map((c) => (
           <Reveal key={c.title}>
-            <div className="group h-full rounded-3xl border border-border bg-card p-8 transition hover:border-primary hover:glow">
+            <div className="cyber-panel group h-full p-8 transition duration-500 hover:-translate-y-1 hover:border-primary/70 hover:glow">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">{c.tag}</span>
                 <span className="text-muted-foreground">{c.sub}</span>
@@ -179,13 +196,13 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <section className="border-y border-border bg-card/50 px-5 py-24 text-center">
+    <section className="relative overflow-hidden border-y border-border bg-secondary/20 px-5 py-24 text-center backdrop-blur-sm">
       <Eyebrow>Unleashing The Fire Within</Eyebrow>
       <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">One edition. Endless goosebumps.</h2>
       <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-10 md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label}>
-            <p className="text-gold font-display text-5xl font-black sm:text-6xl"><Counter to={s.value} suffix={s.suffix} /></p>
+            <p className="text-cyber font-display text-5xl font-black sm:text-6xl"><Counter to={s.value} suffix={s.suffix} /></p>
             <p className="mt-2 text-sm tracking-widest text-muted-foreground uppercase">{s.label}</p>
           </div>
         ))}
@@ -204,7 +221,7 @@ export function Cases() {
     <section id="events" className="mx-auto max-w-6xl px-5 py-28">
       <Reveal className="text-center">
         <Eyebrow>70+ Events on File</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR CASE</h2>
+        <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">CHOOSE YOUR CASE</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Register for multiple events freely. Fill in your candidate details once, and claim spots across any case with single-click ease.</p>
       </Reveal>
 
@@ -217,7 +234,7 @@ export function Cases() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(f)}
-              className={`rounded-full border px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition ${
+              className={`cyber-tab border px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition ${
                 active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary hover:text-primary"
               }`}
             >
@@ -228,7 +245,7 @@ export function Cases() {
       </div>
 
       {filter === "Basic Registration (BR)" ? (
-        <p className="mx-auto mt-12 max-w-xl rounded-2xl border border-border bg-card p-8 text-center leading-relaxed text-muted-foreground">
+        <p className="cyber-panel mx-auto mt-12 max-w-xl p-8 text-center leading-relaxed text-muted-foreground">
           Basic Registration (BR) is your pass to the pronites — Opening Night, Star Night and Pro Night — not an event slot.{" "}
           <Link to="/basic-registration" className="font-semibold text-primary">See Basic Registration (BR) →</Link>
         </p>
@@ -239,7 +256,7 @@ export function Cases() {
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((e) => (
-              <article key={e.title} className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary/60">
+              <article key={e.title} className="cyber-panel group overflow-hidden transition duration-500 hover:-translate-y-1 hover:border-primary/70 hover:glow">
                 <div className="relative overflow-hidden">
                   <img src={e.img} alt={e.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-overlay via-overlay/25 to-transparent" />
@@ -294,7 +311,7 @@ function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; 
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-overlay/80 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={`${event.title} guidelines`} className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-primary/40 bg-card" onClick={(e) => e.stopPropagation()}>
+      <div role="dialog" aria-modal="true" aria-label={`${event.title} guidelines`} className="cyber-panel glow flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4 border-b border-border p-5">
           <div className="min-w-0">
             <p className="text-[10px] font-semibold tracking-[0.25em] text-muted-foreground uppercase">{event.cat} · Guidelines</p>
@@ -316,7 +333,7 @@ export function Gallery() {
     <div className="overflow-hidden">
       <div className={`marquee flex w-max gap-4 ${reverse ? "reverse" : ""} ${paused ? "paused" : ""}`}>
         {[...imgs, ...imgs].map((src, i) => (
-          <img key={i} src={src} alt="" loading="lazy" className="h-52 w-72 shrink-0 rounded-2xl object-cover sm:h-64 sm:w-96" />
+          <img key={i} src={src} alt="" loading="lazy" className="image-cyber h-52 w-72 shrink-0 rounded-lg border border-border object-cover sm:h-64 sm:w-96" />
         ))}
       </div>
     </div>
@@ -326,7 +343,7 @@ export function Gallery() {
       <div className="mx-auto mb-12 flex max-w-6xl items-end justify-between gap-4 px-5">
         <div>
           <Eyebrow>Moments Worth Reliving</Eyebrow>
-          <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">GALLERY</h2>
+          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">GALLERY</h2>
         </div>
         <button type="button" onClick={() => setPaused((p) => !p)} className="shrink-0 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary hover:text-primary">
           {paused ? "Play" : "Pause"}
@@ -343,14 +360,14 @@ export function Gallery() {
 export function Sponsors() {
   return (
     <section className="mx-auto grid max-w-6xl gap-8 px-5 py-24 md:grid-cols-2">
-      <Reveal className="rounded-3xl border border-border bg-card p-8 text-center">
+      <Reveal className="cyber-panel p-8 text-center">
         <Eyebrow>Presented By</Eyebrow>
         <h2 className="mt-3 font-display text-3xl font-bold">TITLE SPONSOR</h2>
         <p className="mt-2 text-sm text-muted-foreground">Proudly presented by Jeevandan Health — Cerebrexia '26, The Crowned Diagnosis</p>
         <img src={images.titleSponsor} alt="Cerebrexia '26 Official Title Sponsor — Jeevandan Health" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
         <a href="https://jeevandanhealth.org/" target="_blank" rel="noreferrer" className="mt-6 inline-block font-semibold text-primary">Click here →</a>
       </Reveal>
-      <Reveal className="rounded-3xl border border-border bg-card p-8 text-center">
+      <Reveal className="cyber-panel p-8 text-center">
         <Eyebrow>Powered By</Eyebrow>
         <h2 className="mt-3 font-display text-3xl font-bold">POWER SPONSOR</h2>
         <p className="mt-2 text-sm text-muted-foreground">Proudly supporting Cerebrexia '26 — The Crowned Diagnosis</p>
@@ -364,7 +381,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="mx-auto max-w-4xl px-5 py-24">
-      <h2 className="text-gold text-center font-display text-3xl font-bold sm:text-5xl">GOT QUESTIONS? WE HAVE ANSWERS.</h2>
+      <h2 className="text-cyber text-center font-display text-3xl font-bold sm:text-5xl">GOT QUESTIONS? WE HAVE ANSWERS.</h2>
       <p className="mt-4 text-center text-muted-foreground">Clear answers for planning your arrival, participation and three-day experience.</p>
       <div className="mt-12 divide-y divide-border border-y border-border">
         {faqs.map((f, i) => {
@@ -388,10 +405,10 @@ export function Faq() {
 export function Closing() {
   return (
     <section className="relative overflow-hidden px-5 py-28 text-center">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--accent),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--secondary),transparent_70%)] opacity-70" />
       <div className="relative">
         <Eyebrow>IGIMS's Biggest Annual Fest</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-[11vw] font-black sm:text-7xl">CEREBREXIA'26</h2>
+        <h2 className="text-cyber mt-4 font-display text-[11vw] font-black sm:text-7xl">CEREBREXIA'26</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Four days. Six courts of competition. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
         <Button asChild size="lg" className="glow mt-10"><Link to="/register">REGISTER NOW</Link></Button>
       </div>
@@ -401,12 +418,13 @@ export function Closing() {
 
 export function SiteLayout({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="cyber-shell min-h-screen bg-background font-sans text-foreground">
       {loader && <Loader />}
       <Header />
       <main className={loader ? "" : "pt-16"}>{children}</main>
-      <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
-        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <Link to="/policies" className="text-primary">Policies</Link>
+      <footer className="relative border-t border-border bg-overlay/40 px-5 py-8 text-center text-xs tracking-[0.08em] text-muted-foreground">
+        <div className="circuit-divider absolute inset-x-0 top-0" />
+        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <Link to="/policies" className="text-accent">Policies</Link>
       </footer>
     </div>
   );
@@ -420,14 +438,14 @@ export function Home() {
   );
 }
 
-const card = "rounded-3xl border border-border bg-card p-7";
+const card = "cyber-panel p-7";
 
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal>
         <Eyebrow>The Host Campus</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-5xl">WHERE MEDICINE MEETS CULTURE</h2>
+        <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">WHERE MEDICINE MEETS CULTURE</h2>
         <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{about.intro}</p>
         <p className="mt-4 font-display text-primary">A journey of talent, knowledge, creativity and celebration.</p>
       </Reveal>
@@ -466,12 +484,12 @@ export function Pronites() {
     <section id="pronites" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal className="text-center">
         <Eyebrow>The Headline Evenings</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">PRONITES</h2>
+        <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">PRONITES</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Three nights, one growing crescendo. Included with Basic Registration (BR) — artist names to be announced.</p>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {pronites.map((n) => (
-          <Reveal key={n.tag} className="overflow-hidden rounded-3xl border border-border bg-card">
+          <Reveal key={n.tag} className="cyber-panel overflow-hidden">
             <img src={n.img} alt={n.tag} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <div className="p-6">
               <p className="text-[11px] tracking-[0.25em] text-primary uppercase">{n.day} · {n.date}</p>
@@ -492,10 +510,10 @@ export function Accommodation() {
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <Reveal>
           <Eyebrow>Staying on Campus · 17 to 20 Dec</Eyebrow>
-          <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
+          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
           <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '26, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹150/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
         </Reveal>
-        <Reveal className="glow rounded-2xl border border-primary/40 bg-card px-7 py-5">
+        <Reveal className="cyber-panel glow px-7 py-5">
           <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>
           <p className="font-display text-3xl font-bold">₹150 <span className="font-sans text-sm text-muted-foreground">/ day</span></p>
         </Reveal>
@@ -532,7 +550,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
       <Reveal className="text-center">
         <Eyebrow>Referral Desk</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-4xl font-bold sm:text-6xl">GET IN TOUCH</h2>
+        <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">GET IN TOUCH</h2>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         <Reveal className={card}>
@@ -562,11 +580,11 @@ export function Policies() {
     <section id="policies" className="mx-auto max-w-5xl px-5 py-24">
       <Reveal className="text-center">
         <Eyebrow>Official Institutional Compliance</Eyebrow>
-        <h2 className="text-gold mt-4 font-display text-3xl font-bold sm:text-5xl">POLICIES & COMPLIANCE</h2>
+        <h2 className="text-cyber mt-4 font-display text-3xl font-bold sm:text-5xl">POLICIES & COMPLIANCE</h2>
       </Reveal>
       <div className="mt-10 flex flex-wrap justify-center gap-2">
         {policies.map((p) => (
-          <button key={p.id} type="button" aria-pressed={tab === p.id} onClick={() => setTab(p.id)} className={`rounded-full border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition ${tab === p.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}>{p.title}</button>
+          <button key={p.id} type="button" aria-pressed={tab === p.id} onClick={() => setTab(p.id)} className={`cyber-tab border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition ${tab === p.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}>{p.title}</button>
         ))}
       </div>
       <div className={`${card} mt-8`}>

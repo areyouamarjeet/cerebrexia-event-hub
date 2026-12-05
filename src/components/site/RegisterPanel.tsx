@@ -65,7 +65,7 @@ export function RegisterPanel({ startEditing = false }: { startEditing?: boolean
     void queryClient.invalidateQueries({ queryKey: ["festival-account"] });
   }
 
-  const box = "mx-auto mt-12 max-w-xl rounded-3xl border border-primary/40 bg-card p-7 text-left glow";
+  const box = "cyber-panel glow mx-auto mt-12 max-w-xl p-7 text-left";
   if (!ready) return <div className={box}><p className="text-sm text-muted-foreground">Loading…</p></div>;
 
   if (!user) return (
@@ -102,7 +102,7 @@ export function RegisterPanel({ startEditing = false }: { startEditing?: boolean
     <label className="block">
       <span className="text-sm font-semibold">{label}</span>
       <input type={type} autoComplete={auto} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-        className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-hidden focus:border-primary" />
+        className="mt-1 w-full rounded-sm border border-border bg-background/70 px-4 py-2.5 text-sm outline-hidden transition focus:border-primary focus:shadow-[0_0_18px_-8px_var(--color-primary)]" />
       {errors[k] && <span className="mt-1 block text-xs text-destructive">{errors[k]}</span>}
     </label>
   );

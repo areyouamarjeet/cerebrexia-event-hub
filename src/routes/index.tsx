@@ -10,8 +10,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "70+ events and star pronites at IGIMS Patna, December 18–20, 2026." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://www.cerebrexiaigims.com/events-bg-poster.webp" },
-      { name: "twitter:image", content: "https://www.cerebrexiaigims.com/events-bg-poster.webp" },
     ],
   }),
   component: Home,

@@ -3,6 +3,7 @@ const A = "https://www.cerebrexiaigims.com";
 export const images = {
   logo: `${A}/assets/logo-vVsmndta.webp`,
   heroPoster: `${A}/events-bg-poster.webp`,
+  cyberHero: "/cyber-regal-hero.webp",
   eventsPoster: `${A}/events-section-poster.webp`,
   titleSponsor: `${A}/assets/title_sponsor-BewLCF_Z.webp`,
   powerSponsor: `${A}/assets/power_sponsor-DhoMhkFR.webp`,
