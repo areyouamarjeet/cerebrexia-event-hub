@@ -38,3 +38,4 @@ use the editor.
 
 - Shared account state lives in AccountContext; public account pages show sign-in inline and private reads are owner-scoped through RLS.
 - Festival user IDs are assigned by the profile trigger; BR IDs are issued idempotently by the profile-validated database function, never by the browser. Payment state cannot be changed by users.
+- Site-wide animated neural network background is NeuralBackground (canvas, fixed z-0) rendered in SiteLayout; content sits at z-[1] — one place for the effect on every page.

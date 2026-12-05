@@ -1,3 +1,4 @@
+import { NeuralBackground } from "./NeuralBackground";
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
 import heroVideo from "@/assets/videos/cerebrexia-hero-loop.mp4.asset.json";
@@ -431,10 +432,11 @@ export function Closing() {
 export function SiteLayout({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
     <div className="cyber-shell min-h-screen bg-background font-sans text-foreground">
+      <NeuralBackground />
       {loader && <Loader />}
       <Header />
-      <main className={loader ? "" : "pt-16"}>{children}</main>
-      <footer className="relative border-t border-border bg-overlay/40 px-5 py-8 text-center text-xs tracking-[0.08em] text-muted-foreground">
+      <main className={`relative z-[1] ${loader ? "" : "pt-16"}`}>{children}</main>
+      <footer className="relative z-[1] border-t border-border bg-overlay/40 px-5 py-8 text-center text-xs tracking-[0.08em] text-muted-foreground">
         <div className="circuit-divider absolute inset-x-0 top-0" />
         © 2027 Cerebrexia · IGIMS Patna · December 18–20, 2027 · <Link to="/policies" className="text-accent">Policies</Link>
       </footer>
