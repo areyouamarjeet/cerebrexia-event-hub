@@ -36,6 +36,7 @@ export function quoteWithPromo(quote: RegistrationQuote, promoCode?: string) {
   return { promoCode: percent === null ? null : promoCode!.trim().toUpperCase(), promoPercent: percent, promoDiscount, total: afterGroupOffer - promoDiscount };
 }
 
-export function registrationStatus(brCode: string | null) {
+export function registrationStatus(brCode: string | null, paymentStatus?: string) {
+  if (paymentStatus === "paid") return "Paid & active";
   return brCode ? "Payment pending" : "Not registered";
 }

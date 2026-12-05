@@ -28,13 +28,17 @@ export function useAccountDetails() {
     queryKey: ["festival-account", user?.id], enabled: Boolean(user),
     queryFn: async () => {
       if (!user) throw new Error("Sign in required");
-      const [profile, credentials] = await Promise.all([
+      const [profile, credentials, orders, passes] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).single(),
         supabase.from("registration_credentials").select("*").eq("user_id", user.id).single(),
+        supabase.from("basic_registration_orders").select("*").eq("buyer_id", user.id).order("created_at", { ascending: false }),
+        supabase.from("basic_registration_passes").select("*").eq("buyer_id", user.id).order("created_at", { ascending: false }),
       ]);
       if (profile.error) throw profile.error;
       if (credentials.error) throw credentials.error;
-      return { profile: profile.data, credentials: credentials.data };
+      if (orders.error) throw orders.error;
+      if (passes.error) throw passes.error;
+      return { profile: profile.data, credentials: credentials.data, orders: orders.data, passes: passes.data };
     },
   });
   return { user, ready, ...query };

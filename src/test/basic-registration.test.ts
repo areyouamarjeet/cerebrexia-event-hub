@@ -4,6 +4,7 @@ describe("Basic Registration", () => {
   it("keeps the reference single pass fee at 2000 rupees", () => expect(BASIC_REGISTRATION_FEE).toBe(2000));
   it("does not activate entry when a BR ID is issued", () => expect(registrationStatus("BR-26-000001")).toBe("Payment pending"));
   it("does not report registration before an ID exists", () => expect(registrationStatus(null)).toBe("Not registered"));
+  it("activates entry only when verified payment status is paid", () => expect(registrationStatus("BR-26-000001", "paid")).toBe("Paid & active"));
   it("gives one free BR when buying 9 paid BRs", () => {
     expect(quoteRegistration(9)).toMatchObject({ paidQuantity: 9, freeQuantity: 1, totalQuantity: 10, groupDiscount: 2000 });
   });

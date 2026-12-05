@@ -14,6 +14,109 @@ export type Database = {
   }
   public: {
     Tables: {
+      basic_registration_orders: {
+        Row: {
+          buyer_id: string
+          created_at: string
+          currency: string
+          free_quantity: number
+          group_discount_paise: number
+          id: string
+          paid_at: string | null
+          paid_quantity: number
+          promo_code: string | null
+          promo_discount_paise: number
+          promo_percent_off: number
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: string
+          subtotal_paise: number
+          total_paise: number
+          unit_amount_paise: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_id: string
+          created_at?: string
+          currency?: string
+          free_quantity: number
+          group_discount_paise: number
+          id?: string
+          paid_at?: string | null
+          paid_quantity: number
+          promo_code?: string | null
+          promo_discount_paise?: number
+          promo_percent_off?: number
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string
+          subtotal_paise: number
+          total_paise: number
+          unit_amount_paise: number
+          updated_at?: string
+        }
+        Update: {
+          buyer_id?: string
+          created_at?: string
+          currency?: string
+          free_quantity?: number
+          group_discount_paise?: number
+          id?: string
+          paid_at?: string | null
+          paid_quantity?: number
+          promo_code?: string | null
+          promo_discount_paise?: number
+          promo_percent_off?: number
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string
+          subtotal_paise?: number
+          total_paise?: number
+          unit_amount_paise?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      basic_registration_passes: {
+        Row: {
+          br_code: string
+          buyer_id: string
+          created_at: string
+          id: string
+          order_id: string
+          position: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          br_code: string
+          buyer_id: string
+          created_at?: string
+          id?: string
+          order_id: string
+          position: number
+          status?: string
+        }
+        Update: {
+          br_code?: string
+          buyer_id?: string
+          created_at?: string
+          id?: string
+          order_id?: string
+          position?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "basic_registration_passes_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "basic_registration_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           college: string | null
@@ -53,6 +156,9 @@ export type Database = {
           br_code: string | null
           br_requested_at: string | null
           created_at: string
+          paid_at: string | null
+          payment_status: string
+          razorpay_payment_id: string | null
           user_code: string
           user_id: string
         }
@@ -61,6 +167,9 @@ export type Database = {
           br_code?: string | null
           br_requested_at?: string | null
           created_at?: string
+          paid_at?: string | null
+          payment_status?: string
+          razorpay_payment_id?: string | null
           user_code?: string
           user_id: string
         }
@@ -68,6 +177,9 @@ export type Database = {
           br_code?: string | null
           br_requested_at?: string | null
           created_at?: string
+          paid_at?: string | null
+          payment_status?: string
+          razorpay_payment_id?: string | null
           user_code?: string
           user_id?: string
         }
@@ -81,17 +193,112 @@ export type Database = {
           },
         ]
       }
+      registration_promo_codes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          percent_off: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          percent_off: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          percent_off?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      attach_basic_registration_razorpay_order: {
+        Args: { p_order_id: string; p_razorpay_order_id: string }
+        Returns: {
+          buyer_id: string
+          created_at: string
+          currency: string
+          free_quantity: number
+          group_discount_paise: number
+          id: string
+          paid_at: string | null
+          paid_quantity: number
+          promo_code: string | null
+          promo_discount_paise: number
+          promo_percent_off: number
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: string
+          subtotal_paise: number
+          total_paise: number
+          unit_amount_paise: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "basic_registration_orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_basic_registration_order: {
+        Args: {
+          p_order_id: string
+          p_paid_quantity: number
+          p_promo_code?: string
+        }
+        Returns: {
+          buyer_id: string
+          created_at: string
+          currency: string
+          free_quantity: number
+          group_discount_paise: number
+          id: string
+          paid_at: string | null
+          paid_quantity: number
+          promo_code: string | null
+          promo_discount_paise: number
+          promo_percent_off: number
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: string
+          subtotal_paise: number
+          total_paise: number
+          unit_amount_paise: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "basic_registration_orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      issue_registration_br_codes: {
+        Args: { p_count: number }
+        Returns: string[]
+      }
+      mark_basic_registration_order_paid: {
+        Args: { p_order_id: string; p_payment_id?: string }
+        Returns: boolean
+      }
       request_basic_registration: {
         Args: Record<PropertyKey, never>
         Returns: {
           br_code: string | null
           br_requested_at: string | null
           created_at: string
+          paid_at: string | null
+          payment_status: string
+          razorpay_payment_id: string | null
           user_code: string
           user_id: string
         }

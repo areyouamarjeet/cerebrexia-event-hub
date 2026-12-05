@@ -15,6 +15,34 @@
       "when": 1796447581424,
       "tag": "0001_festival_registration_credentials",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796493110272,
+      "tag": "0002_basic_registration_razorpay_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796493169651,
+      "tag": "0003_fix_create_registration_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796493224141,
+      "tag": "0004_retire_registration_order_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796493556913,
+      "tag": "0005_allow_max_group_br_codes",
+      "breakpoints": true
     }
   ]
 }

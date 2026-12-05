@@ -9,7 +9,9 @@
 - [x] Remove remaining white from wordmark and match event frames to supplied reference
 - [x] Match event boxes more closely to Techfest’s sculpted crown, title plate and lower frame
 - [x] Add repeating 9+1 group quantities and totals to Basic Registration
-- [ ] Add promo-code entry and server-validated discounts
-- [ ] Connect Razorpay after confirmation and secure keys (built-in payments unavailable for India and this product)
-- [ ] Connect checkout, verified payment confirmation and pass activation
-- [ ] Test group pricing, promo rules and the signed-in purchase flow
+- [x] Add promo-code entry and server-validated discounts
+- [x] Connect Razorpay after confirmation and secure keys (built-in payments unavailable for India and this product)
+- [x] Connect checkout, verified payment confirmation and pass activation logic
+- [x] Test group pricing, promo rules and signed-in order creation
+- [ ] Complete a Razorpay test payment and confirm pass activation (waiting for a user-completed test payment)
+- [ ] Configure Razorpay test and live webhooks in the Razorpay dashboard
