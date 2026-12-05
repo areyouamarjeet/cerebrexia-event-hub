@@ -1,4 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
+import eventBase from "@/assets/event-base-frame.svg.asset.json";
+import eventTitle from "@/assets/event-title-frame.svg.asset.json";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -263,21 +266,24 @@ export function Cases() {
           <p className="mt-10 text-center text-xs tracking-[0.3em] text-muted-foreground uppercase">
             {shown.length} of {events.length} cases listed
           </p>
-          <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 justify-items-center gap-x-8 gap-y-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {shown.map((e) => (
               <article key={e.title} className="event-frame group relative flex min-w-0 flex-col transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
-                <div aria-hidden className="event-crest"><span /></div>
-                <div className="event-photo-frame relative px-3 pt-4">
+                <img src={eventCrown.url} alt="" aria-hidden className="event-crest" />
+                <div className="event-photo-frame relative px-4 pb-6 pt-6">
                   <img src={e.img} alt={e.title} loading="lazy" className="event-photo aspect-[4/3] w-full object-cover" />
                 </div>
-                <div className="event-details flex flex-1 flex-col px-4 pb-5 pt-3">
-                  <h3 className="flex min-h-14 items-center justify-center text-center font-sans text-sm font-bold leading-snug text-event-ink">{e.title}</h3>
-                  <div className="event-card-divider my-3" />
-                  <div className="mt-auto grid grid-cols-2 gap-2">
-                    <Button variant="outline" size="sm" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="event-action px-1 font-sans text-[9px] tracking-normal">Guidelines</Button>
+                <div className="event-title-panel relative z-10 -mt-12 flex h-24 shrink-0 items-center justify-center px-5 pb-1 pt-6">
+                  <img src={eventTitle.url} alt="" aria-hidden className="absolute inset-0 h-full w-full" />
+                  <h3 className="relative text-center font-sans text-[13px] font-bold leading-snug text-event-ink">{e.title}</h3>
+                </div>
+                <div className="event-details relative -mt-6 flex flex-1 flex-col px-6 pb-5 pt-8">
+                  <img src={eventBase.url} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+                  <div className="relative grid grid-cols-2 gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="event-action px-1 font-sans text-[9px] tracking-normal">Explore</Button>
                     <Button asChild variant="outline" size="sm" className="event-action px-1 font-sans text-[9px] tracking-normal"><Link to="/register">Register</Link></Button>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 bg-event-ink px-2 py-2 font-sans text-[9px] font-semibold uppercase text-event-surface"><span>{e.cat}</span><span>Case {String(e.n).padStart(2, "0")}</span></div>
+                  <div className="relative mt-3 flex items-center justify-between gap-2 rounded-sm bg-event-ink px-2 py-1.5 font-sans text-[9px] font-semibold uppercase text-event-surface"><span>{e.cat}</span><span>Case {String(e.n).padStart(2, "0")}</span></div>
                 </div>
               </article>
             ))}

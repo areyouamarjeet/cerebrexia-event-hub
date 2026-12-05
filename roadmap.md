@@ -7,3 +7,4 @@
 - [x] Update festival branding and displayed dates to 2027
 - [x] Verify opening transition, page artwork and navigation
 - [x] Remove remaining white from wordmark and match event frames to supplied reference
+- [x] Match event boxes more closely to Techfest’s sculpted crown, title plate and lower frame
