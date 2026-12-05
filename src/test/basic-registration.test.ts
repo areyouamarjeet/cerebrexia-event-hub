@@ -16,8 +16,9 @@ describe("Basic Registration", () => {
     expect(() => quoteRegistration(1.5)).toThrow();
     expect(() => quoteRegistration(0)).toThrow();
   });
-  it("applies the introductory CEREBREXIA10 code for 10 percent off after the group offer", () => {
-    expect(quoteWithPromo(quoteRegistration(9), "cerebrexia10")).toMatchObject({ promoPercent: 10, promoDiscount: 1800, total: 16200 });
+  it("applies TEST99 for 99 percent off after the group offer", () => {
+    expect(quoteWithPromo(quoteRegistration(9), "test99")).toMatchObject({ promoCode: "TEST99", promoPercent: 99, promoDiscount: 17820, total: 180 });
+    expect(quoteWithPromo(quoteRegistration(1), "TEST99")).toMatchObject({ promoDiscount: 1980, total: 20 });
   });
   it("rejects an unknown promo code", () => expect(() => quoteWithPromo(quoteRegistration(1), "NOTREAL")).toThrow("Invalid promo code"));
 });

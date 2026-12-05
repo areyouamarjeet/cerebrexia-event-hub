@@ -21,7 +21,7 @@ export function quoteRegistration(quantity: number): RegistrationQuote {
   return { paidQuantity: quantity, freeQuantity, totalQuantity: quantity + freeQuantity, subtotal, groupDiscount };
 }
 
-export const REGISTRATION_PROMO_CODES = { CEREBREXIA10: 10 } as const;
+export const REGISTRATION_PROMO_CODES = { TEST99: 99 } as const;
 
 export function promoPercent(input: string) {
   const code = input.trim().toUpperCase();
