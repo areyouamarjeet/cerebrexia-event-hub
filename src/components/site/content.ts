@@ -1,5 +1,5 @@
 import logoAsset from "@/assets/crowned-logo.png.asset.json";
-import wordmarkAsset from "@/assets/cerebrexia-27-wordmark.png.asset.json";
+import wordmarkAsset from "@/assets/cerebrexia-27-transparent.png.asset.json";
 import portraitAsset from "@/assets/crowned-portrait.png.asset.json";
 import sceneAsset from "@/assets/royal-festival-scene.png.asset.json";
 

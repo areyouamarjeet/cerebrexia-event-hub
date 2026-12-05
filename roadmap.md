@@ -6,3 +6,4 @@
 - [x] Add supplied artwork and old-to-new logo opening transition
 - [x] Update festival branding and displayed dates to 2027
 - [x] Verify opening transition, page artwork and navigation
+- [x] Remove remaining white from wordmark and match event frames to supplied reference

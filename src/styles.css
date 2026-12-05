@@ -38,6 +38,8 @@
   --color-ring-offset-background: var(--background);
   --color-primary-glow: var(--primary-glow);
   --color-overlay: var(--overlay);
+  --color-event-surface: var(--event-surface);
+  --color-event-ink: var(--event-ink);
   --font-display: "Cinzel", Georgia, serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
 }
@@ -65,6 +67,8 @@
   --input: oklch(0.84 0.15 195 / 32%);
   --ring: oklch(0.81 0.14 84);
   --overlay: oklch(0.08 0.035 285);
+  --event-surface: oklch(0.94 0.009 220);
+  --event-ink: oklch(0.3 0.08 285);
   --gradient-cyber: linear-gradient(105deg, oklch(0.92 0.1 195), oklch(0.75 0.17 235) 42%, oklch(0.74 0.16 300) 72%, oklch(0.88 0.13 90));
   --gradient-gold: linear-gradient(120deg, oklch(0.67 0.13 70), oklch(0.9 0.12 92), oklch(0.67 0.13 70));
   --shadow-glow: 0 0 55px -14px oklch(0.84 0.15 195 / 55%), 0 0 90px -30px oklch(0.66 0.22 255 / 50%);
@@ -240,6 +244,69 @@
 
 @utility brand-wordmark {
   filter: drop-shadow(0 0 1px var(--accent)) drop-shadow(0 0 12px color-mix(in oklab, var(--primary) 35%, transparent));
+}
+
+@utility event-frame {
+  padding: 2px;
+  background: var(--gradient-gold);
+  border-radius: 8px;
+  filter: drop-shadow(0 5px 15px color-mix(in oklab, var(--accent) 15%, transparent));
+}
+
+@utility event-crest {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -10px;
+  height: 15px;
+  border-top: 2px solid var(--event-surface);
+  border-bottom: 3px solid var(--accent);
+  background: var(--overlay);
+  clip-path: polygon(0 40%, 34% 40%, 42% 0, 50% 40%, 58% 0, 66% 40%, 100% 40%, 96% 100%, 4% 100%);
+  & span {
+    position: absolute;
+    left: calc(50% - 4px);
+    top: 1px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: var(--primary);
+    border: 1px solid var(--event-surface);
+  }
+}
+
+@utility event-photo-frame {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--overlay) 14%, transparent) 3px 4px), var(--gradient-gold);
+}
+
+@utility event-photo {
+  border-radius: 8px 8px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 84% 100%, 16% 100%, 0 88%);
+  border: 1px solid var(--event-ink);
+}
+
+@utility event-details {
+  background: var(--event-surface);
+  border-radius: 0 0 6px 6px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 92% 100%, 68% 100%, 64% calc(100% - 4px), 36% calc(100% - 4px), 32% 100%, 8% 100%, 0 calc(100% - 8px));
+}
+
+@utility event-card-divider {
+  height: 2px;
+  background: var(--gradient-gold);
+}
+
+@utility event-action {
+  &.event-action {
+    background: transparent;
+    border-color: var(--event-ink);
+    color: var(--event-ink);
+  }
+  &.event-action:hover {
+    background: var(--event-ink);
+    color: var(--event-surface);
+    border-color: var(--event-ink);
+  }
 }
 
 @keyframes orbit {

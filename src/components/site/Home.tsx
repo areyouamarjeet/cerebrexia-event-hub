@@ -263,25 +263,21 @@ export function Cases() {
           <p className="mt-10 text-center text-xs tracking-[0.3em] text-muted-foreground uppercase">
             {shown.length} of {events.length} cases listed
           </p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((e) => (
-              <article key={e.title} className="cyber-panel group overflow-hidden transition duration-500 hover:-translate-y-1 hover:border-primary/70 hover:glow">
-                <div className="relative overflow-hidden">
-                  <img src={e.img} alt={e.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-overlay via-overlay/25 to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-background/75 px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.2em] text-primary backdrop-blur-sm">
-                    Nº {String(e.n).padStart(2, "0")}/{events.length}
-                  </span>
-                  <span className="absolute right-3 top-3 rounded-full border border-primary/40 bg-overlay/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-foreground/90 uppercase backdrop-blur-sm">
-                    {e.cat}
-                  </span>
+              <article key={e.title} className="event-frame group relative flex min-w-0 flex-col transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
+                <div aria-hidden className="event-crest"><span /></div>
+                <div className="event-photo-frame relative px-3 pt-4">
+                  <img src={e.img} alt={e.title} loading="lazy" className="event-photo aspect-[4/3] w-full object-cover" />
                 </div>
-                <div className="p-5">
-                  <h3 className="font-display text-lg leading-snug font-bold">{e.emoji} {e.title}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="rounded-full border border-border px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition hover:border-primary hover:text-primary">Guidelines</button>
-                    <Link to="/register" className="rounded-full bg-primary px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-foreground transition hover:bg-primary-glow">Sign in to register</Link>
+                <div className="event-details flex flex-1 flex-col px-4 pb-5 pt-3">
+                  <h3 className="flex min-h-14 items-center justify-center text-center font-sans text-sm font-bold leading-snug text-event-ink">{e.title}</h3>
+                  <div className="event-card-divider my-3" />
+                  <div className="mt-auto grid grid-cols-2 gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="event-action px-1 font-sans text-[9px] tracking-normal">Guidelines</Button>
+                    <Button asChild variant="outline" size="sm" className="event-action px-1 font-sans text-[9px] tracking-normal"><Link to="/register">Register</Link></Button>
                   </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 bg-event-ink px-2 py-2 font-sans text-[9px] font-semibold uppercase text-event-surface"><span>{e.cat}</span><span>Case {String(e.n).padStart(2, "0")}</span></div>
                 </div>
               </article>
             ))}
