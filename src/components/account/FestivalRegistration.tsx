@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { useAccountDetails, useAccount } from "./AccountContext";
 import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { supabase } from "@/integrations/supabase/client";
-import { bookingFeePaise, bookingInput, formsForEvent, validateAnswers, validIdBytes, ID_BUCKET, ID_TYPES, MAX_ID_BYTES, STAY_DATES, type Answers, type EventForm, type FormField } from "@/lib/festival-registration";
+import { bookingFeePaise, bookingInput, hasPaidBR, eventIncludedWithBR, formsForEvent, validateAnswers, validIdBytes, ID_BUCKET, ID_TYPES, MAX_ID_BYTES, STAY_DATES, type Answers, type EventForm, type FormField } from "@/lib/festival-registration";
 import { startFestivalCheckout, confirmFestivalPayment } from "@/lib/festival-bookings.functions";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 
@@ -45,7 +45,8 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
   }, [slug, kind, form, account.data?.profile]);
   function change(key: string, value: string | string[]) { setAnswers(current => ({ ...current, [key]: value })); setOrderId(null); setMessage(null); }
   let total: number | null = null;
-  try { total = bookingFeePaise(kind, slug, answers); } catch { /* Await required pricing selections. */ }
+  const includedWithBR = kind === "event" && hasPaidBR(account.data?.orders ?? [], account.data?.credentials) && eventIncludedWithBR(slug);
+  try { total = bookingFeePaise(kind, slug, answers, includedWithBR); } catch { /* Await required pricing selections. */ }
   async function upload(field: FormField, file: File | undefined) {
     if (!file || !account.user) return;
     setUploading(field.entry_id); setError(null);
@@ -97,6 +98,7 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
     return <label key={field.entry_id} className="block">{label}<input className={inputClass} value={typeof value === "string" ? value : ""} maxLength={1000} type={/email/i.test(field.label) ? "email" : /contact/i.test(field.label) ? "tel" : "text"} onChange={e => change(field.entry_id, e.target.value)} />{field.help && <span className="mt-1 block text-xs text-muted-foreground">{field.help}</span>}</label>;
   }
   return <form onSubmit={pay} noValidate className="space-y-6">
+    {includedWithBR && <p className="flex items-center gap-2 text-sm text-primary"><Check className="size-4" />Included with your paid BR · No event fee</p>}
     {kind === "event" ? form?.fields.map(renderField) : <>
       <fieldset><legend className="text-sm font-semibold text-accent">1. Accommodation type</legend><div className="mt-3 grid gap-3 sm:grid-cols-2">{[["BOYS", "Boys Hostel Rooms"], ["GIRLS", "Girls Lodgings"]].map(([value, label]) => <Button type="button" key={value} variant={answers["lodging"] === value ? "default" : "outline"} className="h-auto min-h-16 whitespace-normal" aria-pressed={answers["lodging"] === value} onClick={() => value && change("lodging", value)}>{answers["lodging"] === value && <Check />}{label}</Button>)}</div></fieldset>
       <fieldset><div className="flex flex-wrap items-center justify-between gap-2"><legend className="text-sm font-semibold text-accent">2. Choose stay dates</legend><Button type="button" variant="ghost" size="sm" onClick={() => change("dates", [...STAY_DATES])}>Select all 4 days</Button></div><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{STAY_DATES.map(date => { const dates = Array.isArray(answers["dates"]) ? answers["dates"] : []; const active = dates.includes(date); return <Button type="button" key={date} variant={active ? "default" : "outline"} className="h-24 flex-col gap-1" aria-pressed={active} onClick={() => change("dates", active ? dates.filter(d => d !== date) : [...dates, date])}><CalendarDays className="size-4" /><span>{date.slice(-2)} December</span><span className="text-xs">{active ? "✓ ₹150" : "+ ₹150"}</span></Button>; })}</div></fieldset>

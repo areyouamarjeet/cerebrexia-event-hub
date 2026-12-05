@@ -1,4 +1,6 @@
 # Website updates
+- [x] Apply paid-BR fee waivers, retaining workshop and sports fees; verify server eligibility with tests and unpaid fees in the signed-in UI
+- [ ] Verify waived-event registration with a real paid-BR account (waiting for a completed BR payment)
 - [x] Register Mix Cricket and Kho Kho for free without payment
 - [x] Add screenshot-matched event forms and private college ID uploads
 - [x] Add accommodation booking form matching the original site

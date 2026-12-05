@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { bookingFeePaise, validateAnswers, formsForEvent, validIdBytes } from "@/lib/festival-registration";
+import { bookingFeePaise, hasPaidBR, validateAnswers, formsForEvent, validIdBytes } from "@/lib/festival-registration";
 
 describe("reference registration prices", () => {
+  it("waives a ₹50 quiz registration for paid BR holders", () => expect(bookingFeePaise("event", "pre-clinical-quiz", {}, true)).toBe(0));
+  it("waives cultural registration for paid BR holders", () => expect(bookingFeePaise("event", "venust-fashion-show", { "entry.9479160": "Group" }, true)).toBe(0));
+  it("waives art registration for paid BR holders", () => expect(bookingFeePaise("event", "doodle-dreams", {}, true)).toBe(0));
+  it("still charges ₹200 for BLS with a paid BR", () => expect(bookingFeePaise("event", "trauma-code-bls-acls-workshop", {}, true)).toBe(20000));
+  it("still charges ₹200 for Suture with a paid BR", () => expect(bookingFeePaise("event", "suture-workshop", {}, true)).toBe(20000));
+  it("still charges ₹3750 for football with a paid BR", () => expect(bookingFeePaise("event", "football", {}, true)).toBe(375000));
+  it("does not give unpaid BR holders an exemption", () => expect(hasPaidBR([{ status: "pending" }], { payment_status: "pending" })).toBe(false));
+  it("recognizes a paid BR order", () => expect(hasPaidBR([{ status: "paid" }], { payment_status: "pending" })).toBe(true));
+  it("recognizes previously paid BR credentials", () => expect(hasPaidBR([], { payment_status: "paid" })).toBe(true));
   it("registers Mix Cricket for free", () => expect(bookingFeePaise("event", "mix-cricket", {})).toBe(0));
   it("registers Kho Kho for free", () => expect(bookingFeePaise("event", "kho-kho", {})).toBe(0));
   it("charges ₹200 for the screenshot's Suture Workshop", () => expect(bookingFeePaise("event", "suture-workshop", {})).toBe(20000));

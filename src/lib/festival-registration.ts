@@ -1,5 +1,6 @@
 import { z } from "zod";
 import source from "@/components/account/event-forms.json";
+import { events } from "@/components/site/content";
 
 export type FormField = { entry_id: string; label: string; type: string; required: boolean; options?: string[]; help?: string };
 export type EventForm = { title: string; description: string; fields: FormField[]; fee: number; feeNote: string };
@@ -67,13 +68,23 @@ function selected(answers: Answers, key: string) {
   const value = answers[key];
   return Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
 }
-export function bookingFeePaise(kind: BookingInput["kind"], slug: string, answers: Answers) {
+export function hasPaidBR(orders: readonly { status: string }[], credentials?: { payment_status: string } | null) {
+  return orders.some(order => order.status === "paid") || credentials?.payment_status === "paid";
+}
+
+export function eventIncludedWithBR(slug: string) {
+  if (!eventForms[slug] || ["trauma-code-bls-acls-workshop", "suture-workshop"].includes(slug)) return false;
+  return !events.some(event => event.cat === "Sports" && formsForEvent(event.title).some(variant => variant.slug === slug));
+}
+
+export function bookingFeePaise(kind: BookingInput["kind"], slug: string, answers: Answers, paidBR = false) {
   if (kind === "accommodation") {
     const dates = z.array(z.enum(STAY_DATES)).min(1).max(4).refine(a => new Set(a).size === a.length).parse(answers["dates"]);
     return dates.length * 15000;
   }
   const form = eventForms[slug];
   if (!form) throw new Error("Event fee is not available yet");
+  if (paidBR && eventIncludedWithBR(slug)) return 0;
   let rupees = form.fee;
   if (slug === "carrom") rupees = 50 * z.coerce.number().int().min(1).max(2).parse(answers["entry.530135131"]);
   if (slug === "badminton") { const games = selected(answers, "entry.1068738667"); if (!games.length) throw new Error("Select at least one game"); rupees = 200 + (games.length - 1) * 100; }

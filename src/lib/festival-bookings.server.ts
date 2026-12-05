@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { bookingInput, bookingFeePaise, validateAnswers, eventForms, ID_BUCKET, MAX_ID_BYTES, validIdBytes, type BookingInput } from "./festival-registration";
+import { bookingInput, bookingFeePaise, hasPaidBR, validateAnswers, eventForms, ID_BUCKET, MAX_ID_BYTES, validIdBytes, type BookingInput } from "./festival-registration";
 import { razorpay, razorpayEnv } from "./razorpay.server";
 
 const orderSchema = z.object({ id: z.string(), amount: z.number().int(), amount_paid: z.number().int(), currency: z.string(), status: z.string() });
@@ -37,7 +37,17 @@ export async function confirmFestivalBooking(id: string, userId?: string) {
 export async function startFestivalBooking(raw: BookingInput, userId: string) {
   const input = bookingInput.parse(raw);
   validateAnswers(input.kind, input.slug, input.answers);
-  const amount = bookingFeePaise(input.kind, input.slug, input.answers);
+  let paidBR = false;
+  if (input.kind === "event") {
+    const [orders, credentials] = await Promise.all([
+      supabaseAdmin.from("basic_registration_orders").select("status").eq("buyer_id", userId).eq("status", "paid").limit(1),
+      supabaseAdmin.from("registration_credentials").select("payment_status").eq("user_id", userId).maybeSingle(),
+    ]);
+    if (orders.error) throw orders.error;
+    if (credentials.error) throw credentials.error;
+    paidBR = hasPaidBR(orders.data ?? [], credentials.data);
+  }
+  const amount = bookingFeePaise(input.kind, input.slug, input.answers, paidBR);
   const { data: profile, error: profileError } = await supabaseAdmin.from("profiles").select("full_name,college,location,mobile").eq("id", userId).single();
   if (profileError) throw profileError;
   if (!profile.full_name?.trim() || !profile.college?.trim() || !profile.location?.trim() || !profile.mobile) throw new Error("Complete your profile before payment");

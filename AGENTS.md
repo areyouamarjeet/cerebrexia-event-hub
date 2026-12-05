@@ -42,5 +42,6 @@ use the editor.
 - Site-wide animated neural network background is NeuralBackground (canvas, fixed z-0) rendered in SiteLayout; content sits at z-[1] — one place for the effect on every page.
 - Registrations are mirrored to Firebase Firestore (registrations/<auth uid>) by syncRegistrationToFirebase after profile save and BR request; Lovable Cloud stays the source of truth and sync failures never block the user.
 - Event forms use a source-derived catalogue and shared validation/pricing functions; server-calculated festival bookings are owner-readable, with payment writes restricted to verified Razorpay confirmation, so browser totals cannot activate registrations.
+- Event fee exemptions use shared catalogue-based eligibility; the server reads the buyer's stored paid BR orders or paid registration credential rather than trusting browser eligibility.
 - College ID uploads use a private owner-scoped bucket with size, type and file-header checks before payment; never expose ID proofs through public URLs.
 - Accommodation payment requires an active paid BR and valid selected dates; paid accommodation bookings record payment, not guaranteed room allocation.
