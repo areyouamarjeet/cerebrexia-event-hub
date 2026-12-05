@@ -3,3 +3,6 @@
 - [x] Dashboard and Basic Registration with persistent user and BR IDs
 - [x] Verify registration flow, navigation and small-screen layout
 - [x] Apply Bio-Cybernetic Royalty theme across the site
+- [x] Add supplied artwork and old-to-new logo opening transition
+- [x] Update festival branding and displayed dates to 2027
+- [x] Verify opening transition, page artwork and navigation

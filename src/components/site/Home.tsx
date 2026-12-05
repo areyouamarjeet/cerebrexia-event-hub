@@ -46,14 +46,21 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 }
 
 function Loader() {
+  const [ready, setReady] = useState(false);
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    const fallback = window.setTimeout(() => setReady(true), 6000);
+    return () => window.clearTimeout(fallback);
+  }, []);
+  if (finished) return null;
   return (
-    <div aria-hidden className="loader-fade pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-background">
-      <div className="royal-ring relative rounded-full">
-        <div aria-hidden className="animate-orbit absolute -inset-3 rounded-full border border-dashed border-primary/40" />
-        <img src={images.logo} alt="" className="h-24 w-24 animate-pulse rounded-full object-cover" />
+    <div aria-hidden data-opening-transition className={`pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-background ${ready ? "loader-fade" : ""}`} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setFinished(true); }}>
+      <div className="royal-ring relative size-48 rounded-full sm:size-60">
+        <div className="animate-orbit absolute -inset-4 rounded-full border border-dashed border-primary/40" />
+        <img data-opening-old src={images.oldLogo} alt="" className={`absolute inset-0 size-full rounded-full object-cover ${ready ? "logo-old-transition" : ""}`} />
+        <img data-opening-new src={images.logo} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} className={`absolute inset-0 size-full rounded-full object-contain p-2 ${ready ? "logo-new-transition" : "opacity-0"}`} />
       </div>
-      <p className="mt-3 font-display text-xs tracking-[0.4em] text-primary uppercase">Initializing</p>
-      <p className="text-[9px] tracking-[0.3em] text-accent uppercase">Neural link · Cerebrexia '26</p>
+      <img src={images.wordmark} alt="" className="brand-wordmark h-auto w-72 max-w-[80vw]" />
     </div>
   );
 }
@@ -65,9 +72,9 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 shadow-lg shadow-background/30 backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary before:to-transparent">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2">
-          <img src={images.logo} alt="Cerebrexia Logo" className="royal-ring h-10 w-10 rounded-full object-cover" />
-          <span className="hidden font-display text-sm font-bold tracking-[0.14em] sm:block">CEREBREXIA<span className="text-accent">'26</span></span>
+        <Link to="/" aria-label="Cerebrexia '27 home" className="flex min-w-0 shrink-0 items-center gap-2">
+          <img src={images.logo} alt="Cerebrexia Logo" className="royal-ring h-10 w-10 rounded-full bg-overlay object-contain p-0.5" />
+          <img src={images.wordmark} alt="Cerebrexia '27" className="brand-wordmark hidden h-auto w-40 sm:block" />
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {nav.map(n => <Button asChild variant="ghost" key={n.to} className="px-3 text-muted-foreground"><Link to={n.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>{n.label}</Link></Button>)}
@@ -85,19 +92,21 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-end justify-center overflow-hidden px-5 pb-16 text-center sm:pb-20">
-      <img src={images.heroPoster} alt="Cerebrexia festival crowd and fireworks" fetchPriority="high" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-sm" />
-      <img src={images.cyberHero} alt="The Crowned Intellect presiding over a neon festival crowd" fetchPriority="high" className="image-cyber absolute inset-0 mx-auto h-full w-full max-w-[1500px] object-cover object-center [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
+    <section id="top" className="relative flex min-h-[92svh] items-end justify-center overflow-hidden px-5 pb-16 text-center sm:pb-20">
+      <picture>
+        <source media="(max-width: 640px)" srcSet={images.cyberHero} />
+        <img src={images.heroPoster} alt="The crowned cyber-regal figure above a neon festival crowd" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+      </picture>
       <div className="hero-vignette absolute inset-0" />
       <div aria-hidden className="absolute inset-x-0 top-16 mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-primary/60 to-transparent" />
       <p aria-hidden className="absolute left-5 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[9px] tracking-[0.4em] text-primary/70 uppercase lg:block">Neural Festival · IGIMS Patna</p>
-      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">18—20 December 2026</p>
+      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">18—20 December 2027</p>
       <div className="relative w-full max-w-7xl pt-32">
         <div className="mx-auto inline-flex items-center gap-3 border border-accent/40 bg-overlay/45 px-4 py-2 backdrop-blur-md">
           <span className="size-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
           <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Crowned Diagnosis · 51st Edition</p>
         </div>
-        <h1 className="hero-title text-cyber mt-5 font-display font-black">CEREBREXIA<span className="text-gold">'26</span></h1>
+        <h1 className="mx-auto mt-5 max-w-4xl"><img src={images.wordmark} alt="Cerebrexia '27" className="brand-wordmark h-auto w-full" /></h1>
         <p className="mt-3 text-[10px] font-medium tracking-[0.28em] text-foreground/85 uppercase sm:text-xs sm:tracking-[0.38em]">India's Biggest Medical College Cultural &amp; Sports Festival</p>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">Four days. Hundreds of stages. One incredible story, and you're in it. The 51st edition returns louder than ever.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -125,7 +134,7 @@ export function Lore() {
         <Reveal>
           <div className="cyber-panel glow p-8 text-center">
             <div className="royal-ring relative mx-auto size-56 overflow-hidden rounded-full">
-              <img src={images.cyberHero} alt="The Crowned Intellect" loading="lazy" className="image-cyber h-full w-full scale-150 object-cover object-[50%_20%]" />
+              <img src={images.cyberHero} alt="The Crowned Intellect" loading="lazy" className="h-full w-full object-cover" />
             </div>
             <p className="mt-6 text-xs tracking-[0.3em] text-muted-foreground uppercase">The Presiding Figure</p>
             <h3 className="mt-2 font-display text-2xl font-bold text-primary">THE CROWNED INTELLECT</h3>
@@ -363,15 +372,15 @@ export function Sponsors() {
       <Reveal className="cyber-panel p-8 text-center">
         <Eyebrow>Presented By</Eyebrow>
         <h2 className="mt-3 font-display text-3xl font-bold">TITLE SPONSOR</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Proudly presented by Jeevandan Health — Cerebrexia '26, The Crowned Diagnosis</p>
-        <img src={images.titleSponsor} alt="Cerebrexia '26 Official Title Sponsor — Jeevandan Health" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
+        <p className="mt-2 text-sm text-muted-foreground">Proudly presented by Jeevandan Health — Cerebrexia '27, The Crowned Diagnosis</p>
+        <img src={images.titleSponsor} alt="Cerebrexia '27 Official Title Sponsor — Jeevandan Health" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
         <a href="https://jeevandanhealth.org/" target="_blank" rel="noreferrer" className="mt-6 inline-block font-semibold text-primary">Click here →</a>
       </Reveal>
       <Reveal className="cyber-panel p-8 text-center">
         <Eyebrow>Powered By</Eyebrow>
         <h2 className="mt-3 font-display text-3xl font-bold">POWER SPONSOR</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Proudly supporting Cerebrexia '26 — The Crowned Diagnosis</p>
-        <img src={images.powerSponsor} alt="Cerebrexia '26 Official Power Sponsor" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
+        <p className="mt-2 text-sm text-muted-foreground">Proudly supporting Cerebrexia '27 — The Crowned Diagnosis</p>
+        <img src={images.powerSponsor} alt="Cerebrexia '27 Official Power Sponsor" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
       </Reveal>
     </section>
   );
@@ -408,7 +417,7 @@ export function Closing() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--secondary),transparent_70%)] opacity-70" />
       <div className="relative">
         <Eyebrow>IGIMS's Biggest Annual Fest</Eyebrow>
-        <h2 className="text-cyber mt-4 font-display text-[11vw] font-black sm:text-7xl">CEREBREXIA'26</h2>
+        <h2 className="mx-auto mt-4 max-w-2xl"><img src={images.wordmark} alt="Cerebrexia '27" loading="lazy" className="brand-wordmark h-auto w-full" /></h2>
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Four days. Six courts of competition. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
         <Button asChild size="lg" className="glow mt-10"><Link to="/register">REGISTER NOW</Link></Button>
       </div>
@@ -424,7 +433,7 @@ export function SiteLayout({ children, loader = false }: { children: ReactNode; 
       <main className={loader ? "" : "pt-16"}>{children}</main>
       <footer className="relative border-t border-border bg-overlay/40 px-5 py-8 text-center text-xs tracking-[0.08em] text-muted-foreground">
         <div className="circuit-divider absolute inset-x-0 top-0" />
-        © 2026 Cerebrexia · IGIMS Patna · December 18–20, 2026 · <Link to="/policies" className="text-accent">Policies</Link>
+        © 2027 Cerebrexia · IGIMS Patna · December 18–20, 2027 · <Link to="/policies" className="text-accent">Policies</Link>
       </footer>
     </div>
   );
@@ -511,7 +520,7 @@ export function Accommodation() {
         <Reveal>
           <Eyebrow>Staying on Campus · 17 to 20 Dec</Eyebrow>
           <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '26, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹150/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
+          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹150/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
         </Reveal>
         <Reveal className="cyber-panel glow px-7 py-5">
           <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>
@@ -588,7 +597,7 @@ export function Policies() {
         ))}
       </div>
       <div className={`${card} mt-8`}>
-        <p className="text-[11px] tracking-[0.2em] text-primary uppercase">{active.tag} · Effective October 2026</p>
+        <p className="text-[11px] tracking-[0.2em] text-primary uppercase">{active.tag} · Effective October 2027</p>
         <h3 className="mt-2 font-display text-2xl font-bold">{active.title}</h3>
         <ol className="mt-6 space-y-5">
           {active.points.map(([h, t], i) => (

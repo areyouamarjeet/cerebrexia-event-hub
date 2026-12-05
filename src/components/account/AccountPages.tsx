@@ -78,6 +78,6 @@ export function BasicRegistration() {
     </div>
   </section>;
 }
-function PageHeading({ title }: { title: string }) { return <><p className="text-[10px] font-semibold tracking-[0.28em] text-accent uppercase">CEREBREXIA '26 · IGIMS PATNA</p><h1 className="text-cyber mt-3 font-display text-3xl font-bold sm:text-4xl">{title}</h1></>; }
+function PageHeading({ title }: { title: string }) { return <><p className="text-[10px] font-semibold tracking-[0.28em] text-accent uppercase">CEREBREXIA '27 · IGIMS PATNA</p><h1 className="text-cyber mt-3 font-display text-3xl font-bold sm:text-4xl">{title}</h1></>; }
 function Loading() { return <p className="mx-auto max-w-6xl px-5 py-16 text-muted-foreground">Loading your account…</p>; }
 function Retry({ onClick }: { onClick: () => void }) { return <div className="px-5 py-10"><p role="alert">Your account details couldn't load.</p><Button className="mt-4" onClick={onClick}>Try again</Button></div>; }

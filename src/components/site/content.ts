@@ -1,9 +1,16 @@
+import logoAsset from "@/assets/crowned-logo.png.asset.json";
+import wordmarkAsset from "@/assets/cerebrexia-27-wordmark.png.asset.json";
+import portraitAsset from "@/assets/crowned-portrait.png.asset.json";
+import sceneAsset from "@/assets/royal-festival-scene.png.asset.json";
+
 const A = "https://www.cerebrexiaigims.com";
 
 export const images = {
-  logo: `${A}/assets/logo-vVsmndta.webp`,
-  heroPoster: `${A}/events-bg-poster.webp`,
-  cyberHero: "/cyber-regal-hero.webp",
+  oldLogo: `${A}/assets/logo-vVsmndta.webp`,
+  logo: logoAsset.url,
+  wordmark: wordmarkAsset.url,
+  heroPoster: sceneAsset.url,
+  cyberHero: portraitAsset.url,
   eventsPoster: `${A}/events-section-poster.webp`,
   titleSponsor: `${A}/assets/title_sponsor-BewLCF_Z.webp`,
   powerSponsor: `${A}/assets/power_sponsor-DhoMhkFR.webp`,
@@ -66,7 +73,7 @@ const eventList: FestivalEvent[] = [
   { emoji: "🎬", title: "Stardust (Bollywood Recreation)", cat: "Cultural", img: "stardust-BkgRigyy" },
   { emoji: "🎭", title: "Dharohar (Folklore)", cat: "Cultural", img: "dharohar-CmssBcYH" },
   { emoji: "👗", title: "Venust (Fashion Show)", cat: "Cultural", img: "venust-Bs8bQJUE" },
-  { emoji: "👑", title: "The Desi Soiree!! (Prom Night 26)", cat: "Cultural", img: "prom-night-iip4Ugoy" },
+  { emoji: "👑", title: "The Desi Soiree!! (Prom Night 27)", cat: "Cultural", img: "prom-night-iip4Ugoy" },
   { emoji: "🎨", title: "Chitraganga (Painting)", cat: "Art", img: "chitraganga-DG-fowUh" },
   { emoji: "🖍️", title: "Doodle Dreams (Doodle Art)", cat: "Art", img: "doodle-dreams-DFycAqSN" },
   { emoji: "🏺", title: "Sculpture Spectacle (Clay Art)", cat: "Art", img: "sculpture-spectacle-B8QK0BGL" },
@@ -90,7 +97,7 @@ export const stats = [
 ];
 
 export const faqs = [
-  { q: "When will CEREBREXIA take place?", a: "CEREBREXIA 2026 takes place December 18–20, 2026 at IGIMS Patna. Schedule updates will be published on the official website and social-media channels." },
+  { q: "When will CEREBREXIA take place?", a: "CEREBREXIA 2027 takes place December 18–20, 2027 at IGIMS Patna. Schedule updates will be published on the official website and social-media channels." },
   { q: "How can I register?", a: "Sign in with Google, complete your CEREBREXIA profile, confirm the participant mobile number, then build your registration with Basic Registration (BR), individual events, or both." },
   { q: "Is there a participation fee?", a: "Basic Registration (BR) costs ₹2,000. Individual competitions or workshops may be selected alongside or with Basic Registration (BR)." },
   { q: "Can participants enter multiple events?", a: "Yes, participants may register for multiple eligible events, subject to schedule availability and individual event rules." },
@@ -106,21 +113,21 @@ export const about = {
   intro:
     "CEREBREXIA is the annual socio-cultural and academic festival of the Indira Gandhi Institute of Medical Sciences, Patna — an autonomous institute of the Government of Bihar founded in 1983 and spread across a 131-acre campus at Sheikhpura. Since its first formal edition in 2017, the fest has brought together medical and non-medical students through academics, culture, sport and creative competition.",
   message:
-    "It is a matter of great pride and privilege to welcome you all to Cerebrexia '26. Over the years, this festival has grown into a symbol of our vibrant campus life, blending rigorous academics with extraordinary cultural and sports talents. I invite every student to participate, explore their potential, and make memories that will last a lifetime.",
+    "It is a matter of great pride and privilege to welcome you all to Cerebrexia '27. Over the years, this festival has grown into a symbol of our vibrant campus life, blending rigorous academics with extraordinary cultural and sports talents. I invite every student to participate, explore their potential, and make memories that will last a lifetime.",
   facts: [
     { label: "Established", value: "19 November 1983" },
     { label: "Campus", value: "131 acres, Sheikhpura, Patna" },
     { label: "Hospital", value: "≈1,070 beds" },
     { label: "MBBS Seats", value: "150 per year" },
     { label: "Governance", value: "Autonomous — Government of Bihar" },
-    { label: "Fest Dates", value: "December 18–20, 2026" },
+    { label: "Fest Dates", value: "December 18–20, 2027" },
   ],
 };
 
 export const pronites = [
-  { tag: "Opening Night", day: "Day 1", date: "December 18, 2026", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
-  { tag: "Star Night", day: "Day 2", date: "December 19, 2026", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
-  { tag: "Pro Night", day: "Day 3", date: "December 20, 2026", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
+  { tag: "Opening Night", day: "Day 1", date: "December 18, 2027", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
+  { tag: "Star Night", day: "Day 2", date: "December 19, 2027", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
+  { tag: "Pro Night", day: "Day 3", date: "December 20, 2027", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
 ];
 
 export const accommodation = {
@@ -161,7 +168,7 @@ export const policies = [
   {
     id: "privacy", title: "Privacy Policy", tag: "Data Protection",
     points: [
-      ["Our Commitment", "The Cerebrexia '26 Organising Committee at IGIMS respects your privacy. This policy details what we collect, how we store it, and how we protect it."],
+      ["Our Commitment", "The Cerebrexia '27 Organising Committee at IGIMS respects your privacy. This policy details what we collect, how we store it, and how we protect it."],
       ["Information We Collect", "Identity and contact data, institutional data, event selections, sign-in data and payment identifiers — only what is needed to register you and issue credentials."],
       ["Payment Security", "We do NOT store or process your banking passwords, card CVVs, or UPI PINs. Payments are handled by Razorpay Software Private Limited."],
       ["How We Use It", "To generate QR festival credentials, enrol you in events, send schedule changes, alerts, winner notices and receipts, and verify hostel rosters and security checkpoints."],

@@ -8,7 +8,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
   "blocks": [
    {
     "type": "p",
-    "text": "Suture Workshop, presented by CEREBREXIA ’26 at IGIMS, Patna, is a hands-on clinical skills workshop designed to introduce participants to the fundamentals of suturing. The workshop aims to provide an opportunity to learn essential suturing techniques, practise under guidance, and develop precision, confidence, and practical skills crucial for surgical procedures."
+    "text": "Suture Workshop, presented by CEREBREXIA ’27 at IGIMS, Patna, is a hands-on clinical skills workshop designed to introduce participants to the fundamentals of suturing. The workshop aims to provide an opportunity to learn essential suturing techniques, practise under guidance, and develop precision, confidence, and practical skills crucial for surgical procedures."
    },
    {
     "type": "tag",
@@ -564,7 +564,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Round 2 – Top 8: The eight highest-scoring participants qualify.",
      "Round 3 – Top 4: The eight qualifiers compete to determine the top four.",
      "Round 4 – Top 2: The four remaining participants compete to reach the final.",
-     "Final Round – Winner: The two finalists compete for the title of Cryptic Crossword Champion of Cerebrexia 2026."
+     "Final Round – Winner: The two finalists compete for the title of Cryptic Crossword Champion of Cerebrexia 2027."
     ]
    },
    {
@@ -834,7 +834,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
   "blocks": [
    {
     "type": "p",
-    "text": "TRAUMA CODE is a flagship medical workshop under CEREBREXIA ’26, organized at IGIMS Patna to enhance essential life-saving skills and emergency response capabilities among medical students. The workshop will focus on Advanced Cardiovascular Life Support (ACLS), bag-mask ventilation, Cardiopulmonary Resuscitation (CPR), and acute trauma management."
+    "text": "TRAUMA CODE is a flagship medical workshop under CEREBREXIA ’27, organized at IGIMS Patna to enhance essential life-saving skills and emergency response capabilities among medical students. The workshop will focus on Advanced Cardiovascular Life Support (ACLS), bag-mask ventilation, Cardiopulmonary Resuscitation (CPR), and acute trauma management."
    },
    {
     "type": "p",
@@ -1146,7 +1146,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
     "type": "ul",
     "items": [
      "Stage 1 – Online Qualifying Round: Showcase your talent by submitting a video clip.",
-     "Stage 2 – Finale: The top 10 contestants will perform at the auditorium, IGIMS Patna on 14 December 2026."
+     "Stage 2 – Finale: The top 10 contestants will perform at the auditorium, IGIMS Patna on 14 December 2027."
     ]
    },
    {
@@ -1266,8 +1266,8 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "The event will commence on 19th December 2026 at IGIMS, Patna.",
-     "The last date for registration is 10th December 2026.",
+     "The event will commence on 19th December 2027 at IGIMS, Patna.",
+     "The last date for registration is 10th December 2027.",
      "Participants are required to arrange their own costumes, hair styling and makeup.",
      "All outfits, accessories and overall styling should be in accordance with the chosen theme.",
      "Participants are requested to maintain originality and creativity in their presentations.",
@@ -1336,8 +1336,8 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Event Date: 19th December 2026",
-     "Last Date of Registration: 10th December 2026",
+     "Event Date: 19th December 2027",
+     "Last Date of Registration: 10th December 2027",
      "Venue: IGIMS, Patna"
     ]
    },
@@ -1399,7 +1399,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
     "items": [
      "This event will comprise of two rounds – an online round and the finale in IGIMS Auditorium.",
      "1st Round (Online): The participants will have to send a video clip of not more than 2 minutes to impress people and the judges. To qualify, the criteria are: 50% will be the weightage of likes on the post we will make on our Instagram page + 50% scores given by the judges.",
-     "2nd Round (IGIMS Auditorium): The top performers will be selected to come and perform in our college on 15th of December 2026, and the judges’ panel will select the winners. The final performance should not exceed 5 minutes."
+     "2nd Round (IGIMS Auditorium): The top performers will be selected to come and perform in our college on 15th of December 2027, and the judges’ panel will select the winners. The final performance should not exceed 5 minutes."
     ]
    },
    {
@@ -1412,7 +1412,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Register through the Google Form on our Instagram page (@got_talent_cerebrexia).",
      "Upload your video clip (maximum duration: 2 minutes) with compulsory details: Name, College, Batch, Insta ID, and Email ID.",
      "Follow us on Instagram: @igimsfest, @got_talent_cerebrexia, and @kalakriti_igims to become eligible to participate.",
-     "Complete registration until 10th of December 2026. Late entries won’t be accepted."
+     "Complete registration until 10th of December 2027. Late entries won’t be accepted."
     ]
    },
    {
@@ -1456,7 +1456,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    },
    {
     "type": "p",
-    "text": "Get ready to relive the magic of cinema with STARDUST, an exciting online Lights, Camera, Recreation event presented by Cerebrexia ’26! This is your chance to recreate iconic moments from your favourite Bollywood or Hollywood movies and web series, showcase your creativity, and bring your favourite characters to life. Whether you’re participating solo or with a group."
+    "text": "Get ready to relive the magic of cinema with STARDUST, an exciting online Lights, Camera, Recreation event presented by Cerebrexia ’27! This is your chance to recreate iconic moments from your favourite Bollywood or Hollywood movies and web series, showcase your creativity, and bring your favourite characters to life. Whether you’re participating solo or with a group."
    },
    {
     "type": "h",
@@ -1779,7 +1779,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Winner: Basic Registration (BR) for CEREBREXIA 2026.",
+     "Winner: Basic Registration (BR) for CEREBREXIA 2027.",
      "Top 3 Winners: Exciting cash prizes and digital certificates."
     ]
    },
@@ -1811,7 +1811,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    },
    {
     "type": "p",
-    "text": "MEMECENTRAL is an exciting online meme-making competition at CEREBREXIA ’26, celebrating creativity, humour and originality. Participants get the opportunity to showcase their wit and creative perspective through memes across diverse genres."
+    "text": "MEMECENTRAL is an exciting online meme-making competition at CEREBREXIA ’27, celebrating creativity, humour and originality. Participants get the opportunity to showcase their wit and creative perspective through memes across diverse genres."
    },
    {
     "type": "p",
@@ -1915,7 +1915,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "The final round will be conducted offline at IGIMS, Patna on 11 Dec 2026.",
+     "The final round will be conducted offline at IGIMS, Patna on 11 Dec 2027.",
      "A 12 × 16 inch canvas will be provided to each participant.",
      "Participants must bring their own colours and painting tools.",
      "The final artwork will be evaluated by a panel of judges."
@@ -1929,7 +1929,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
     "type": "ul",
     "items": [
      "Entry Fee: ₹50 per participant.",
-     "Entry closing date for Round 1: 6 December 2026.",
+     "Entry closing date for Round 1: 6 December 2027.",
      "Register by using the registration link.",
      "All submissions must be original. Plagiarised artwork will lead to disqualification."
     ]
@@ -1969,7 +1969,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Winner: Delegate for Cerebrexia 2026",
+     "Winner: Delegate for Cerebrexia 2027",
      "2nd & 3rd runner up: Medals + Certificates"
     ]
    },
@@ -2000,7 +2000,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Artwork must be the participant’s own original idea. Copying from any source is strictly prohibited.",
      "Participants must follow the event guidelines.",
      "Entry Fee: ₹25.",
-     "The event will be conducted offline on 5 December 2026."
+     "The event will be conducted offline on 5 December 2027."
     ]
    },
    {
@@ -2063,7 +2063,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Participants are requested to bring their own colour and decor items.",
      "Judging is based on creativity & originality, neatness & finishing, design and aesthetic appeal, and skill used.",
      "Decision of the judges will be final.",
-     "The event will be conducted offline on 5 December 2026."
+     "The event will be conducted offline on 5 December 2027."
     ]
    },
    {
@@ -2102,7 +2102,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Designs must reflect the chosen theme and demonstrate creativity.",
      "Participants must follow all event guidelines.",
      "Entry Fee: ₹25.",
-     "The event will be conducted offline on 12 December 2026.",
+     "The event will be conducted offline on 12 December 2027.",
      "The winner will receive a delegate; 2nd and 3rd runner up will receive medals and certificates."
     ]
    },
@@ -2129,7 +2129,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Stickers, pens, and tattoos are not allowed.",
      "Judgement will be based on creativity, composition, and neatness.",
      "No on-spot registrations will be entertained.",
-     "The event will be conducted offline on 12 December 2026."
+     "The event will be conducted offline on 12 December 2027."
     ]
    },
    {
@@ -2172,7 +2172,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Event date: 6 December 2026 at IGIMS Patna.",
+     "Event date: 6 December 2027 at IGIMS Patna.",
      "Entry Fee: ₹25 per participant.",
      "Registration: form available on Instagram @rangdhara_cerebrexia.",
      "Participate in teams of 2-4 members.",
@@ -2200,7 +2200,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Registration closed on 6 December 2026.",
+     "Registration closed on 6 December 2027.",
      "Entry Fee: ₹25 per participant.",
      "Registration: form available on Instagram @rangdhara_cerebrexia and @aripan_cerebrexia.",
      "Create clear, neat, attractive, and creative designs.",
@@ -2227,7 +2227,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Winner: Delegate for Cerebrexia 2026",
+     "Winner: Delegate for Cerebrexia 2027",
      "2nd & 3rd runner up: Medals + Certificates"
     ]
    }
@@ -2238,7 +2238,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ol",
     "items": [
-     "The event will be conducted offline on 7 December 2026.",
+     "The event will be conducted offline on 7 December 2027.",
      "Registration fee: 25 rupees.",
      "Participants are supposed to bring their own art and craft items as they will not be provided at the venue.",
      "Judging criteria: proper use of waste material, creativity, cleanliness, detailing, and overall visual impact.",
@@ -2278,7 +2278,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
     "type": "ul",
     "items": [
      "Single round online inter-college competition.",
-     "Registration closes on 6 December 2026.",
+     "Registration closes on 6 December 2027.",
      "Entry Fee: 25 rupees.",
      "Register through the registration link on our Instagram page."
     ]
@@ -2358,7 +2358,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "No specific theme.",
      "A maximum of 2 participants are allowed per T-shirt.",
      "Entry Fee: Rs 50 per participant.",
-     "The event will be conducted offline on 9 December 2026."
+     "The event will be conducted offline on 9 December 2027."
     ]
    },
    {
@@ -2411,7 +2411,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
      "Judging will be based on creativity, originality, technique, and presentation.",
      "The judges’ decision will be final.",
      "Entry Fee: ₹25.",
-     "The event will be conducted offline at IGIMS Patna on 10 December 2026."
+     "The event will be conducted offline at IGIMS Patna on 10 December 2027."
     ]
    },
    {
@@ -2455,7 +2455,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ol",
     "items": [
-     "The competition will be conducted in offline mode on 8 December 2026 at IGIMS Patna Campus.",
+     "The competition will be conducted in offline mode on 8 December 2027 at IGIMS Patna Campus.",
      "Participants must create anatomical body art inspired by human anatomy, physiology, or related medical themes.",
      "All designs must be appropriate, respectful, and relevant to the theme of the competition.",
      "Participants will be provided with a paint set, a brush and water.",
@@ -3305,7 +3305,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    }
   ]
  },
- "The Desi Soiree!! (Prom Night 26)": {
+ "The Desi Soiree!! (Prom Night 27)": {
   "blocks": [
    {
     "type": "p",
@@ -3360,7 +3360,7 @@ export const guidelines: Record<string, { blocks: GuidelineBlock[] }> = {
    {
     "type": "ul",
     "items": [
-     "Date: 17 December 2026",
+     "Date: 17 December 2027",
      "Venue: IGIMS Campus",
      "Dress Code: We invite everyone to adorn themselves in their finest traditional attires on the evening of the prom."
     ]
