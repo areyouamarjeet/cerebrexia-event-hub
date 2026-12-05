@@ -8,3 +8,8 @@
 - [x] Verify opening transition, page artwork and navigation
 - [x] Remove remaining white from wordmark and match event frames to supplied reference
 - [x] Match event boxes more closely to Techfest’s sculpted crown, title plate and lower frame
+- [x] Add repeating 9+1 group quantities and totals to Basic Registration
+- [ ] Add promo-code entry and server-validated discounts
+- [ ] Enable the recommended built-in payment provider (waiting for seller country and confirmation)
+- [ ] Connect checkout, verified payment confirmation and pass activation
+- [ ] Test group pricing, promo rules and the signed-in purchase flow

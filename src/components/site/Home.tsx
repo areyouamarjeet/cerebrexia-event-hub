@@ -154,7 +154,7 @@ export function Lore() {
 export function Access({ showRegistration = true }: { showRegistration?: boolean }) {
   const cards = [
     { tag: "70+ Competitions", sub: "All courts", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", to: "/events" },
-    { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with default 9+1 group savings (1 free per 10 people) at checkout.", cta: "Basic Registration (BR) →", to: "/basic-registration" },
+    { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with 9+1 group savings (1 free per 9 paid BR) at checkout.", cta: "Basic Registration (BR) →", to: "/basic-registration" },
   ] as const;
   return (
     <section id="register" className="mx-auto max-w-6xl px-5 py-24 text-center">
