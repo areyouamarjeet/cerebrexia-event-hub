@@ -320,3 +320,7 @@
 @utility logo-old-red {
   filter: sepia(1) saturate(6) hue-rotate(-35deg) brightness(0.9);
 }
+
+@utility hero-video {
+  filter: saturate(1.15) hue-rotate(-8deg) contrast(1.05) brightness(0.85);
+}

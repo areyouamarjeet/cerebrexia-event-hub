@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
+import heroVideo from "@/assets/videos/cerebrexia-hero-loop.mp4.asset.json";
+import heroPoster from "@/assets/videos/cerebrexia-hero-poster.jpg.asset.json";
 import eventBase from "@/assets/event-base-theme.svg.asset.json";
 import eventTitle from "@/assets/event-title-theme.svg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -96,10 +98,9 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="relative flex min-h-[92svh] items-end justify-center overflow-hidden px-5 pb-16 text-center sm:pb-20">
-      <picture>
-        <source media="(max-width: 640px)" srcSet={images.cyberHero} />
-        <img src={images.heroPoster} alt="The crowned cyber-regal figure above a neon festival crowd" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
-      </picture>
+      <video autoPlay muted loop playsInline preload="auto" poster={heroPoster.url} aria-hidden className="hero-video absolute inset-0 h-full w-full object-cover object-center">
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
       <div className="hero-vignette absolute inset-0" />
       <div aria-hidden className="absolute inset-x-0 top-16 mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-primary/60 to-transparent" />
       <p aria-hidden className="absolute left-5 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[9px] tracking-[0.4em] text-primary/70 uppercase lg:block">Neural Festival · IGIMS Patna</p>
