@@ -11,6 +11,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useAccount } from "@/components/account/AccountContext";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RegisterPanel } from "./RegisterPanel";
+import { AccommodationRegistration, EventRegistrationDialog } from "@/components/account/FestivalRegistration";
 import { guidelines, type GuidelineBlock } from "./guidelines";
 import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
 
@@ -230,6 +231,7 @@ export function Cases() {
   const numbered = events.map((e, i) => ({ ...e, n: i + 1 }));
   const shown = filter === "All Cases" ? numbered : numbered.filter((e) => e.cat === filter);
   const [open, setOpen] = useState<(typeof events)[number] | null>(null);
+  const [registering, setRegistering] = useState<string | null>(null);
 
   return (
     <section id="events" className="mx-auto max-w-6xl px-5 py-28">
@@ -283,7 +285,7 @@ export function Cases() {
                   <img src={eventBase.url} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
                   <div className="relative grid grid-cols-2 gap-2">
                     <Button variant="outline" size="sm" onClick={() => setOpen(e)} aria-label={`View guidelines for ${e.title}`} className="event-action px-1 font-sans text-[9px] tracking-normal">Explore</Button>
-                    <Button asChild variant="outline" size="sm" className="event-action px-1 font-sans text-[9px] tracking-normal"><Link to="/register">Register</Link></Button>
+                    <Button variant="outline" size="sm" onClick={() => setRegistering(e.title)} aria-label={`Register for ${e.title}`} className="event-action px-1 font-sans text-[9px] tracking-normal">Register</Button>
                   </div>
                   <div className="relative mt-3 flex items-center justify-between gap-2 rounded-sm bg-event-ink px-2 py-1.5 font-sans text-[9px] font-semibold uppercase text-event-surface"><span>{e.cat}</span><span>Case {String(e.n).padStart(2, "0")}</span></div>
                 </div>
@@ -293,6 +295,7 @@ export function Cases() {
         </>
       )}
       {open && <GuidelinesDialog event={open} onClose={() => setOpen(null)} />}
+      {registering && <EventRegistrationDialog title={registering} onClose={() => setRegistering(null)} />}
     </section>
   );
 }
@@ -540,6 +543,7 @@ export function Accommodation() {
           </Reveal>
         ))}
       </div>
+      <AccommodationRegistration />
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <Reveal className={card}>
           <h3 className="font-display text-xl font-bold">HOSTEL RULES</h3>

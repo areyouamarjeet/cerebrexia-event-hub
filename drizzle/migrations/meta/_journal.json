@@ -43,6 +43,20 @@
       "when": 1796493556913,
       "tag": "0005_allow_max_group_br_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796495173733,
+      "tag": "0006_festival_event_accommodation_bookings",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796495361819,
+      "tag": "0007_free_festival_event_registration",
+      "breakpoints": true
     }
   ]
 }

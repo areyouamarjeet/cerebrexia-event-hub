@@ -27,6 +27,8 @@ export const Route = createFileRoute("/api/public/razorpay-webhook")({
         try {
           const { confirmBasicRegistrationOrderByRazorpayId } = await import("@/lib/razorpay.server");
           await confirmBasicRegistrationOrderByRazorpayId(razorpayOrderId);
+          const { confirmFestivalBookingByRazorpayId } = await import("@/lib/festival-bookings.server");
+          await confirmFestivalBookingByRazorpayId(razorpayOrderId);
           return Response.json({ ok: true });
         } catch (error) {
           console.error("Razorpay webhook confirmation failed", error);

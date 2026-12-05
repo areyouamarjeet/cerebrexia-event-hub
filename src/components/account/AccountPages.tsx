@@ -8,6 +8,7 @@ import { BASIC_REGISTRATION_FEE, registrationStatus } from "./registration";
 import { BasicRegistrationCheckout } from "./BasicRegistrationCheckout";
 import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { pronites } from "@/components/site/content";
+import { FestivalBookingList } from "./FestivalRegistration";
 
 const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const fee = formatFee(BASIC_REGISTRATION_FEE);
@@ -43,8 +44,9 @@ export function Dashboard() {
     {(editing || !complete) && <RegisterPanel startEditing />}
     <section className="mt-12 border-y border-border py-8">
       <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="flex items-center gap-3 font-display text-xl font-bold"><Trophy className="text-primary" />MY EVENTS</h2><Button asChild variant="outline"><Link to="/events">Explore events<ArrowRight /></Link></Button></div>
-      <p className="mt-6 text-sm text-muted-foreground">Event enrolment is not open yet. Browse the events and their guidelines.</p>
+      <FestivalBookingList kind="event" />
     </section>
+    <section className="mt-8 border-b border-border pb-8"><div className="flex flex-wrap items-center justify-between gap-4"><h2 className="font-display text-xl font-bold">MY ACCOMMODATION</h2><Button asChild variant="outline"><Link to="/accommodation">Book your stay<ArrowRight /></Link></Button></div><FestivalBookingList kind="accommodation" /></section>
   </section>;
 }
 

@@ -1,0 +1,3408 @@
+{
+  "forms": {
+    "sculpture-spectacle-clay-art": {
+      "title": "SCULPTURE SPECTACLE",
+      "description": "Clay Art Competition\ncontact 7479962105, 9508428579\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "aripan-offline": {
+      "title": "ARIPAN",
+      "description": "Rangoli making competition\ncontact 9279176905, 7633021784\nclick here to visit Rangdhara (ART insta page )for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME / TEAM NAME(no of participants in case of team registration)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹25 per head and upload the screenshot )"
+    },
+    "recycled-wonders-waste-art": {
+      "title": "RECYCLED WONDERS",
+      "description": "Waste Art Competition\ncontact 7080836790\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "anatomical-body-painting": {
+      "title": "ANATOMICAL BODY PAINTING",
+      "description": "Anatomical body painting competition \ncontact 9102331766, 9279176905\nclick here to visit Rangdhara (ART insta page )for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "tee-splash": {
+      "title": "TEE SPLASH",
+      "description": "T-shirt painting competition\ncontact 7633021784, 8409684445\nclick here to visit Rangdhara (ART insta page )for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50 per head and upload the screenshot )"
+    },
+    "magic-mask-face-painting": {
+      "title": "MAGIC MASK",
+      "description": "Face painting competition \ncontact 7367820182\nclick here to visit Rangdhara (ART insta page )for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "chitranganga-painting": {
+      "title": "CHITRAGANGA",
+      "description": "Painting Competition (Online round ) \ncontact 7209750579, 9771886160\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp \ncontact 7209750579, 9771886160",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50 and upload the screenshot )"
+    },
+    "tattoo-titans": {
+      "title": "TATTOO TITANS",
+      "description": "Tattoo Art Competition\ncontact 7667321330\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "mehendi-delights": {
+      "title": "MEHENDI DELIGHTS",
+      "description": "Mehendi Art Competition\ncontact 8409179970\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "doodle-dreams": {
+      "title": "DOODLE DREAMS",
+      "description": "Doodle making Competition\ncontact 9897084556\nclick here to visit Rangdhara insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "cyber-creation-digital-art": {
+      "title": "CYBER CREATION",
+      "description": "Digital Art Competition\ncontact 6003364648, 9102331766\nclick here to visit cybercreation insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :- 6003364648, 9102331766",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 and upload the screenshot )"
+    },
+    "men-s-cricket": {
+      "title": "MEN’s CRICKET",
+      "description": "For any query contact:-  +91 8434618275, +91 7740833227\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 4500,
+      "feeNote": "For registration you have pay to required amount of ₹4500"
+    },
+    "women-s-cricket": {
+      "title": "WOMEN’s CRICKET",
+      "description": "For any query contact:-  +91 6299742116, +91 9065336727\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 1200,
+      "feeNote": "For registration you have to pay required amount of ₹1200"
+    },
+    "football": {
+      "title": "Football",
+      "description": "For any query contact:-  +91 7004632700, +91 7480011227\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 3750,
+      "feeNote": "For registration you have to pay required amount of ₹3750"
+    },
+    "bgmi": {
+      "title": "BGMI",
+      "description": "For any query contact:-  +91 8540949798, +91 6204927608\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of IGL",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of IGL",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of IGL",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players of Squad",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of IGL",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 200,
+      "feeNote": "For registration you have to pay required amount of ₹200"
+    },
+    "volleyball": {
+      "title": "VOLLEYBALL",
+      "description": "For any query contact:-  +91 9801663849, +91 9123209494\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 1500,
+      "feeNote": "For registration you have to pay required amount of ₹1500"
+    },
+    "chess": {
+      "title": "CHESS",
+      "description": "For any query contact:-  +91 6203892170, +91 6003364648\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 100,
+      "feeNote": "For registration you have to pay required amount of ₹100"
+    },
+    "carrom": {
+      "title": "CARROM",
+      "description": "For any query contact:-  +91 8434459011, +91 9546569852\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.530135131",
+          "label": "Number of players ",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 50,
+      "feeNote": "For registration you have to pay required amount of ₹50/ player"
+    },
+    "rubik-s-cube": {
+      "title": "RUBIK’s CUBE",
+      "description": "For any query contact:-  +91 8434459011, +91 9546569852\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 50,
+      "feeNote": "For registration you have to pay required amount of ₹50"
+    },
+    "table-tennis": {
+      "title": "TABLE TENNIS",
+      "description": "For any query contact:-  +91 6203221212\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.918825430",
+          "label": "Prefer",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Single",
+            "Double",
+            "Mix double"
+          ]
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 150,
+      "feeNote": "For registration you have to pay required amount of ₹150/person"
+    },
+    "badminton": {
+      "title": "BADMINTON",
+      "description": "NOTE:- ONLY MEDICOS ARE ALLOWED TO PLAY BADMINTON IN THIS TOURNAMENT.\nFor any query contact:- +91 9835597241 ,  +91 9128372871\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Participant",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1013797832",
+          "label": "Name of Partner in double  (if playing)",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.707399519",
+          "label": "Name of Partner in mixed double  (if playing)",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Participant",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.108114981",
+          "label": "Contact number of Partner along with the name (if playing)",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1068738667",
+          "label": "Prefer",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "Single",
+            "Double",
+            "Mix double"
+          ]
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 200,
+      "feeNote": "For registration you have to pay required amount of ₹200/person for one game and + ₹100 per additional game/person"
+    },
+    "athletics": {
+      "title": "ATHLETICS",
+      "description": "For any query contact:-  +91 8271587235, +91 9905519389\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.809031194",
+          "label": "CHOICE ",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "THE 100 M (RACE)",
+            "SHOT PUT",
+            "DISCUS THROW",
+            "LONG JUMP"
+          ]
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 100,
+      "feeNote": "For registration you have to pay required amount of ₹100/choice of game"
+    },
+    "men-s-kabbadi": {
+      "title": "MEN’s KABADDI",
+      "description": "For any query contact:-  +91 8405060345, +91 9546921189\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 1000,
+      "feeNote": "For registration you have to pay required amount of ₹1000 per team "
+    },
+    "women-s-kabaddi": {
+      "title": "WOMEN’s KABADDI",
+      "description": "For any query contact:-  +91 6299742116, +91 9905519389\n",
+      "fields": [
+        {
+          "entry_id": "entry.1924141810",
+          "label": "Name of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.277818065",
+          "label": "Email address of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1037817726",
+          "label": "Contact number of Captain",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545207041",
+          "label": "College Id of all the players ",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2091778441",
+          "label": "Name of college (with place and state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.564729512",
+          "label": "Course ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1565403557",
+          "label": "Batch of Captain ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 750,
+      "feeNote": "For registration you have to pay required amount of ₹750 per team "
+    },
+    "pre-clinical-quiz": {
+      "title": "Para Clinical Quiz",
+      "description": "🩺 CEREBREXIA’27 presents PARA-CLINICAL QUIZ!\nCalling all future doctors to test their knowledge across the fascinating fields of Pathology, Pharmacology, and Microbiology. Challenge your concepts, sharpen your clinical reasoning, and compete with the brightest minds!\nForm your team of up to 2 members or participate solo, and compete for exciting prizes!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9471431258, +91 9065523560\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.560622536",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "para-clinical-quiz": {
+      "title": "Para Clinical Quiz",
+      "description": "🩺 CEREBREXIA’27 presents PARA-CLINICAL QUIZ!\nCalling all future doctors to test their knowledge across the fascinating fields of Pathology, Pharmacology, and Microbiology. Challenge your concepts, sharpen your clinical reasoning, and compete with the brightest minds!\nForm your team of up to 2 members or participate solo, and compete for exciting prizes!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9471431258, +91 9065523560\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.560622536",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "clinical-quiz": {
+      "title": "Clinical Quiz",
+      "description": "🩺 CEREBREXIA’27 presents CLINICAL QUIZ!\nCalling all future doctors! Put your clinical knowledge, diagnostic skills, and medical reasoning to the test. Challenge yourself across diverse clinical specialties and compete with the brightest minds!\nForm your team of up to 2 members or participate solo, and compete for exciting prizes!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 7575952453, +91 7488932917\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.2107018159",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "general-quiz": {
+      "title": "GENERAL QUIZ",
+      "description": "🧠 CEREBREXIA’27 presents GENERAL QUIZ!\nThink, analyse, and challenge your knowledge across diverse fields including General Knowledge, Current Affairs, Sports, Science, Politics, Literature, and New Researches.\nForm your team of up to 3 members or participate solo, and compete for exciting prizes!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 6204719877, +91 9546479560\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1628948020",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "agora-debate": {
+      "title": "AGORA",
+      "description": "🎙️ AGORA – An Intercollege Debate Competition 🎙️\nA battle of ideas, arguments, and intellect at CEREBREXIA’27, IGIMS Patna.\nThe competition will follow the Lincoln-Douglas Debate Format, emphasizing logical reasoning, ethical arguments, and persuasive speaking.\nFill in the form to register your participation and let your arguments make an impact!\nWhere ideas clash, perspectives evolve, and voices matter.\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9153353139, +91 9472192127\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "What’s app Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "hridaya-premchand-kalam-aur-kalpana": {
+      "title": "POETRY",
+      "description": "A poetry event at CEREBREXIA’27, IGIMS Patna, celebrating the power of words, emotions, and imagination.\nFill in the form to register your participation and be a part of this literary celebration.\nYou will either Submit your entry as written format or narration format.\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 6205327996, +91 9877832592\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.542407547",
+          "label": "Type of Entry",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Narration",
+            "Written"
+          ]
+        },
+        {
+          "entry_id": "entry.2050766327",
+          "label": "Your theme for poetry",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Love, Companionship & Belonging",
+            "Society, Identity & Empowerment",
+            "Life, Dreams & Imagination",
+            "Childhood & Nostalgia",
+            "Culture, Heritage, Spirituality & Celebrations"
+          ]
+        },
+        {
+          "entry_id": "entry.1774635689",
+          "label": "Send your entry in proper document format (either written or narration)\nTo what’s app number +91 6205327996",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "Done"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "case-presentation": {
+      "title": "Case Presentation",
+      "description": " CEREBREXIA’27 presents CASE PRESENTATION – “BEYOND SYMPTOMS”\nWhere Evidence Meets Insight, Every Case Tells a Story!\nAn exciting opportunity for MBBS students to showcase their clinical knowledge, diagnostic approach, and presentation skills through authentic clinical case presentations.\n📍 IGIMS, Patna\nRegister now and be a part of this intellectually stimulating competition!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9031137805, +91 9471431258\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "suture-workshop": {
+      "title": "SUTURE WORKSHOP",
+      "description": "Join us for Suture Workshop – Learn, Practice, Perfect! at IGIMS Patna, presented by CEREBREXIA’27. Enhance your surgical skills through hands-on learning and practice. Register now and take your first step towards mastering suturing!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 6205985814, +91 9162778846\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 200,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹200) "
+    },
+    "trauma-code-bls-acls-workshop": {
+      "title": "BLS",
+      "description": "Join TRAUMA CODE, a Basic Life Support (BLS) & ACLS workshop at CEREBREXIA’27, IGIMS Patna. Gain hands-on experience in CPR, bag-mask ventilation, ACLS, and acute trauma management. Register now and enhance your life-saving skills!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 6205985814, +91 8700492285\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 200,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹200) "
+    },
+    "popverse": {
+      "title": "POPVERSE",
+      "description": "Join us for POPVERSE – Pop Culture Quiz at Cerebrexia’27! Assemble your team (maximum 3 members), register individually, and get ready to test your knowledge of pop culture, Harry Potter, and Game of Thrones.\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 8603753244, +91 8409684445\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.278708100",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "spell-bee": {
+      "title": "SPELL BEE 🐝",
+      "description": "Join SPELL BEE at CEREBREXIA’27! 🐝 Test your vocabulary, spelling, and pronunciation skills in an exciting competition. Register now and get ready to spell your way to victory!\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 7667321330, +91 7080836790\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "cryptic-crossword": {
+      "title": "Cryptic Crossword",
+      "description": "🧩 CRYPTIC CROSSWORD – CEREBREXIA’27 🧩\nA thrilling battle of words, wit, and intellect at IGIMS Patna!\nDecode cryptic clues, unravel hidden meanings, and put your vocabulary and logical thinking to the test.\nFill in the form to register your participation.\nCrack the clues, connect the dots, and let your mind unravel the mystery! 🔍\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9472192127, +91 8409179970\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "medimelody-song-se-syndrome": {
+      "title": "MEDIMELODY- SONG SE SYNDROME",
+      "description": "🎶 MEDIMELODY – Song Se Syndrome 🎶\n fun-filled medical musical quiz at CEREBREXIA’27, IGIMS Patna, where songs meet symptoms!\nListen to the song, decode the clues, and guess the correct medical diagnosis.\nFill in the form to register your participation. Team of 2-4 members\nTune in, think clinically, and diagnose the melody! 🩺\nAll participants are requested to carefully read and follow the event guidelines available on our official Instagram page @igimsfest before registering.\nFor any query Contact- +91 9031137805, +91 9279423552\nINSTA HANDLE",
+      "fields": [
+        {
+          "entry_id": "entry.702075034",
+          "label": "Name ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1546464521",
+          "label": "Number of participants in your team ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.983378208",
+          "label": "Gender",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1166116695",
+          "label": "Contact 📞",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.408749446",
+          "label": "Name of institution (with place & state)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1358368325",
+          "label": "Course",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1914426003",
+          "label": "Batch ",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.370027300",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1710826052",
+          "label": "Your Instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges and proof of payment\n(For registration, you have to pay required amount of ₹50) "
+    },
+    "venust-fashion-show": {
+      "title": "VENUST",
+      "description": "LET’S TALK FASHION \nContact no. 9572242831 , 8409179970\nclick here to visit venust insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME / TEAM NAME (mention no. of participants if team is registering)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "THEMES",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Cosplay",
+            "Apocalypse",
+            "Marine",
+            "Royalty / Old money",
+            "Light and Dark"
+          ]
+        },
+        {
+          "entry_id": "entry.9479160",
+          "label": "CATEGORY ",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Solo",
+            "Group"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :- 9572242831 , 8409179970",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 100,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 100  for solo and ₹200 for group and upload the screenshot )"
+    },
+    "dharohar": {
+      "title": "DHAROHAR",
+      "description": "CULTURAL FOLKLORE COMPETITON  \ncontact : 9102331766,7903278757,8368927351\nclick here to visit dharohar insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME/TEAM NAME ( mention no. of participants in case of registrations)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "CATEGORY",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "SOLO",
+            "GROUP"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :-   9102331766,7903278757,8368926351",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50 for solo and ₹100 for group and upload the screenshot )"
+    },
+    "flamenco-dance": {
+      "title": "Flamenco",
+      "description": "SOLO AND GROUP DANCE COMPETITON  \ncontacts:- 7667321330, 7909036608\nclick here to visit flamenco insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME / TEAM NAME( mention no.of participants if team is registering.)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "CATEGORY",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Solo",
+            "Group"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :- 7667321330, 7909036608",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50  for solo and ₹100 for group and upload the screenshot )"
+    },
+    "swarmay-singing": {
+      "title": "SWARMAY",
+      "description": "SINGING COMPETITON  \ncontact 9229881442, 6204471219\nclick here to visit swarmay insta page for rules and regulations",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :-  9229881442, 6204471219",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹25 and upload the screenshot )"
+    },
+    "abhinay-theatre-drama": {
+      "title": "ABHINAY",
+      "description": "THEATRE  DRAMA  EXPRESSIONS \nContact no. 6204927608 , 6205327996\nclick here to visit abhinay insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME / TEAM NAME (mention no. of participants if team is registering)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "CATEGORY",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Solo",
+            "Group"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :- 6204926608 , 6205327996",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50  for solo and ₹100 for group and upload the screenshot )"
+    },
+    "got-talent": {
+      "title": "Got Talent",
+      "description": "SHOWCASE YOUR TALENT\nContact no. 9897084556 ,  9717890497\nclick here to visit got talent insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :- 9897084556 ,9717890497",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹25 upload the screenshot )"
+    },
+    "nazariya-photography": {
+      "title": "NAZARIYA",
+      "description": "PHOTOGRAPHY COMPETITION\nContact no.  7080836790 , 8539028750\nclick here to visit nazariya insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "THEMES",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "GEOMETRY- The art of capturing shapes, lines, and patterns to create visual harmony.",
+            "INVISIBLE EMOTIONS :- The Weight of Nothing Photographing emptiness, absence, and invisible emotions.",
+            "SHADOW PLAY :- Photograph interesting shadows created by everyday objects."
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :-7080836790 , 8539028750 ",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        },
+        {
+          "entry_id": "pricing-count",
+          "label": "Number of photographs",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay for one photograph ₹25 , for two photographs ₹50 and for three photographs ₹ 70 and upload the screenshot )"
+    },
+    "stardust": {
+      "title": "STARDUST",
+      "description": "BOLLYWOOD HOLLYWOOD RECREATION \nContact no. 9199716413 , 8409069211\nclick here to visit stardust insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "CATEGORY ",
+          "help": "",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Solo",
+            "Group"
+          ]
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp contact :-9199716413 , 8409069211",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        },
+        {
+          "entry_id": "pricing-count",
+          "label": "Number of participants",
+          "type": "short_text",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 per head and upload the screenshot )"
+    },
+    "memecentral": {
+      "title": "MEMECENTRAL",
+      "description": "MEME MAKING COMPETITION \nContact no. 6207178813 , 7294038655\nclick here to visit memecentral insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp:- 6207178813 , 7294038655",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹25 upload the screenshot of payment )"
+    },
+    "cinematica": {
+      "title": "CINEMATICA",
+      "description": "A HOME FOR STORYTELLERS\nContact no. 8409179970 , 9608585907\nclick here to visit cinematica insta page for rules and regulation",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "Your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.467783901",
+          "label": "Share your file on whatsapp:-  8409179970 , 9608585907",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "DONE"
+          ]
+        },
+        {
+          "entry_id": "pricing-category",
+          "label": "Category",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Solo",
+            "Group"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 50  for solo and ₹100 for group and upload the screenshot )"
+    },
+    "histopathology": {
+      "title": "HISTOPATHOLOGICAL RANGOLI",
+      "description": " Histopathological Rangoli making competition\ncontact 9717890497, 8252557418\nclick here to visit Rangdhara (ART insta page )for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME / TEAM NAME(no of participants in case of team registration)",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹25 per head and upload the screenshot )"
+    },
+    "aripan-online": {
+      "title": "ARIPAN(Online)",
+      "description": "Rangoli making competition\ncontact 9102331766,9110197055\nclick here to visit Aripan insta page for rules and regulations.",
+      "fields": [
+        {
+          "entry_id": "entry.1973925023",
+          "label": "YOUR NAME",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1375852466",
+          "label": "GENDER",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1773396534",
+          "label": "CONTACT NO.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.545582283",
+          "label": "Name of institutions.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.995029005",
+          "label": "Course and batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "entry.512913817",
+          "label": "your instagram handle",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "entry.1234772338",
+          "label": "College id proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "entry.1131859246",
+          "label": "Upload your file here on whatsapp contact 9102331766,9110197055",
+          "help": "",
+          "type": "checkbox",
+          "required": true,
+          "options": [
+            "Done"
+          ]
+        }
+      ],
+      "fee": 25,
+      "feeNote": "Registration charges & proof of payment( for registration you are required to pay of ₹ 25 per head and upload the screenshot )"
+    },
+    "desi-soiree-prom-night": {
+      "title": "The Desi Soiree!! (Prom Night '27)",
+      "description": "Shaadi Season Meets Prom Night! (17 Dec · IGIMS Campus)\nEntry is FREE for all students. Registration is mandatory for Prom Fun Games & competing for Prom King / Prom Queen (Singles: ₹50, Couples: ₹100).\nContacts: Supriya Raj (8789958960), Nishant Kumar (9128192505), Shweta Hansika (8409684445)",
+      "fields": [
+        {
+          "entry_id": "prom_name",
+          "label": "Your Name",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "prom_partner_name",
+          "label": "Partner's Name (Required if choosing Couples entry below)",
+          "help": "Leave blank if registering as Single (₹50).",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "prom_partner_phone",
+          "label": "Partner's Contact No. (If choosing Couples entry below)",
+          "help": "",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "entry_id": "prom_contact",
+          "label": "Contact / WhatsApp No.",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "prom_college",
+          "label": "College / Institution",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "prom_course_batch",
+          "label": "Course and Batch",
+          "help": "",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "entry_id": "prom_id_proof",
+          "label": "College ID Proof",
+          "help": "",
+          "type": "file_upload",
+          "required": true
+        },
+        {
+          "entry_id": "pricing-category",
+          "label": "Entry category",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Single",
+            "Couples"
+          ]
+        }
+      ],
+      "fee": 50,
+      "feeNote": ""
+    }
+  },
+  "mapping": {
+    "basic life support workshop": "trauma-code-bls-acls-workshop",
+    "suture workshop": "suture-workshop",
+    "paraclinical quiz": "para-clinical-quiz",
+    "clinical quiz": "clinical-quiz",
+    "case presentation": "case-presentation",
+    "agora (debate)": "agora-debate",
+    "hridaya (poetry, shayari & elocution)": "hridaya-premchand-kalam-aur-kalpana",
+    "spell bee": "spell-bee",
+    "cryptic crossword": "cryptic-crossword",
+    "medimelody (song se syndrome)": "medimelody-song-se-syndrome",
+    "pop-culture quiz": "popverse",
+    "general quiz": "general-quiz",
+    "cricket": [
+      {
+        "label": "Men's Cricket",
+        "slug": "men-s-cricket"
+      },
+      {
+        "label": "Women's Cricket",
+        "slug": "women-s-cricket"
+      }
+    ],
+    "football": "football",
+    "volleyball": "volleyball",
+    "badminton": "badminton",
+    "kabaddi": [
+      {
+        "label": "Men's Kabaddi",
+        "slug": "men-s-kabbadi"
+      },
+      {
+        "label": "Women's Kabaddi",
+        "slug": "women-s-kabaddi"
+      }
+    ],
+    "chess": "chess",
+    "table tennis": "table-tennis",
+    "carrom": "carrom",
+    "athletics": "athletics",
+    "rubik's mania": "rubik-s-cube",
+    "bgmi": "bgmi",
+    "swarmay (singing)": "swarmay-singing",
+    "flamenco (dancing)": "flamenco-dance",
+    "cinematica (film making)": "cinematica",
+    "abhinay": "abhinay-theatre-drama",
+    "nazariya (photography)": "nazariya-photography",
+    "got talent": "got-talent",
+    "memecentral (meme competition)": "memecentral",
+    "stardust (bollywood recreation)": "stardust",
+    "dharohar (folklore)": "dharohar",
+    "venust (fashion show)": "venust-fashion-show",
+    "the desi soiree!! (prom night 26)": "desi-soiree-prom-night",
+    "chitraganga (painting)": "chitranganga-painting",
+    "doodle dreams (doodle art)": "doodle-dreams",
+    "sculpture spectacle (clay art)": "sculpture-spectacle-clay-art",
+    "tattoo titans (tattoo art)": "tattoo-titans",
+    "mehendi delights (mehendi)": "mehendi-delights",
+    "aripan (rangoli)": [
+      {
+        "label": "Aripan (Online)",
+        "slug": "aripan-online"
+      },
+      {
+        "label": "Aripan (Offline)",
+        "slug": "aripan-offline"
+      }
+    ],
+    "recycled wonders (waste art)": "recycled-wonders-waste-art",
+    "cyber-creation (digital art)": "cyber-creation-digital-art",
+    "tee-splash (t-shirt painting)": "tee-splash",
+    "magic mask (face painting)": "magic-mask-face-painting",
+    "preclinical quiz": "pre-clinical-quiz",
+    "the desi soiree!! (prom night 27)": "desi-soiree-prom-night",
+    "anatomical body painting": "anatomical-body-painting"
+  }
+}

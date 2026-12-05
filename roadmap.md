@@ -1,4 +1,10 @@
 # Website updates
+- [x] Register Mix Cricket and Kho Kho for free without payment
+- [x] Add screenshot-matched event forms and private college ID uploads
+- [x] Add accommodation booking form matching the original site
+- [x] Integrate verified Razorpay payments for events and accommodation
+- [x] Verify signed-in profile save, private ID upload, free-event confirmation, event checkout and mobile layout
+- [ ] Verify accommodation checkout and paid confirmation end-to-end (requires an active paid BR and a user-completed Razorpay test payment)
 - [x] Circular logo, page links, compact More menu and homepage gallery
 - [x] Dashboard and Basic Registration with persistent user and BR IDs
 - [x] Verify registration flow, navigation and small-screen layout

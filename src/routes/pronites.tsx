@@ -10,6 +10,8 @@ export const Route = createFileRoute("/pronites")({
       { property: "og:description", content: "Pronites — Cerebrexia'27, IGIMS Patna, December 18–20, 2027." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://www.cerebrexiaigims.com/assets/bands-BHGXiM__.webp" },
+      { name: "twitter:image", content: "https://www.cerebrexiaigims.com/assets/bands-BHGXiM__.webp" },
     ],
   }),
   component: () => (

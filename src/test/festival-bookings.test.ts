@@ -1,0 +1,35 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({ from: vi.fn(), razorpay: vi.fn(), update: vi.fn() }));
+vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: mocks.from } }));
+vi.mock("@/lib/razorpay.server", () => ({ razorpay: mocks.razorpay, razorpayEnv: () => ({ keyId: "public-test-key" }) }));
+import { confirmFestivalBooking, startFestivalBooking } from "@/lib/festival-bookings.server";
+
+const booking = { id: "ca949fb1-a886-47a1-9b11-e66d6f053f35", buyer_id: "owner", kind: "event", item_slug: "suture-workshop", total_paise: 20000, currency: "INR", status: "pending", razorpay_order_id: "order_reference" };
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.from.mockImplementation(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: booking, error: null }) }) }), update: mocks.update }));
+});
+describe("verified booking payments", () => {
+  it("rejects another person's booking", async () => {
+    await expect(confirmFestivalBooking(booking.id, "other-user")).rejects.toThrow("Booking not found");
+    expect(mocks.razorpay).not.toHaveBeenCalled();
+  });
+  it("does not confirm an unpaid Razorpay order", async () => {
+    mocks.razorpay.mockResolvedValue({ id: "order_reference", amount: 20000, amount_paid: 0, currency: "INR", status: "created" });
+    expect(await confirmFestivalBooking(booking.id, "owner")).toEqual({ status: "pending", orderId: booking.id });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+  it("does not accept a paid order with the wrong amount", async () => {
+    mocks.razorpay.mockResolvedValue({ id: "order_reference", amount: 100, amount_paid: 100, currency: "INR", status: "paid" });
+    await expect(confirmFestivalBooking(booking.id, "owner")).rejects.toThrow("Payment amount does not match");
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+  it("requires a paid active BR before accommodation checkout", async () => {
+    mocks.from.mockImplementation((table: string) => table === "profiles"
+      ? { select: () => ({ eq: () => ({ single: async () => ({ data: { full_name: "Test Participant", college: "IGIMS", location: "Patna", mobile: "9876543210" }, error: null }) }) }) }
+      : { select: () => ({ eq: () => ({ eq: () => ({ limit: async () => ({ data: [], error: null }) }) }) }) });
+    await expect(startFestivalBooking({ orderId: booking.id, kind: "accommodation", slug: "campus-stay", answers: { lodging: "BOYS", dates: ["2027-12-17"], rules: "accepted" } }, "owner")).rejects.toThrow("An active paid Basic Registration is required");
+    expect(mocks.razorpay).not.toHaveBeenCalled();
+  });
+});

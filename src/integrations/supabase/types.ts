@@ -117,6 +117,60 @@ export type Database = {
           },
         ]
       }
+      festival_bookings: {
+        Row: {
+          answers: NonNullable<Json>
+          buyer_id: string
+          created_at: string
+          currency: string
+          id: string
+          item_slug: string
+          item_title: string
+          kind: string
+          paid_at: string | null
+          razorpay_order_id: string | null
+          status: string
+          total_paise: number
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          buyer_id: string
+          created_at?: string
+          currency?: string
+          id: string
+          item_slug: string
+          item_title: string
+          kind: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          status?: string
+          total_paise: number
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          buyer_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          item_slug?: string
+          item_title?: string
+          kind?: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          status?: string
+          total_paise?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "festival_bookings_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           college: string | null

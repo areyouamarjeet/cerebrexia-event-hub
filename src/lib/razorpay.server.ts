@@ -19,7 +19,7 @@ const razorpayOrderSchema = z.object({
 const paymentSchema = z.object({ id: z.string(), status: z.string(), amount: z.number() });
 const paymentListSchema = z.object({ items: z.array(paymentSchema) });
 
-function razorpayEnv() {
+export function razorpayEnv() {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["RAZORPAY_CONNECTION_KEY"];
   const keyId = process.env["RAZORPAY_CONNECTION_KEY_ID"];
@@ -27,7 +27,7 @@ function razorpayEnv() {
   return { lovableKey, connectionKey, keyId };
 }
 
-async function razorpay(path: string, init: { method?: string; body?: unknown } = {}): Promise<unknown> {
+export async function razorpay(path: string, init: { method?: string; body?: unknown } = {}): Promise<unknown> {
   const { lovableKey, connectionKey } = razorpayEnv();
   const response = await fetch(`${GATEWAY_URL}/${path}`, {
     method: init.method ?? "GET",
@@ -108,7 +108,10 @@ async function markPaid(order: Order, paymentId: string | null): Promise<Checkou
       .eq("id", order.id)
       .single();
     if (currentError) throw currentError;
-    if (current.status !== "paid") return { status: "pending", orderId: order.id, rzpOrderId: order.razorpay_order_id!, amount: order.total_paise, currency: order.currency, keyId: razorpayEnv().keyId };
+    if (current.status !== "paid") {
+      if (!order.razorpay_order_id) throw new Error("Razorpay order is not attached");
+      return pendingCheckout(order, order.razorpay_order_id, order.total_paise, order.currency);
+    }
     await fulfilPaidOrder(current);
     return { status: "paid", orderId: order.id };
   }
@@ -257,7 +260,16 @@ export async function startBasicRegistrationCheckout(input: {
       .maybeSingle();
     if (credentialsError) throw credentialsError;
 
-    const reusableCode = credentials?.br_code && credentials.payment_status !== "paid" ? credentials.br_code : null;
+    let reusableCode = credentials?.br_code && credentials.payment_status !== "paid" ? credentials.br_code : null;
+    if (reusableCode) {
+      const { data: assignedPass, error: assignedPassError } = await supabaseAdmin
+        .from("basic_registration_passes")
+        .select("id")
+        .eq("br_code", reusableCode)
+        .maybeSingle();
+      if (assignedPassError) throw assignedPassError;
+      if (assignedPass) reusableCode = null;
+    }
     const requiredCodes = quote.totalQuantity - (reusableCode ? 1 : 0);
     const { data: generatedCodes, error: codeError } = await supabaseAdmin.rpc("issue_registration_br_codes", { p_count: requiredCodes });
     if (codeError) throw codeError;
@@ -275,9 +287,11 @@ export async function startBasicRegistrationCheckout(input: {
     if (passesError) throw passesError;
 
     if (!credentials?.br_code) {
+      const firstCode = codes[0];
+      if (!firstCode) throw new Error("Could not issue a BR code");
       const { error: credentialUpdateError } = await supabaseAdmin
         .from("registration_credentials")
-        .update({ br_code: codes[0]!, br_requested_at: new Date().toISOString(), payment_status: "pending" })
+        .update({ br_code: firstCode, br_requested_at: new Date().toISOString(), payment_status: "pending" })
         .eq("user_id", input.userId)
         .is("br_code", null);
       if (credentialUpdateError) throw credentialUpdateError;
