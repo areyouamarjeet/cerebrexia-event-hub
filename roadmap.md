@@ -1,4 +1,5 @@
 # Website updates
+- [x] Replace the gallery stand-in with the supplied Cerebrum atlas and verify rotation, oval previews, recall, and phone layout
 - [x] Apply paid-BR fee waivers, retaining workshop and sports fees; verify server eligibility with tests and unpaid fees in the signed-in UI
 - [ ] Verify waived-event registration with a real paid-BR account (waiting for a completed BR payment)
 - [x] Register Mix Cricket and Kho Kho for free without payment

@@ -1,24 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { galleryRowA, galleryRowB } from "./content";
 
 const pics = [...galleryRowA, ...galleryRowB];
 const REGIONS = ["Frontal", "Parietal", "Temporal", "Occipital", "Cerebellum", "Motor", "Sensory", "Limbic", "Insula"];
-const XRAY = "grayscale(1) invert(1) sepia(1) hue-rotate(170deg) saturate(3)";
 
-// Photos placed as gyri on two ellipsoid hemispheres (fibonacci distribution).
-const SURFACE = [...pics, ...pics];
-const TILES = SURFACE.map((src, i) => {
-  const n = SURFACE.length;
-  const y = 1 - ((i + 0.5) / n) * 1.75; // skip very bottom (brain stem area)
-  const r = Math.sqrt(Math.max(0, 1 - y * y));
-  const t = i * 2.399963;
-  const nx = Math.cos(t) * r, nz = Math.sin(t) * r;
-  const x = nx * 200 + Math.sign(nx || 1) * 12, yy = -y * 125 + (y < -0.4 ? 15 : 0), z = nz * 165;
-  const ry = (Math.atan2(nx, nz) * 180) / Math.PI;
-  const rx = (Math.asin(y) * 180) / Math.PI * 0.8;
-  const radius = ["48% 52% 44% 56% / 55% 45% 55% 45%", "60% 40% 52% 48% / 42% 58% 42% 58%", "45% 55% 60% 40% / 50% 40% 60% 50%"][i % 3];
-  return { src, x, y: yy, z, ry, rx, radius, label: `${REGIONS[i % REGIONS.length]} memory ${Math.floor(i / REGIONS.length) + 1}` };
-});
+const TILES = pics.map((src, i) => ({ src, label: `${REGIONS[i % REGIONS.length]} memory ${Math.floor(i / REGIONS.length) + 1}` }));
+const BrainModelViewport = lazy(() => import('./BrainModelViewport'));
 
 export function BrainGallery() {
   const [active, setActive] = useState<number | null>(null);
@@ -45,7 +34,7 @@ export function BrainGallery() {
   // Each memory opens at its own slot on an oval orbit around the brain.
   const slot = (i: number) => {
     const a = (i / TILES.length) * Math.PI * 2 - Math.PI / 2;
-    return { left: `${50 + Math.cos(a) * 42}%`, top: `${50 + Math.sin(a) * 44}%` };
+    return { left: `${50 + Math.cos(a) * 32}%`, top: `${50 + Math.sin(a) * 39}%` };
   };
   const shown = active === null ? recalled : recalled.includes(active) ? recalled : [...recalled, active];
 
@@ -58,28 +47,16 @@ export function BrainGallery() {
             <h2 className="text-cyber mt-3 font-display text-3xl font-bold sm:text-5xl">Moments stored in memory</h2>
             <p className="mt-3 text-sm text-muted-foreground">Hover or tap a fold of the brain to recall a memory.</p>
           </div>
-          <button type="button" onClick={recall} disabled={recalling} className="shrink-0 rounded-full border border-primary px-5 py-2 text-sm text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-60">
+          <Button variant="outline" type="button" onClick={recall} disabled={recalling} className="shrink-0 rounded-full border border-primary px-5 py-2 text-sm text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-60">
             {recalling ? "Recalling…" : "Recall all memories"}
-          </button>
+          </Button>
         </div>
         <div className="brain-stage relative mx-auto mt-10 grid h-[480px] max-w-[1000px] place-items-center sm:h-[640px]" onMouseLeave={() => pick(null)}>
-          <div className="brain-scale">
-            <div className="brain-3d" role="group" aria-label="Rotating brain made of festival memories">
-              <div className="brain-core" />
-              <div className="brain-fissure" />
-              {TILES.map((t, i) => {
-                const on = allColor || active === i;
-                return (
-                  <button key={i} type="button" aria-label={t.label} aria-pressed={active === i}
-                    className={`brain-gyrus ${active === i ? "is-active" : ""}`}
-                    style={{ transform: `translate3d(${t.x}px, ${t.y}px, ${t.z}px) rotateY(${t.ry}deg) rotateX(${t.rx}deg)`, borderRadius: t.radius }}
-                    onMouseEnter={() => pick(i)} onFocus={() => pick(i)} onClick={() => pick(i)}>
-                    <img src={t.src} alt="" loading="lazy" style={{ filter: on ? "none" : XRAY, borderRadius: t.radius }} />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <ClientOnly fallback={<div className="brain-viewport" />}>
+            <Suspense fallback={<div className="brain-viewport" />}>
+              <BrainModelViewport active={active} allColor={allColor} onPick={pick} />
+            </Suspense>
+          </ClientOnly>
           <div aria-live="polite" className="pointer-events-none absolute inset-0">
             {shown.map((i) => {
               const t = TILES[i];
@@ -93,6 +70,9 @@ export function BrainGallery() {
               );
             })}
           </div>
+        </div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Festival memories">
+          {TILES.map((t, i) => <Button key={t.src} variant="ghost" size="icon" aria-label={t.label} aria-pressed={active === i} onClick={() => pick(i)} className="memory-selector"><img src={t.src} alt="" loading="lazy" /></Button>)}
         </div>
         {allColor && <p className="mt-4 text-center text-sm text-muted-foreground">Every memory recalled.</p>}
       </div>
