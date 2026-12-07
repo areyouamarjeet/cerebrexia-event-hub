@@ -39,7 +39,7 @@ use the editor.
 - Shared account state lives in AccountContext; public account pages show sign-in inline and private reads are owner-scoped through RLS.
 - Festival user IDs are assigned by the profile trigger; BR IDs are issued idempotently by the profile-validated database function, never by the browser. Payment state cannot be changed by users.
 - Razorpay checkout and confirmation live in src/lib/razorpay.server.ts and its *.functions.ts wrappers; the browser sends only quantity, promo code and order ID. The server computes paise from stored pricing, reads Razorpay's stored order as payment proof, and only a conditional pending-to-paid update activates group passes. The public webhook never trusts its payload and returns no private data.
-- Site-wide animated neural network background is NeuralBackground (canvas, fixed z-0) rendered in SiteLayout; content sits at z-[1] — one place for the effect on every page.
+- Site-wide background is VideoBackground (slowed looping video, fixed z-0) rendered in SiteLayout; content sits at z-[1] — one place for the backdrop on every page.
 - Registrations are mirrored to Firebase Firestore (registrations/<auth uid>) by syncRegistrationToFirebase after profile save and BR request; Lovable Cloud stays the source of truth and sync failures never block the user.
 - Event forms use the source catalogue as initial defaults and persisted festival_configuration thereafter; the root loader shares public settings, and checkout re-reads them server-side so event, accommodation and BR fees never rely on browser totals.
 - Event fee exemptions use shared catalogue-based eligibility; the server reads the buyer's stored paid BR orders or paid registration credential rather than trusting browser eligibility.
@@ -48,4 +48,4 @@ use the editor.
 - The unlisted /admin page uses a two-hour encrypted HTTP-only password session; every private read/write verifies that session before privileged access, and password attempts are durably throttled so hiding navigation is not the security boundary.
 - Promo codes are stored in registration_promo_codes with percentage or rupee discounts; preview and checkout validate active codes and cap discounts to a ₹1 BR minimum to keep Razorpay orders positive.
 - Sponsors live in public.sponsors (public reads of active rows only); the admin Sponsors tab writes through admin-session-checked server functions in src/lib/sponsors.functions.ts — sponsors change without code edits.
-- NeuralBackground draws a nervous-system human figure with signals travelling from the brain along nerve paths — one shared animated backdrop for every page.
+- Gallery is BrainGallery: SVG lobes clipped with fest photos, one active lobe at a time — homepage and /gallery share it.

@@ -324,3 +324,18 @@
 @utility hero-video {
   filter: saturate(1.15) hue-rotate(-8deg) contrast(1.05) brightness(0.85);
 }
+
+/* Memory brain gallery */
+:root { --memory-bg: #0c0a1f; }
+.memory-section { background: var(--memory-bg); }
+.lobe-outline { fill: none; stroke: var(--primary); stroke-width: 2; transition: stroke-width .3s, filter .3s; pointer-events: none; }
+.lobe-outline.is-active { stroke-width: 3.5; filter: drop-shadow(0 0 6px var(--primary)); }
+.brain-fold { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; opacity: .35; animation: fold-pulse 2.6s ease-in-out infinite; }
+@keyframes fold-pulse { 0%,100% { opacity: .2 } 50% { opacity: .75 } }
+.memory-card { transform-origin: var(--ox) 0%; animation: memory-zoom .6s cubic-bezier(.34,1.56,.64,1) both; }
+@media (min-width: 1024px) { .memory-card { transform-origin: -40% var(--oy); } }
+@keyframes memory-zoom { from { transform: scale(.25); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .brain-fold, .memory-card { animation: none; }
+  .memory-section image { transition: none !important; }
+}

@@ -1,4 +1,5 @@
-import { NeuralBackground } from "./NeuralBackground";
+import { VideoBackground } from "./VideoBackground";
+import { BrainGallery } from "./BrainGallery";
 import { useFestivalConfig } from "./FestivalConfigContext";
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
@@ -14,7 +15,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RegisterPanel } from "./RegisterPanel";
 import { AccommodationRegistration, EventRegistrationDialog } from "@/components/account/FestivalRegistration";
 import { guidelines, type GuidelineBlock } from "./guidelines";
-import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, galleryRowA, galleryRowB, images, stats } from "./content";
+import { pronites, about, accommodation, contact, policies, eventFilters, events, type EventFilter, faqs, images, stats } from "./content";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -348,33 +349,7 @@ function GuidelinesDialog({ event, onClose }: { event: (typeof events)[number]; 
 }
 
 export function Gallery() {
-  const [paused, setPaused] = useState(false);
-  const Row = ({ imgs, reverse }: { imgs: string[]; reverse?: boolean }) => (
-    <div className="overflow-hidden">
-      <div className={`marquee flex w-max gap-4 ${reverse ? "reverse" : ""} ${paused ? "paused" : ""}`}>
-        {[...imgs, ...imgs].map((src, i) => (
-          <img key={i} src={src} alt="" loading="lazy" className="image-cyber h-52 w-72 shrink-0 rounded-lg border border-border object-cover sm:h-64 sm:w-96" />
-        ))}
-      </div>
-    </div>
-  );
-  return (
-    <section id="gallery" className="py-24">
-      <div className="mx-auto mb-12 flex max-w-6xl items-end justify-between gap-4 px-5">
-        <div>
-          <Eyebrow>Moments Worth Reliving</Eyebrow>
-          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">GALLERY</h2>
-        </div>
-        <button type="button" onClick={() => setPaused((p) => !p)} className="shrink-0 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary hover:text-primary">
-          {paused ? "Play" : "Pause"}
-        </button>
-      </div>
-      <div className="space-y-4">
-        <Row imgs={galleryRowA} />
-        <Row imgs={galleryRowB} reverse />
-      </div>
-    </section>
-  );
+  return <BrainGallery />;
 }
 
 export function Sponsors() {
@@ -437,7 +412,7 @@ export function Closing() {
 export function SiteLayout({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
     <div className="cyber-shell min-h-screen bg-background font-sans text-foreground">
-      <NeuralBackground />
+      <VideoBackground />
       {loader && <Loader />}
       <Header />
       <main className={`relative z-[1] ${loader ? "" : "pt-16"}`}>{children}</main>
