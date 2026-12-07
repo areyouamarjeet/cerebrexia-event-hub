@@ -25,6 +25,7 @@ const nav = [
   { to: "/gallery", label: "Gallery" },
 ] as const;
 const moreNav = [
+  { to: "/sponsors", label: "Sponsors" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
   { to: "/policies", label: "Policies" },
@@ -107,7 +108,7 @@ function Hero() {
       <div className="hero-vignette absolute inset-0" />
       <div aria-hidden className="absolute inset-x-0 top-16 mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-primary/60 to-transparent" />
       <p aria-hidden className="absolute left-5 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[9px] tracking-[0.4em] text-primary/70 uppercase lg:block">Neural Festival · IGIMS Patna</p>
-      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">18—20 December 2027</p>
+      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">Dates Revealing Soon</p>
       <div className="relative w-full max-w-7xl pt-32">
         <div className="mx-auto inline-flex items-center gap-3 border border-accent/40 bg-overlay/45 px-4 py-2 backdrop-blur-md">
           <span className="size-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
@@ -379,19 +380,16 @@ export function Gallery() {
 export function Sponsors() {
   return (
     <section className="mx-auto grid max-w-6xl gap-8 px-5 py-24 md:grid-cols-2">
-      <Reveal className="cyber-panel p-8 text-center">
-        <Eyebrow>Presented By</Eyebrow>
-        <h2 className="mt-3 font-display text-3xl font-bold">TITLE SPONSOR</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Proudly presented by Jeevandan Health — Cerebrexia '27, The Crowned Diagnosis</p>
-        <img src={images.titleSponsor} alt="Cerebrexia '27 Official Title Sponsor — Jeevandan Health" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
-        <a href="https://jeevandanhealth.org/" target="_blank" rel="noreferrer" className="mt-6 inline-block font-semibold text-primary">Click here →</a>
-      </Reveal>
-      <Reveal className="cyber-panel p-8 text-center">
-        <Eyebrow>Powered By</Eyebrow>
-        <h2 className="mt-3 font-display text-3xl font-bold">POWER SPONSOR</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Proudly supporting Cerebrexia '27 — The Crowned Diagnosis</p>
-        <img src={images.powerSponsor} alt="Cerebrexia '27 Official Power Sponsor" loading="lazy" className="mx-auto mt-6 max-h-64 rounded-xl object-contain" />
-      </Reveal>
+      {[["Presented By", "TITLE SPONSOR"], ["Powered By", "POWER SPONSOR"]].map(([eyebrow, title]) => (
+        <Reveal key={title} className="cyber-panel p-8 text-center">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h2 className="mt-3 font-display text-3xl font-bold">{title}</h2>
+          <div role="img" aria-label={`${title} revealing soon`} className="mx-auto mt-6 grid aspect-[4/3] max-h-64 w-full place-items-center rounded-xl border border-dashed border-border bg-overlay/40">
+            <span className="text-xs tracking-[0.3em] text-muted-foreground uppercase">Revealing soon</span>
+          </div>
+        </Reveal>
+      ))}
+      <div className="text-center md:col-span-2"><Button asChild variant="outline"><Link to="/sponsors">View all sponsors</Link></Button></div>
     </section>
   );
 }
@@ -445,7 +443,7 @@ export function SiteLayout({ children, loader = false }: { children: ReactNode; 
       <main className={`relative z-[1] ${loader ? "" : "pt-16"}`}>{children}</main>
       <footer className="relative z-[1] border-t border-border bg-overlay/40 px-5 py-8 text-center text-xs tracking-[0.08em] text-muted-foreground">
         <div className="circuit-divider absolute inset-x-0 top-0" />
-        © 2027 Cerebrexia · IGIMS Patna · December 18–20, 2027 · <Link to="/policies" className="text-accent">Policies</Link>
+        © 2027 Cerebrexia · IGIMS Patna · Dates revealing soon · <Link to="/policies" className="text-accent">Policies</Link>
       </footer>
     </div>
   );
@@ -531,9 +529,9 @@ export function Accommodation() {
     <section id="accommodation" className="mx-auto max-w-6xl px-5 py-24">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <Reveal>
-          <Eyebrow>Staying on Campus · 17 to 20 Dec</Eyebrow>
+          <Eyebrow>Staying on Campus · Dates Revealing Soon</Eyebrow>
           <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27, <strong className="text-foreground">17 – 20 December</strong>, for just <strong className="text-foreground">₹{config.stayFee}/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
+          <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27 (dates revealing soon) for just <strong className="text-foreground">₹{config.stayFee}/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
         </Reveal>
         <Reveal className="cyber-panel glow px-7 py-5">
           <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>

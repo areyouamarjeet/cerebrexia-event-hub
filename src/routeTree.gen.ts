@@ -22,6 +22,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as PronitesRouteImport } from './routes/pronites'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SponsorsRouteImport } from './routes/sponsors'
 import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +90,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SponsorsRoute = SponsorsRouteImport.update({
+  id: '/sponsors',
+  path: '/sponsors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRazorpayWebhookRoute =
   ApiPublicRazorpayWebhookRouteImport.update({
     id: '/api/public/razorpay-webhook',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/sponsors': typeof SponsorsRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/sponsors': typeof SponsorsRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRoutesById {
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/sponsors': typeof SponsorsRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRouteTypes {
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/sponsors'
     | '/api/public/razorpay-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/sponsors'
     | '/api/public/razorpay-webhook'
   id:
     | '__root__'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/sponsors'
     | '/api/public/razorpay-webhook'
   fileRoutesById: FileRoutesById
 }
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   PoliciesRoute: typeof PoliciesRoute
   PronitesRoute: typeof PronitesRoute
   RegisterRoute: typeof RegisterRoute
+  SponsorsRoute: typeof SponsorsRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
 }
 
@@ -306,6 +319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sponsors': {
+      id: '/sponsors'
+      path: '/sponsors'
+      fullPath: '/sponsors'
+      preLoaderRoute: typeof SponsorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/razorpay-webhook': {
       id: '/api/public/razorpay-webhook'
       path: '/api/public/razorpay-webhook'
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliciesRoute: PoliciesRoute,
   PronitesRoute: PronitesRoute,
   RegisterRoute: RegisterRoute,
+  SponsorsRoute: SponsorsRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
 }
 export const routeTree = rootRouteImport

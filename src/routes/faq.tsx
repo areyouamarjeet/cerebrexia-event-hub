@@ -5,9 +5,9 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: "FAQ | Cerebrexia'27" },
-      { name: "description", content: "FAQ — Cerebrexia'27, IGIMS Patna, December 18–20, 2027." },
+      { name: "description", content: "FAQ — Cerebrexia'27, IGIMS Patna. Dates revealing soon." },
       { property: "og:title", content: "FAQ | Cerebrexia'27" },
-      { property: "og:description", content: "FAQ — Cerebrexia'27, IGIMS Patna, December 18–20, 2027." },
+      { property: "og:description", content: "FAQ — Cerebrexia'27, IGIMS Patna. Dates revealing soon." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -97,7 +97,7 @@ export const stats = [
 ];
 
 export const faqs = [
-  { q: "When will CEREBREXIA take place?", a: "CEREBREXIA 2027 takes place December 18–20, 2027 at IGIMS Patna. Schedule updates will be published on the official website and social-media channels." },
+  { q: "When will CEREBREXIA take place?", a: "CEREBREXIA 2027 takes place at IGIMS Patna — dates revealing soon. Schedule updates will be published on the official website and social-media channels." },
   { q: "How can I register?", a: "Sign in with Google, complete your CEREBREXIA profile, confirm the participant mobile number, then build your registration with Basic Registration (BR), individual events, or both." },
   { q: "Is there a participation fee?", a: "Basic Registration (BR) costs ₹2,000. Individual competitions or workshops may be selected alongside or with Basic Registration (BR)." },
   { q: "Can participants enter multiple events?", a: "Yes, participants may register for multiple eligible events, subject to schedule availability and individual event rules." },
@@ -120,14 +120,14 @@ export const about = {
     { label: "Hospital", value: "≈1,070 beds" },
     { label: "MBBS Seats", value: "150 per year" },
     { label: "Governance", value: "Autonomous — Government of Bihar" },
-    { label: "Fest Dates", value: "December 18–20, 2027" },
+    { label: "Fest Dates", value: "Revealing soon" },
   ],
 };
 
 export const pronites = [
-  { tag: "Opening Night", day: "Day 1", date: "December 18, 2027", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
-  { tag: "Star Night", day: "Day 2", date: "December 19, 2027", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
-  { tag: "Pro Night", day: "Day 3", date: "December 20, 2027", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
+  { tag: "Opening Night", day: "Day 1", date: "Revealing soon", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
+  { tag: "Star Night", day: "Day 2", date: "Revealing soon", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
+  { tag: "Pro Night", day: "Day 3", date: "Revealing soon", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
 ];
 
 export const accommodation = {

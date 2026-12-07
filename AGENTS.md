@@ -47,3 +47,5 @@ use the editor.
 - Accommodation payment requires an active paid BR and valid selected dates; paid accommodation bookings record payment, not guaranteed room allocation.
 - The unlisted /admin page uses a two-hour encrypted HTTP-only password session; every private read/write verifies that session before privileged access, and password attempts are durably throttled so hiding navigation is not the security boundary.
 - Promo codes are stored in registration_promo_codes with percentage or rupee discounts; preview and checkout validate active codes and cap discounts to a ₹1 BR minimum to keep Razorpay orders positive.
+- Sponsors live in public.sponsors (public reads of active rows only); the admin Sponsors tab writes through admin-session-checked server functions in src/lib/sponsors.functions.ts — sponsors change without code edits.
+- NeuralBackground draws a nervous-system human figure with signals travelling from the brain along nerve paths — one shared animated backdrop for every page.
