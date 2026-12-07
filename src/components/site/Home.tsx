@@ -59,7 +59,7 @@ function Loader() {
   const [ready, setReady] = useState(false);
   const [finished, setFinished] = useState(false);
   useEffect(() => {
-    const fallback = window.setTimeout(() => setReady(true), 6000);
+    const fallback = window.setTimeout(() => setReady(true), 1800);
     return () => window.clearTimeout(fallback);
   }, []);
   if (finished) return null;

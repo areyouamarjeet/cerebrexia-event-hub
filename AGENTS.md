@@ -48,4 +48,4 @@ use the editor.
 - The unlisted /admin page uses a two-hour encrypted HTTP-only password session; every private read/write verifies that session before privileged access, and password attempts are durably throttled so hiding navigation is not the security boundary.
 - Promo codes are stored in registration_promo_codes with percentage or rupee discounts; preview and checkout validate active codes and cap discounts to a ₹1 BR minimum to keep Razorpay orders positive.
 - Sponsors live in public.sponsors (public reads of active rows only); the admin Sponsors tab writes through admin-session-checked server functions in src/lib/sponsors.functions.ts — sponsors change without code edits.
-- Gallery is BrainGallery: SVG lobes clipped with fest photos, one active lobe at a time — homepage and /gallery share it.
+- Gallery is BrainGallery: a CSS-3D rotating brain whose folds are all gallery photos; the hovered photo enlarges over the brain — homepage and /gallery share it.
