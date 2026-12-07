@@ -24,22 +24,30 @@ export function BrainGallery() {
   const [active, setActive] = useState<number | null>(null);
   const [allColor, setAllColor] = useState(false);
   const [recalling, setRecalling] = useState(false);
+  const [recalled, setRecalled] = useState<number[]>([]);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const pick = (i: number | null) => { if (!recalling) { setAllColor(false); setActive(i); } };
+  const pick = (i: number | null) => { if (!recalling) { setAllColor(false); setRecalled([]); setActive(i); } };
   const recall = () => {
     window.clearTimeout(timer.current);
     setAllColor(false);
     setRecalling(true);
+    setRecalled([]);
     const step = (i: number) => {
       if (i >= TILES.length) { setActive(null); setAllColor(true); setRecalling(false); return; }
       setActive(i);
+      setRecalled((r) => [...r, i]);
       timer.current = window.setTimeout(() => step(i + 1), 700);
     };
     step(0);
   };
-  const tile = active !== null ? TILES[active] : undefined;
+  // Each memory opens at its own slot on an oval orbit around the brain.
+  const slot = (i: number) => {
+    const a = (i / TILES.length) * Math.PI * 2 - Math.PI / 2;
+    return { left: `${50 + Math.cos(a) * 42}%`, top: `${50 + Math.sin(a) * 44}%` };
+  };
+  const shown = active === null ? recalled : recalled.includes(active) ? recalled : [...recalled, active];
 
   return (
     <section id="gallery" className="memory-section relative z-[1] overflow-hidden py-24">
@@ -54,9 +62,9 @@ export function BrainGallery() {
             {recalling ? "Recalling…" : "Recall all memories"}
           </button>
         </div>
-        <div className="brain-stage relative mx-auto mt-10 grid h-[440px] max-w-[640px] place-items-center sm:h-[520px]" onMouseLeave={() => pick(null)}>
+        <div className="brain-stage relative mx-auto mt-10 grid h-[480px] max-w-[1000px] place-items-center sm:h-[640px]" onMouseLeave={() => pick(null)}>
           <div className="brain-scale">
-            <div className={`brain-3d ${active !== null ? "paused" : ""}`} role="group" aria-label="Rotating brain made of festival memories">
+            <div className="brain-3d" role="group" aria-label="Rotating brain made of festival memories">
               <div className="brain-core" />
               <div className="brain-fissure" />
               {TILES.map((t, i) => {
@@ -72,13 +80,18 @@ export function BrainGallery() {
               })}
             </div>
           </div>
-          <div aria-live="polite" className="pointer-events-none absolute inset-0 grid place-items-center">
-            {tile && (
-              <figure key={active} className="memory-card w-64 overflow-hidden rounded-2xl border border-primary sm:w-80">
-                <img src={tile.src} alt={tile.label} className="aspect-[4/3] w-full object-cover" />
-                <figcaption className="bg-background/85 px-4 py-2 text-xs tracking-[0.25em] text-primary uppercase">{tile.label}</figcaption>
-              </figure>
-            )}
+          <div aria-live="polite" className="pointer-events-none absolute inset-0">
+            {shown.map((i) => {
+              const t = TILES[i];
+              if (!t) return null;
+              const isActive = i === active;
+              return (
+                <figure key={i} style={slot(i)} className={`memory-orb absolute -translate-x-1/2 -translate-y-1/2 ${isActive ? "is-active" : ""}`}>
+                  <img src={t.src} alt={t.label} className="h-full w-full rounded-[50%] object-cover" />
+                  {isActive && <figcaption className="absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-background/85 px-3 py-1 text-[10px] tracking-[0.2em] text-primary uppercase">{t.label}</figcaption>}
+                </figure>
+              );
+            })}
           </div>
         </div>
         {allColor && <p className="mt-4 text-center text-sm text-muted-foreground">Every memory recalled.</p>}

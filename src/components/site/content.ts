@@ -90,7 +90,7 @@ const eventList: FestivalEvent[] = [
 export const events: FestivalEvent[] = eventList.map((e) => ({ ...e, img: g(e.img) }));
 
 export const stats = [
-  { value: 51, suffix: "st", label: "Edition Live" },
+  { value: 2, suffix: "nd", label: "Edition Live" },
   { value: 100, suffix: "+", label: "Colleges Invited" },
   { value: 70, suffix: "+", label: "Total Events" },
   { value: 6, suffix: "", label: "Categories" },

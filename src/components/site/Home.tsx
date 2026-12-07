@@ -113,11 +113,11 @@ function Hero() {
       <div className="relative w-full max-w-7xl pt-32">
         <div className="mx-auto inline-flex items-center gap-3 border border-accent/40 bg-overlay/45 px-4 py-2 backdrop-blur-md">
           <span className="size-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
-          <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Crowned Diagnosis · 51st Edition</p>
+          <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Neural Awakening · 2nd Edition</p>
         </div>
         <h1 className="mx-auto mt-5 max-w-4xl"><img src={images.wordmark} alt="Cerebrexia '27" className="brand-wordmark h-auto w-full" /></h1>
         <p className="mt-3 text-[10px] font-medium tracking-[0.28em] text-foreground/85 uppercase sm:text-xs sm:tracking-[0.38em]">India's Biggest Medical College Cultural &amp; Sports Festival</p>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">Four days. Hundreds of stages. One incredible story, and you're in it. The 51st edition returns louder than ever.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">Four days. Hundreds of stages. One incredible story, and you're in it. Scan the mind. Wake the legend.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg" className="glow"><Link to="/events">Explore the arena</Link></Button>
           <Button asChild size="lg" variant="outline" className="bg-overlay/45 backdrop-blur-md"><Link to="/basic-registration">Basic Registration</Link></Button>
@@ -136,9 +136,14 @@ export function Lore() {
       <div className="grid items-center gap-14 md:grid-cols-2">
         <Reveal>
           <Eyebrow>The Lore</Eyebrow>
-          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">THE CROWNED DIAGNOSIS</h2>
-          <p className="mt-6 leading-relaxed text-muted-foreground">Once a year, IGIMS puts down its stethoscopes and picks up something louder. The wards go quiet, the mic checks begin, and a different kind of examination takes over — one measured in applause, not vitals.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">High above it all watches the Crowned Intellect — a mind crowned in gold and grief, weeping starlight over every raised hand in the crowd below. It does not reward the loudest symptom. It rewards the one that holds composure under the brightest lights.</p>
+          <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">THE NEURAL AWAKENING</h2>
+          <p className="mt-3 font-display text-lg text-accent">“Scan the mind. Wake the legend.”</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Last year, the Crowned Intellect watched in silence, judging composure under the brightest lights.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">This year, she awakens.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Deep inside the cortex of IGIMS, a signal has fired — one neuron, then a thousand, then a storm. The X-ray shows what the eye cannot: every memory, every stage, every roar of the crowd stored in her mind, waiting to be recalled.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">For three nights, the scanners switch on. Every performer is a pulse. Every winner is a spark. Every crowd is a current racing through her veins.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">She no longer watches. She remembers. And this December, she wants new memories.</p>
+          <p className="mt-6 font-semibold leading-relaxed text-primary">Cerebrexia '27 — the 2nd edition. Be the signal she never forgets.</p>
         </Reveal>
         <Reveal>
           <div className="cyber-panel glow p-8 text-center">

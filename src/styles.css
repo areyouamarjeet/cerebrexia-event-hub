@@ -329,7 +329,7 @@
 :root { --memory-bg: #0c0a1f; }
 .memory-section { background: var(--memory-bg); }
 .brain-stage { perspective: 1100px; }
-.brain-scale { transform: scale(0.72); transform-style: preserve-3d; }
+.brain-scale { transform: scale(0.5); transform-style: preserve-3d; }
 @media (min-width: 640px) { .brain-scale { transform: scale(1); } }
 .brain-3d { position: relative; width: 0; height: 0; transform-style: preserve-3d; animation: brain-spin 28s linear infinite; }
 .brain-3d.paused { animation-play-state: paused; }
@@ -340,9 +340,11 @@
 .brain-gyrus img { width: 100%; height: 100%; object-fit: cover; transition: filter .5s ease; animation: fold-pulse 2.6s ease-in-out infinite; }
 .brain-gyrus:hover, .brain-gyrus.is-active, .brain-gyrus:focus-visible { outline: none; box-shadow: 0 0 22px var(--primary), 0 0 40px oklch(0.58 0.2 295 / 80%); }
 @keyframes fold-pulse { 0%,100% { opacity: .75 } 50% { opacity: 1 } }
-.memory-card { box-shadow: 0 0 40px oklch(0.84 0.15 195 / 60%); animation: memory-zoom .5s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes memory-zoom { from { transform: scale(.25); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.memory-orb { width: 64px; height: 48px; border-radius: 50%; border: 1.5px solid var(--primary); box-shadow: 0 0 16px oklch(0.84 0.15 195 / 60%); animation: memory-zoom .5s cubic-bezier(.34,1.56,.64,1) both; transition: width .4s, height .4s; z-index: 1; }
+.memory-orb.is-active { width: 150px; height: 112px; z-index: 2; box-shadow: 0 0 30px var(--primary), 0 0 50px oklch(0.58 0.2 295 / 70%); }
+@media (min-width: 640px) { .memory-orb { width: 84px; height: 62px; } .memory-orb.is-active { width: 190px; height: 140px; } }
+@keyframes memory-zoom { from { scale: .25; opacity: 0 } to { scale: 1; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) {
   .brain-3d { animation: none; transform: rotateX(-12deg) rotateY(-20deg); }
-  .brain-gyrus img, .memory-card { animation: none; }
+  .brain-gyrus img, .memory-orb { animation: none; }
 }
