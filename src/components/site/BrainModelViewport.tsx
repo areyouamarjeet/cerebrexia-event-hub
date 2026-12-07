@@ -55,6 +55,10 @@ export default function BrainModelViewport({ active, allColor, onPick }: Props) 
       if (!width || !height) return;
       renderer.setSize(width, height);
       camera.aspect = width / height;
+      // Pull the camera back on narrow screens so the whole brain fits.
+      const fit = Math.max(1, 1.15 / camera.aspect);
+      camera.position.set(2.6 * fit, 1.3 * fit, 3.9 * fit);
+      camera.lookAt(0, 0.08, 0);
       camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize);

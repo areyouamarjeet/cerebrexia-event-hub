@@ -71,9 +71,6 @@ export function BrainGallery() {
             })}
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Festival memories">
-          {TILES.map((t, i) => <Button key={t.src} variant="ghost" size="icon" aria-label={t.label} aria-pressed={active === i} onClick={() => pick(i)} className="memory-selector"><img src={t.src} alt="" loading="lazy" /></Button>)}
-        </div>
         {allColor && <p className="mt-4 text-center text-sm text-muted-foreground">Every memory recalled.</p>}
       </div>
     </section>
