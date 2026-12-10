@@ -31,7 +31,7 @@ use the editor.
 
 ## Site structure
 - Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
-- Uploaded brand artwork uses CDN asset pointers imported by content.ts; retained event/gallery photos reuse the original site media — keeps supplied branding separate from the event catalogue.
+- Uploaded brand artwork and copied legacy photos use CDN asset pointers; legacy-images resolves catalogue filenames and saved public image addresses without altering stored settings — preserves the original images without relying on the previous website.
 - The opening logo transition waits for the new emblem image before animating and removes itself after completion — prevents a blank reveal on slow connections.
 - Registration: Google sign-in (Lovable broker) + public.profiles (college, location, mobile) edited in src/components/site/RegisterPanel.tsx — one place owns sign-up and details.
 - Each section is its own page (src/routes/<page>.tsx wrapping a Home.tsx section in SiteLayout); the homepage shows opening content and access/gallery previews; full sections retain separate pages.

@@ -11,7 +11,7 @@ describe("Events catalogue", () => {
 
   it("gives every case a photo, an emoji and a known category", () => {
     for (const e of events) {
-      expect(e.img).toMatch(/^https:\/\/www\.cerebrexiaigims\.com\/assets\/.+\.webp$/);
+      expect(e.img).toMatch(/^\/__l5e\/assets-v1\/.+\/.+\.webp$/);
       expect(e.title.length).toBeGreaterThan(0);
       expect(e.emoji.length).toBeGreaterThan(0);
       expect(eventCategories).toContain(e.cat);

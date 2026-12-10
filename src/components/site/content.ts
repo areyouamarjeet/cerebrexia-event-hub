@@ -3,20 +3,20 @@ import wordmarkAsset from "@/assets/cerebrexia-27-transparent.png.asset.json";
 import portraitAsset from "@/assets/crowned-portrait.png.asset.json";
 import sceneAsset from "@/assets/royal-festival-scene.png.asset.json";
 
-const A = "https://www.cerebrexiaigims.com";
+import { legacyImage } from "./legacy-images";
 
 export const images = {
-  oldLogo: `${A}/assets/logo-vVsmndta.webp`,
+  oldLogo: legacyImage("logo-vVsmndta.webp"),
   logo: logoAsset.url,
   wordmark: wordmarkAsset.url,
   heroPoster: sceneAsset.url,
   cyberHero: portraitAsset.url,
-  eventsPoster: `${A}/events-section-poster.webp`,
-  titleSponsor: `${A}/assets/title_sponsor-BewLCF_Z.webp`,
-  powerSponsor: `${A}/assets/power_sponsor-DhoMhkFR.webp`,
+  eventsPoster: legacyImage("events-section-poster.webp"),
+  titleSponsor: legacyImage("title_sponsor-BewLCF_Z.webp"),
+  powerSponsor: legacyImage("power_sponsor-DhoMhkFR.webp"),
 };
 
-const g = (n: string) => `${A}/assets/${n}.webp`;
+const g = (n: string) => legacyImage(`${n}.webp`);
 export const galleryRowA = [
   "g01-Puze_vxi", "g32-U8yUkF83", "g33-BnJO5UA7", "g05-CYQaG6el", "g10-BlPMMCLY", "g13-C9fn-gxd",
   "g15-BZE6fbOB", "g14-B9oH5cEH", "g23-DdtIvE0x", "g30-DOdAcsa5", "g02-Bb6JTWXY", "g09-Cj-fKOF-", "g12-Cn3bIqMs",
@@ -108,8 +108,8 @@ export const faqs = [
 ];
 
 export const about = {
-  directorPhoto: `${A}/assets/director_photo-BivuYAuU.webp`,
-  campusImage: `${A}/assets/campus_blueprint-Cf2SMJd9.webp`,
+  directorPhoto: legacyImage("director_photo-BivuYAuU.webp"),
+  campusImage: legacyImage("campus_blueprint-Cf2SMJd9.webp"),
   intro:
     "CEREBREXIA is the annual socio-cultural and academic festival of the Indira Gandhi Institute of Medical Sciences, Patna — an autonomous institute of the Government of Bihar founded in 1983 and spread across a 131-acre campus at Sheikhpura. Since its first formal edition in 2017, the fest has brought together medical and non-medical students through academics, culture, sport and creative competition.",
   message:
@@ -125,9 +125,9 @@ export const about = {
 };
 
 export const pronites = [
-  { tag: "Opening Night", day: "Day 1", date: "Revealing soon", title: "The Gates Open", act: "Bollywood Singer + DJ", img: `${A}/assets/bands-BHGXiM__.webp`, text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
-  { tag: "Star Night", day: "Day 2", date: "Revealing soon", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: `${A}/assets/concert-CknUyxJG.webp`, text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
-  { tag: "Pro Night", day: "Day 3", date: "Revealing soon", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: `${A}/assets/dance-CTM6YDH_.webp`, text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
+  { tag: "Opening Night", day: "Day 1", date: "Revealing soon", title: "The Gates Open", act: "Bollywood Singer + DJ", img: legacyImage("bands-BHGXiM__.webp"), text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
+  { tag: "Star Night", day: "Day 2", date: "Revealing soon", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: legacyImage("concert-CknUyxJG.webp"), text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
+  { tag: "Pro Night", day: "Day 3", date: "Revealing soon", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: legacyImage("dance-CTM6YDH_.webp"), text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
 ];
 
 export const accommodation = {

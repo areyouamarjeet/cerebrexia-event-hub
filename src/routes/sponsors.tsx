@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout } from "../components/site/Home";
 import { listSponsors } from "@/lib/sponsors.functions";
+import { legacyImage } from "@/components/site/legacy-images";
 
 const sponsorsQuery = queryOptions({ queryKey: ["sponsors"], queryFn: () => listSponsors() });
 
@@ -32,7 +33,7 @@ function SponsorsPage() {
         {data.length ? (
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((s) => {
-              const body = (<><p className="text-[11px] tracking-[0.25em] text-primary uppercase">{s.tier}</p><img src={s.image_url} alt={s.name} loading="lazy" className="mx-auto mt-5 h-40 w-full object-contain" /><h2 className="mt-5 font-display text-xl font-bold">{s.name}</h2></>);
+              const body = (<><p className="text-[11px] tracking-[0.25em] text-primary uppercase">{s.tier}</p><img src={legacyImage(s.image_url)} alt={s.name} loading="lazy" className="mx-auto mt-5 h-40 w-full object-contain" /><h2 className="mt-5 font-display text-xl font-bold">{s.name}</h2></>);
               return s.website_url
                 ? <a key={s.id} href={s.website_url} target="_blank" rel="noreferrer" className="cyber-panel block p-7 text-center transition hover:glow">{body}</a>
                 : <div key={s.id} className="cyber-panel p-7 text-center">{body}</div>;

@@ -28,3 +28,4 @@
 - [x] Verify admin protection, saved changes, event publishing and signed-in checkout pricing
 - [x] Add signed BR QR downloads and admin-only nightly gate check-ins; test token security, ownership, duplicates, and mobile admin fallback
 - [ ] Verify a paid BR QR download and physical rear-camera scan end-to-end (requires a paid test account and camera-equipped phone)
+- [x] Copy all 85 legacy images into project storage with original filenames; verify every image, all five affected pages, and clean build
