@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement, useId, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { AdminSponsors } from "./AdminSponsors";
 import { BadgePercent, Handshake, CalendarDays, IndianRupee, LockKeyhole, Plus, Save, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,7 @@ export function AdminWorkspace({ initial }: { initial: { config: FestivalConfig;
   const tabs = [{ id: "promos", label: "Promo codes", icon: BadgePercent }, { id: "events", label: "Events", icon: CalendarDays }, { id: "fees", label: "Registration fees", icon: IndianRupee }, { id: "sponsors", label: "Sponsors", icon: Handshake }];
   return <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6"><div className="flex items-center gap-4"><img src={images.logo} alt="Cerebrexia" className="size-14 rounded-full object-contain" /><div><p className="text-xs text-accent">CEREBREXIA '27</p><h1 className="mt-1 font-display text-2xl font-bold">ADMIN CONSOLE</h1></div></div><Button variant="outline" disabled={busy} onClick={async () => { await lock(); await router.invalidate(); }}><LockKeyhole />Lock admin</Button></header>
-    <nav aria-label="Admin sections" className="flex flex-wrap gap-2 border-b border-border py-5">{tabs.map(t => <Button key={t.id} variant={tab === t.id ? "default" : "ghost"} onClick={() => { setTab(t.id); setNotice(""); setError(""); }}><t.icon />{t.label}</Button>)}</nav>
+    <nav aria-label="Admin sections" className="flex flex-wrap gap-2 border-b border-border py-5">{tabs.map(t => <Button key={t.id} variant={tab === t.id ? "default" : "ghost"} onClick={() => { setTab(t.id); setNotice(""); setError(""); }}><t.icon />{t.label}</Button>)}<Button asChild variant="outline"><Link to="/admin/gate">Gate check</Link></Button></nav>
     <div aria-live="polite">{notice && <p role="status" className="mt-5 text-sm text-primary">{notice}</p>}{error && <p role="alert" className="mt-5 text-sm text-destructive">{error}</p>}</div>
     {tab === "sponsors" ? <AdminSponsors /> : tab === "promos" ? <section className="py-8"><div className="flex flex-wrap items-end justify-between gap-3"><h2 className="font-display text-xl font-bold">BASIC REGISTRATION PROMOS</h2><p className="text-sm text-primary">{promos.filter(p => p.active).length} live codes</p></div>
       <form className="mt-6 grid items-end gap-4 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-5" onSubmit={e => { e.preventDefault(); void persistPromo(promo); }}>

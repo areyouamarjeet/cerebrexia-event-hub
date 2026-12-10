@@ -40,6 +40,7 @@
   --color-overlay: var(--overlay);
   --color-event-surface: var(--event-surface);
   --color-event-ink: var(--event-ink);
+  --color-gate-success: var(--gate-success);
   --font-display: "Cinzel", Georgia, serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
 }
@@ -69,6 +70,7 @@
   --overlay: oklch(0.08 0.035 285);
   --event-surface: oklch(0.16 0.06 285);
   --event-ink: oklch(0.84 0.15 195);
+  --gate-success: oklch(0.8 0.19 145);
   --gradient-cyber: linear-gradient(105deg, oklch(0.92 0.1 195), oklch(0.75 0.17 235) 42%, oklch(0.74 0.16 300) 72%, oklch(0.88 0.13 90));
   --gradient-gold: linear-gradient(120deg, oklch(0.67 0.13 70), oklch(0.9 0.12 92), oklch(0.67 0.13 70));
   --shadow-glow: 0 0 55px -14px oklch(0.84 0.15 195 / 55%), 0 0 90px -30px oklch(0.66 0.22 255 / 50%);
@@ -341,3 +343,8 @@
 @media (prefers-reduced-motion: reduce) {
   .memory-orb { animation: none; transition: none; }
 }
+
+.gate-result { background: var(--card); }
+.gate-valid { color: var(--gate-success); border-color: var(--gate-success); }
+.gate-repeat { color: var(--accent); border-color: var(--accent); }
+.gate-invalid { color: var(--destructive); border-color: var(--destructive); }

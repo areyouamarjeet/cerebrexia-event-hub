@@ -10,6 +10,7 @@ import { BasicRegistrationCheckout } from "./BasicRegistrationCheckout";
 import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { pronites } from "@/components/site/content";
 import { FestivalBookingList } from "./FestivalRegistration";
+import { BRPasses } from "./BRPasses";
 
 const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
 
@@ -43,6 +44,7 @@ export function Dashboard() {
       </article>
     </div>
     {(editing || !complete) && <RegisterPanel startEditing />}
+    <BRPasses />
     <section className="mt-12 border-y border-border py-8">
       <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="flex items-center gap-3 font-display text-xl font-bold"><Trophy className="text-primary" />MY EVENTS</h2><Button asChild variant="outline"><Link to="/events">Explore events<ArrowRight /></Link></Button></div>
       <FestivalBookingList kind="event" />
@@ -58,6 +60,7 @@ export function BasicRegistration() {
       <div><h2 className="font-display text-2xl font-bold">THREE NIGHTS. ONE PASS.</h2><div className="mt-6 space-y-5">{pronites.map(n => <div key={n.tag} className="flex items-center gap-4 border-b border-border pb-5"><img src={n.img} alt={n.act} className="h-20 w-24 rounded-lg object-cover" /><div><p className="text-xs text-primary">{n.date}</p><h3 className="mt-1 font-semibold">{n.tag}</h3><p className="mt-1 text-sm text-muted-foreground">{n.act}</p></div></div>)}</div><p className="mt-6 text-sm text-muted-foreground">Competitions and accommodation are separate. Pronite entry requires a paid, active pass and a valid identity card.</p></div>
       <BasicRegistrationCheckout />
     </div>
+    <BRPasses />
   </section>;
 }
 

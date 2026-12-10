@@ -26,3 +26,5 @@
 - [ ] Configure Razorpay test and live webhooks in the Razorpay dashboard
 - [x] Build unlisted server-password admin access, live promo management, event editing and fee management
 - [x] Verify admin protection, saved changes, event publishing and signed-in checkout pricing
+- [x] Add signed BR QR downloads and admin-only nightly gate check-ins; test token security, ownership, duplicates, and mobile admin fallback
+- [ ] Verify a paid BR QR download and physical rear-camera scan end-to-end (requires a paid test account and camera-equipped phone)

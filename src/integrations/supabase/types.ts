@@ -136,6 +136,33 @@ export type Database = {
           },
         ]
       }
+      br_gate_checkins: {
+        Row: {
+          night: string
+          pass_id: string
+          scanned_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          night: string
+          pass_id: string
+          scanned_at?: string
+        }
+        Update: {
+          night?: string
+          pass_id?: string
+          scanned_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "br_gate_checkins_pass_id_fkey"
+            columns: ["pass_id"]
+            isOneToOne: false
+            referencedRelation: "basic_registration_passes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       festival_bookings: {
         Row: {
           answers: NonNullable<Json>
