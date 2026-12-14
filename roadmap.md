@@ -29,3 +29,5 @@
 - [x] Add signed BR QR downloads and admin-only nightly gate check-ins; test token security, ownership, duplicates, and mobile admin fallback
 - [ ] Verify a paid BR QR download and physical rear-camera scan end-to-end (requires a paid test account and camera-equipped phone)
 - [x] Copy all 85 legacy images into project storage with original filenames; verify every image, all five affected pages, and clean build
+- [x] Add Heroku deployment files (Procfile, Node 22 pin, HEROKU.md guide)
+- [ ] Push the site to Heroku and verify it there (requires the user's Heroku account, credentials, and a codebase export)
