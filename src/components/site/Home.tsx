@@ -109,20 +109,20 @@ function Hero() {
       <div className="hero-vignette absolute inset-0" />
       <div aria-hidden className="absolute inset-x-0 top-16 mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-primary/60 to-transparent" />
       <p aria-hidden className="absolute left-5 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[9px] tracking-[0.4em] text-primary/70 uppercase lg:block">Neural Festival · IGIMS Patna</p>
-      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">Dates Revealing Soon</p>
+      <p aria-hidden className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-90 text-[9px] tracking-[0.4em] text-accent/80 uppercase lg:block">Dates revealing soon</p>
       <div className="relative w-full max-w-7xl pt-32">
         <div className="mx-auto inline-flex items-center gap-3 border border-accent/40 bg-overlay/45 px-4 py-2 backdrop-blur-md">
           <span className="size-1.5 animate-pulse rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
-          <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Neural Awakening · 2nd Edition</p>
+          <p className="text-[9px] font-semibold tracking-[0.28em] text-accent uppercase sm:text-[10px]">The Neural Awakening · 11th Edition</p>
         </div>
         <h1 className="mx-auto mt-5 max-w-4xl"><img src={images.wordmark} alt="Cerebrexia '27" className="brand-wordmark h-auto w-full" /></h1>
         <p className="mt-3 text-[10px] font-medium tracking-[0.28em] text-foreground/85 uppercase sm:text-xs sm:tracking-[0.38em]">India's Biggest Medical College Cultural &amp; Sports Festival</p>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">Four days. Hundreds of stages. One incredible story, and you're in it. Scan the mind. Wake the legend.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/75 sm:text-base">A month of competition. Four pronite nights. One incredible story — and you're in it. Scan the mind. Wake the legend.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg" className="glow"><Link to="/events">Explore the arena</Link></Button>
           <Button asChild size="lg" variant="outline" className="bg-overlay/45 backdrop-blur-md"><Link to="/basic-registration">Basic Registration</Link></Button>
         </div>
-        <a href="#lore" className="mt-10 inline-flex flex-col items-center gap-2 text-[9px] tracking-[0.4em] text-muted-foreground uppercase">
+        <a href="#lore" aria-label="Read the lore" className="mt-10 inline-flex flex-col items-center gap-2 text-[9px] tracking-[0.4em] text-muted-foreground uppercase">
           Neural link active <span className="h-8 w-px animate-pulse bg-linear-to-b from-primary to-transparent" />
         </a>
       </div>
@@ -137,13 +137,12 @@ export function Lore() {
         <Reveal>
           <Eyebrow>The Lore</Eyebrow>
           <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-5xl">THE NEURAL AWAKENING</h2>
-          <p className="mt-3 font-display text-lg text-accent">“Scan the mind. Wake the legend.”</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">Last year, the Crowned Intellect watched in silence, judging composure under the brightest lights.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">This year, she awakens.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">Deep inside the cortex of IGIMS, a signal has fired — one neuron, then a thousand, then a storm. The X-ray shows what the eye cannot: every memory, every stage, every roar of the crowd stored in her mind, waiting to be recalled.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">For three nights, the scanners switch on. Every performer is a pulse. Every winner is a spark. Every crowd is a current racing through her veins.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">For four nights, the scanners switch on. Every performer is a pulse. Every winner is a spark. Every crowd is a current racing through her veins.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">She no longer watches. She remembers. And this December, she wants new memories.</p>
-          <p className="mt-6 font-semibold leading-relaxed text-primary">Cerebrexia '27 — the 2nd edition. Be the signal she never forgets.</p>
+          <p className="mt-6 font-semibold leading-relaxed text-primary">Cerebrexia '27 — the 11th edition. Be the signal she never forgets.</p>
         </Reveal>
         <Reveal>
           <div className="cyber-panel glow p-8 text-center">
@@ -162,7 +161,7 @@ export function Lore() {
 
 export function Access({ showRegistration = true }: { showRegistration?: boolean }) {
   const cards = [
-    { tag: "70+ Competitions", sub: "All courts", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", to: "/events" },
+    { tag: "70+ Competitions", sub: "All events", title: "EXPLORE EVENTS", body: "Compete across Sports, Cultural, Dance, Music, Literary and Fine Arts arenas.", cta: "Explore Events →", to: "/events" },
     { tag: "Pronites Only", sub: "Single & Group Basic Registration (BR)", title: "BASIC REGISTRATION (BR)", body: "Pronites only. Register individually or as a group with 9+1 group savings (1 free per 9 paid BR) at checkout.", cta: "Basic Registration (BR) →", to: "/basic-registration" },
   ] as const;
   return (
@@ -175,26 +174,33 @@ export function Access({ showRegistration = true }: { showRegistration?: boolean
       {showRegistration && <RegisterPanel />}
       <div className="mt-14 grid gap-6 text-left md:grid-cols-2">
         {cards.map((c) => (
-          <Reveal key={c.title}>
+          <div key={c.title}>
             <div className="cyber-panel group h-full p-8 transition duration-500 hover:-translate-y-1 hover:border-primary/70 hover:glow">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-col items-start gap-2 text-xs">
                 <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">{c.tag}</span>
-                <span className="text-muted-foreground">{c.sub}</span>
+                <span className="block text-muted-foreground">{c.sub}</span>
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold">{c.title}</h3>
               <p className="mt-3 text-muted-foreground">{c.body}</p>
               <Button asChild variant="link" className="mt-8 px-0"><Link to={c.to}>{c.cta}</Link></Button>
             </div>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>
   );
 }
 
+function ordinalSuffix(n: number) {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return "th";
+  return ["th", "st", "nd", "rd"][n % 10] ?? "th";
+}
+
 function Counter({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(0);
+  // Final value renders first (SSR / no-JS); the count-up only replays once the section scrolls into view.
+  const [n, setN] = useState(to);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -203,6 +209,7 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     const io = new IntersectionObserver(([e]) => {
       if (!e?.isIntersecting) return;
       io.disconnect();
+      setN(0);
       const start = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, (t - start) / 1600);
@@ -214,13 +221,13 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to]);
-  return <span ref={ref}>{n}{suffix}</span>;
+  return <span ref={ref}>{n}{suffix === "ordinal" ? ordinalSuffix(n) : suffix}</span>;
 }
 
 export function Stats() {
   return (
     <section className="relative overflow-hidden border-y border-border bg-secondary/20 px-5 py-24 text-center backdrop-blur-sm">
-      <Eyebrow>Unleashing The Fire Within</Eyebrow>
+      <Eyebrow>Unleashing the fire within</Eyebrow>
       <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">One edition. Endless goosebumps.</h2>
       <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-10 md:grid-cols-4">
         {stats.map((s) => (
@@ -269,15 +276,11 @@ export function Cases() {
         })}
       </div>
 
-      {filter === "Basic Registration (BR)" ? (
-        <p className="cyber-panel mx-auto mt-12 max-w-xl p-8 text-center leading-relaxed text-muted-foreground">
-          Basic Registration (BR) is your pass to the pronites — Opening Night, Star Night and Pro Night — not an event slot.{" "}
-          <Link to="/basic-registration" className="font-semibold text-primary">See Basic Registration (BR) →</Link>
-        </p>
-      ) : (
+      <p className="mt-4 text-center text-sm text-muted-foreground">Looking for pronite entry? <Link to="/basic-registration" className="font-semibold text-primary">Basic Registration (BR) pass →</Link></p>
+      {(
         <>
           <p className="mt-10 text-center text-xs tracking-[0.3em] text-muted-foreground uppercase">
-            {shown.length} of {events.length} cases listed
+            {shown.length} cases listed · more being added
           </p>
           <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 justify-items-center gap-x-8 gap-y-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {shown.map((e) => (
@@ -359,17 +362,12 @@ export function Gallery() {
 
 export function Sponsors() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-8 px-5 py-24 md:grid-cols-2">
-      {[["Presented By", "TITLE SPONSOR"], ["Powered By", "POWER SPONSOR"]].map(([eyebrow, title]) => (
-        <Reveal key={title} className="cyber-panel p-8 text-center">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl font-bold">{title}</h2>
-          <div role="img" aria-label={`${title} revealing soon`} className="mx-auto mt-6 grid aspect-[4/3] max-h-64 w-full place-items-center rounded-xl border border-dashed border-border bg-overlay/40">
-            <span className="text-xs tracking-[0.3em] text-muted-foreground uppercase">Revealing soon</span>
-          </div>
-        </Reveal>
-      ))}
-      <div className="text-center md:col-span-2"><Button asChild variant="outline"><Link to="/sponsors">View all sponsors</Link></Button></div>
+    <section className="mx-auto max-w-4xl px-5 py-24">
+      <Reveal className="cyber-panel p-10 text-center">
+        <Eyebrow>Sponsors &amp; Partners</Eyebrow>
+        <h2 className="mt-3 font-display text-3xl font-bold">Sponsors revealing soon</h2>
+        <p className="mt-4 text-muted-foreground">Interested in partnering with Cerebrexia '27? <Link to="/contact" className="font-semibold text-primary">Contact us</Link></p>
+      </Reveal>
     </section>
   );
 }
@@ -380,7 +378,7 @@ export function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-4xl px-5 py-24">
       <h2 className="text-cyber text-center font-display text-3xl font-bold sm:text-5xl">GOT QUESTIONS? WE HAVE ANSWERS.</h2>
-      <p className="mt-4 text-center text-muted-foreground">Clear answers for planning your arrival, participation and three-day experience.</p>
+      <p className="mt-4 text-center text-muted-foreground">Clear answers for planning your arrival, participation and month-long festival experience.</p>
       <div className="mt-12 divide-y divide-border border-y border-border">
         {faqs.map((f, i) => {
           const isOpen = open === i;
@@ -407,7 +405,7 @@ export function Closing() {
       <div className="relative">
         <Eyebrow>IGIMS's Biggest Annual Fest</Eyebrow>
         <h2 className="mx-auto mt-4 max-w-2xl"><img src={images.wordmark} alt="Cerebrexia '27" loading="lazy" className="brand-wordmark h-auto w-full" /></h2>
-        <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Four days. Six courts of competition. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
+        <p className="mx-auto mt-6 max-w-xl text-muted-foreground">A month of competition. 70+ events. Four pronite nights. One crowned verdict — and you're in it. Register, compete, and write yourself into the story.</p>
         <Button asChild size="lg" className="glow mt-10"><Link to="/register">REGISTER NOW</Link></Button>
       </div>
     </section>
@@ -484,12 +482,12 @@ export function Pronites() {
       <Reveal className="text-center">
         <Eyebrow>The Headline Evenings</Eyebrow>
         <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">PRONITES</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Three nights, one growing crescendo. Included with Basic Registration (BR) — artist names to be announced.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">Four pronite nights, one growing crescendo. Included with Basic Registration (BR) — artist names to be announced.</p>
       </Reveal>
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {pronites.map((n) => (
           <Reveal key={n.tag} className="cyber-panel overflow-hidden">
-            <img src={n.img} alt={n.tag} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img src={n.img} alt={`${n.tag} crowd at a past Cerebrexia pronite`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <div className="p-6">
               <p className="text-[11px] tracking-[0.25em] text-primary uppercase">{n.day} · {n.date}</p>
               <h3 className="mt-2 font-display text-2xl font-bold">{n.tag}</h3>
@@ -509,20 +507,21 @@ export function Accommodation() {
     <section id="accommodation" className="mx-auto max-w-6xl px-5 py-24">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <Reveal>
-          <Eyebrow>Staying on Campus · Dates Revealing Soon</Eyebrow>
+          <Eyebrow>Staying on Campus · Dates revealing soon</Eyebrow>
           <h2 className="text-cyber mt-4 font-display text-4xl font-bold sm:text-6xl">ACCOMMODATION</h2>
           <p className="mt-4 max-w-xl text-muted-foreground">Stay on campus during Cerebrexia '27 (dates revealing soon) for just <strong className="text-foreground">₹{config.stayFee}/day</strong>. Safe, clean and furnished hostel rooms for boys and lodgings for girls right next to festival arenas.</p>
         </Reveal>
         <Reveal className="cyber-panel glow px-7 py-5">
           <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Fixed Tariff · Boys & Girls</p>
           <p className="font-display text-3xl font-bold">₹{config.stayFee} <span className="font-sans text-sm text-muted-foreground">/ day</span></p>
+          <p className="mt-2 max-w-56 text-xs text-muted-foreground">Per person, per night selected. Payment and refund terms are in our <Link to="/policies" className="text-accent underline">Policies</Link>.</p>
         </Reveal>
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {([["Boys Hostel Rooms", accommodation.boys], ["Girls Lodgings", accommodation.girls]] as const).map(([t, list]) => (
           <Reveal key={t} className={card}>
             <h3 className="font-display text-xl font-bold text-primary">{t}</h3>
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{list.map((i) => <li key={i}>✦ {i}</li>)}</ul>
+            <ul className="mt-4 list-none space-y-2 text-sm text-muted-foreground">{list.map((i) => <li key={i}>✦ {i}</li>)}</ul>
           </Reveal>
         ))}
       </div>
@@ -530,14 +529,14 @@ export function Accommodation() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <Reveal className={card}>
           <h3 className="font-display text-xl font-bold">HOSTEL RULES</h3>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{accommodation.rules.map((i) => <li key={i}>• {i}</li>)}</ul>
+          <ul className="mt-4 list-none space-y-2 text-sm text-muted-foreground">{accommodation.rules.map((i) => <li key={i}>• {i}</li>)}</ul>
         </Reveal>
         <Reveal className={card}>
           <h3 className="font-display text-xl font-bold">NEED HELP?</h3>
           <p className="mt-2 text-sm text-muted-foreground">Reach out to the accommodation team using the contact numbers below.</p>
           <ul className="mt-4 space-y-3">
             {accommodation.contacts.map((c) => (
-              <li key={c.phone} className="flex justify-between gap-4 text-sm"><span>{c.name}</span><a href={`tel:+91${c.phone}`} className="font-semibold text-primary">+91 {c.phone}</a></li>
+              <li key={c.phone} className="flex justify-between gap-4 text-sm"><span className="min-w-0">{c.name}<span className="block text-xs text-muted-foreground">{c.role}</span></span><a href={`tel:+91${c.phone}`} className="font-semibold text-primary">+91 {c.phone}</a></li>
             ))}
           </ul>
         </Reveal>

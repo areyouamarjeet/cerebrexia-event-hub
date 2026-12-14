@@ -23,8 +23,8 @@ describe("Events catalogue", () => {
     expect(events.at(-1)?.title).toBe("Anatomical Body Painting");
   });
 
-  it("offers every category as a filter, plus All Cases and Basic Registration (BR)", () => {
-    expect([...eventFilters]).toEqual(["All Cases", "Basic Registration (BR)", ...eventCategories]);
+  it("offers every category as a filter, plus All Cases", () => {
+    expect([...eventFilters]).toEqual(["All Cases", ...eventCategories]);
     for (const c of eventCategories) {
       expect(events.some((e) => e.cat === c)).toBe(true);
     }

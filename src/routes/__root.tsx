@@ -84,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cerebrexia'27 — IGIMS Cultural & Sports Festival" },
-      { name: "description", content: "Cerebrexia'27 at IGIMS Patna: India's biggest medical college cultural and sports festival." },
+      { title: "Cerebrexia '27 — IGIMS Cultural & Sports Festival" },
+      { name: "description", content: "Cerebrexia '27 at IGIMS Patna: India's biggest medical college cultural and sports festival." },
       { name: "author", content: "Cerebrexia IGIMS" },
-      { property: "og:title", content: "Cerebrexia'27 — IGIMS Cultural & Sports Festival" },
+      { property: "og:title", content: "Cerebrexia '27 — IGIMS Cultural & Sports Festival" },
       { property: "og:description", content: "India's biggest medical college cultural and sports festival at IGIMS Patna." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -88,6 +89,7 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
     } catch (caught) { setError(caught instanceof Error ? caught.message : "Checkout could not open"); }
     finally { setBusy(false); }
   }
+  if (account.ready && !account.user && kind === "accommodation") return <div className="py-8"><p className="text-muted-foreground">Log in to book your stay.</p><Button asChild className="mt-4"><Link to="/register">Log in to book your stay</Link></Button></div>;
   if (!account.ready || (account.user && account.isPending)) return <p className="py-8 text-muted-foreground">Loading your details…</p>;
   if (!account.user || (account.data && !detailsSchema.safeParse(account.data.profile).success)) return <RegisterPanel />;
   if (account.error || !account.data) return <Button variant="outline" onClick={() => void account.refetch()}>Reload your account</Button>;

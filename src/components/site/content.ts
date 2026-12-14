@@ -29,7 +29,7 @@ export const galleryRowB = [
 export const eventCategories = ["Academic", "Literary", "Sports", "Cultural", "Art"] as const;
 export type EventCategory = (typeof eventCategories)[number];
 
-export const eventFilters = ["All Cases", "Basic Registration (BR)", ...eventCategories] as const;
+export const eventFilters = ["All Cases", ...eventCategories] as const;
 export type EventFilter = (typeof eventFilters)[number];
 
 export type FestivalEvent = { emoji: string; title: string; cat: EventCategory; img: string };
@@ -90,7 +90,7 @@ const eventList: FestivalEvent[] = [
 export const events: FestivalEvent[] = eventList.map((e) => ({ ...e, img: g(e.img) }));
 
 export const stats = [
-  { value: 2, suffix: "nd", label: "Edition Live" },
+  { value: 11, suffix: "ordinal", label: "Edition" },
   { value: 100, suffix: "+", label: "Colleges Invited" },
   { value: 70, suffix: "+", label: "Total Events" },
   { value: 6, suffix: "", label: "Categories" },
@@ -104,7 +104,7 @@ export const faqs = [
   { q: "Who can participate?", a: "Participation is generally open to students currently enrolled in recognized colleges or universities. Individual events may have additional eligibility rules." },
   { q: "Will participants receive certificates?", a: "Certificates may be issued to eligible participants and winners according to the rules of each event." },
   { q: "Is accommodation available?", a: "A confirmed Delegate Registration makes the user eligible to apply for accommodation. Accommodation is separately charged, subject to availability and not guaranteed." },
-  { q: "Are Pronites included with Basic Registration (BR)?", a: "Opening Night, Star Night and Pro Night are included with Basic Registration (BR). Event-only registration covers only the selected competitions or workshops and does not automatically include Pronite admission. Entry requires an active personal QR credential and valid identity card and remains subject to security checks and venue capacity." },
+  { q: "Are Pronites included with Basic Registration (BR)?", a: "Opening Night, Star Night, Pro Night and Grand Finale Night are included with Basic Registration (BR). Event-only registration covers only the selected competitions or workshops and does not automatically include Pronite admission. Entry requires an active personal QR credential and valid identity card and remains subject to security checks and venue capacity." },
 ];
 
 export const about = {
@@ -120,24 +120,25 @@ export const about = {
     { label: "Hospital", value: "≈1,070 beds" },
     { label: "MBBS Seats", value: "150 per year" },
     { label: "Governance", value: "Autonomous — Government of Bihar" },
-    { label: "Fest Dates", value: "Revealing soon" },
+    { label: "Fest Dates", value: "Dates revealing soon" },
   ],
 };
 
 export const pronites = [
-  { tag: "Opening Night", day: "Day 1", date: "Revealing soon", title: "The Gates Open", act: "Bollywood Singer + DJ", img: legacyImage("bands-BHGXiM__.webp"), text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
-  { tag: "Star Night", day: "Day 2", date: "Revealing soon", title: "The Marquee Evening", act: "Bollywood Singer & Fashion Show", img: legacyImage("concert-CknUyxJG.webp"), text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
-  { tag: "Pro Night", day: "Day 3", date: "Revealing soon", title: "The Final Stretch", act: "Bollywood Singer + DJ", img: legacyImage("dance-CTM6YDH_.webp"), text: "One last Bollywood singer performance and a DJ-led close, before Cerebrexia becomes next year's memory." },
+  { tag: "Opening Night", day: "Pronite 1", date: "Date revealing soon", title: "The Gates Open", act: "Bollywood singer + DJ", img: legacyImage("bands-BHGXiM__.webp"), text: "The fest begins the way every good story should — loud. A Bollywood singer takes the stage, and a DJ keeps the crowd going." },
+  { tag: "Star Night", day: "Pronite 2", date: "Date revealing soon", title: "The Marquee Evening", act: "Bollywood singer + Fashion show", img: legacyImage("concert-CknUyxJG.webp"), text: "The biggest evening of the fest, split into two signature acts: live Bollywood music first, followed by the grand Fashion Show." },
+  { tag: "Pro Night", day: "Pronite 3", date: "Date revealing soon", title: "The Final Stretch", act: "Bollywood singer + DJ", img: legacyImage("dance-CTM6YDH_.webp"), text: "One last Bollywood singer performance and a DJ-led close, before the grand finale." },
+  { tag: "Grand Finale Night", day: "Pronite 4", date: "Date revealing soon", title: "The Last Signal", act: "Bollywood singer + DJ", img: legacyImage("g01-Puze_vxi.webp"), text: "The closing night of the month-long fest — one final headline set before Cerebrexia '27 becomes next year's memory." },
 ];
 
 export const accommodation = {
-  boys: ["24×7 security and CCTV-monitored hostel premises", "Purified drinking water", "Attached/nearby washrooms with regular housekeeping", "Common area for relaxation & interaction", "High-speed Wi-Fi access", "Medical support available on campus", "Healthy and hygienic meals at the designated mess/dining area. Meal timings shared upon arrival."],
-  girls: ["Safe, clean, and furnished rooms", "24×7 female security personnel & CCTV surveillance", "Purified drinking water", "Well-maintained washrooms with daily housekeeping", "High-speed Wi-Fi access", "On-campus medical support available round the clock", "Vegetarian and non-vegetarian meals in the designated mess area. Meal schedule provided during registration."],
-  rules: ["A BR is mandatory for accommodation; no accommodation will be provided without availing Basic Registration.", "All residents must carry their college ID card or Aadhaar card at all times.", "Maintain hostel decorum and cleanliness.", "No late-night entry/exit without prior permission.", "Participants are responsible for their personal belongings."],
+  boys: ["24×7 security and CCTV-monitored hostel premises", "Purified drinking water", "Well-maintained washrooms with daily housekeeping", "Common area for relaxation & interaction", "High-speed Wi-Fi access", "On-campus medical support available round the clock", "Vegetarian and non-vegetarian meals in the designated mess area. Meal schedule shared during registration."],
+  girls: ["Safe, clean, and furnished rooms", "24×7 female security personnel & CCTV surveillance", "Purified drinking water", "Well-maintained washrooms with daily housekeeping", "High-speed Wi-Fi access", "On-campus medical support available round the clock", "Vegetarian and non-vegetarian meals in the designated mess area. Meal schedule shared during registration."],
+  rules: ["A Basic Registration (BR) pass is mandatory for accommodation; no accommodation will be provided without availing Basic Registration.", "All residents must carry their college ID card or Aadhaar card at all times.", "Maintain hostel decorum and cleanliness.", "No late-night entry/exit without prior permission.", "Participants are responsible for their personal belongings."],
   contacts: [
-    { name: "Ankit Kumar", phone: "8405060345" },
-    { name: "Mritunjay", phone: "7903660938" },
-    { name: "Swati Singh", phone: "6200337540" },
+    { name: "Ankit Kumar", role: "Accommodation coordinator", phone: "8405060345" },
+    { name: "Mritunjay", role: "Accommodation coordinator", phone: "7903660938" },
+    { name: "Swati Singh", role: "Accommodation coordinator (girls)", phone: "6200337540" },
   ],
 };
 

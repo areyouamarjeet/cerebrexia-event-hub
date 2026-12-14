@@ -55,9 +55,9 @@ export function Dashboard() {
 
 export function BasicRegistration() {
   return <section className="mx-auto max-w-6xl px-5 py-16">
-    <PageHeading title="BASIC REGISTRATION" /><p className="mt-4 text-muted-foreground">Your three-night Cerebrexia pass.</p>
+    <PageHeading title="BASIC REGISTRATION" /><p className="mt-4 text-muted-foreground">Your four-pronite Cerebrexia '27 pass.</p>
     <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div><h2 className="font-display text-2xl font-bold">THREE NIGHTS. ONE PASS.</h2><div className="mt-6 space-y-5">{pronites.map(n => <div key={n.tag} className="flex items-center gap-4 border-b border-border pb-5"><img src={n.img} alt={n.act} className="h-20 w-24 rounded-lg object-cover" /><div><p className="text-xs text-primary">{n.date}</p><h3 className="mt-1 font-semibold">{n.tag}</h3><p className="mt-1 text-sm text-muted-foreground">{n.act}</p></div></div>)}</div><p className="mt-6 text-sm text-muted-foreground">Competitions and accommodation are separate. Pronite entry requires a paid, active pass and a valid identity card.</p></div>
+      <div><h2 className="font-display text-2xl font-bold">FOUR NIGHTS. ONE PASS.</h2><div className="mt-6 space-y-5">{pronites.map(n => <div key={n.tag} className="flex items-center gap-4 border-b border-border pb-5"><img src={n.img} alt={n.act} className="h-20 w-24 rounded-lg object-cover" /><div><p className="text-xs text-primary">{n.date}</p><h3 className="mt-1 font-semibold">{n.tag}</h3><p className="mt-1 text-sm text-muted-foreground">{n.act}</p></div></div>)}</div><p className="mt-6 text-sm text-muted-foreground">Competitions and accommodation are separate. Pronite entry requires a paid, active pass and a valid identity card.</p></div>
       <BasicRegistrationCheckout />
     </div>
     <BRPasses />

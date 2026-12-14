@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout } from "../components/site/Home";
@@ -10,10 +11,10 @@ export const Route = createFileRoute("/sponsors")({
   loader: ({ context }) => context.queryClient.ensureQueryData(sponsorsQuery),
   head: () => ({
     meta: [
-      { title: "Sponsors | Cerebrexia'27" },
-      { name: "description", content: "The sponsors and partners powering Cerebrexia'27 at IGIMS Patna." },
-      { property: "og:title", content: "Sponsors | Cerebrexia'27" },
-      { property: "og:description", content: "The sponsors and partners powering Cerebrexia'27 at IGIMS Patna." },
+      { title: "Sponsors | Cerebrexia '27" },
+      { name: "description", content: "The sponsors and partners powering Cerebrexia '27 at IGIMS Patna." },
+      { property: "og:title", content: "Sponsors | Cerebrexia '27" },
+      { property: "og:description", content: "The sponsors and partners powering Cerebrexia '27 at IGIMS Patna." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -40,7 +41,7 @@ function SponsorsPage() {
             })}
           </div>
         ) : (
-          <p className="cyber-panel mt-12 p-10 text-center font-display text-2xl text-accent">Sponsors revealing soon</p>
+          <div className="cyber-panel mt-12 p-10 text-center"><p className="font-display text-2xl text-accent">Sponsors revealing soon</p><p className="mt-3 text-muted-foreground">Interested in partnering? <Link to="/contact" className="font-semibold text-primary">Contact us</Link></p></div>
         )}
       </section>
     </SiteLayout>
