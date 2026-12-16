@@ -9,11 +9,12 @@ const dir = path.resolve(__dirname, "../../drizzle/migrations");
 const migration = readdirSync(dir).filter(f => f.includes("neurons") && f.endsWith(".sql")).sort().map(f => readFileSync(path.join(dir, f), "utf8")).join("\n");
 const existing = `
   CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
-  CREATE SCHEMA auth;
+  CREATE SCHEMA auth; CREATE TABLE auth.users (id uuid PRIMARY KEY);
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   GRANT USAGE ON SCHEMA auth, public TO anon, authenticated, service_role;
   CREATE TABLE public.profiles (id uuid PRIMARY KEY, full_name text, email text, college text);
   CREATE TABLE public.registration_credentials (user_id uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE, user_code text);
+  CREATE TABLE public.registration_promo_codes (code text PRIMARY KEY, percent_off integer NOT NULL, active boolean NOT NULL DEFAULT true, discount_type text NOT NULL DEFAULT 'percentage', amount_off numeric NOT NULL DEFAULT 0);
   CREATE TABLE public.basic_registration_orders (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), buyer_id uuid NOT NULL, status text NOT NULL DEFAULT 'pending', paid_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT basic_registration_orders_status_check CHECK (status IN ('pending','paid')));
   CREATE TABLE public.festival_bookings (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), buyer_id uuid NOT NULL, kind text NOT NULL, item_slug text NOT NULL, status text NOT NULL DEFAULT 'pending',

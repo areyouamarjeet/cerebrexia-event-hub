@@ -44,7 +44,7 @@ export function RewardsPage() {
 
     <h2 className="mt-16 font-display text-2xl font-bold">Rules</h2>
     <ul className="mt-5 list-disc space-y-2 pl-5 text-muted-foreground">
-      <li>Each action earns Neurons once — one attendance scan per event, one visit per sponsor stall, one feedback per event.</li>
+      <li>Each action earns Neurons once — one attendance scan per event, one visit per sponsor stall.</li>
       <li>Referral Neurons are added only when your friend's Basic Registration payment is confirmed.</li>
       <li>Social posts must use #Cerebrexia27 and tag @igimsfest; one approved post per day.</li>
       <li>Refunded or cancelled payments remove the Neurons they earned.</li>

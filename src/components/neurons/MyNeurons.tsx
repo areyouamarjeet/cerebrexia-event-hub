@@ -1,22 +1,14 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Brain, Copy, Send, Share2 } from "lucide-react";
+import { ArrowRight, Brain, Copy, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { submitFeedback } from "@/lib/neurons.functions";
 import { creatorTier, REASON_LABELS, tierProgress } from "@/lib/neurons";
 import { CodeQR, RewardsCatalogue, TierBadge, useMyNeurons } from "./shared";
 
-const field = "mt-2 w-full min-w-0 rounded-sm border border-border bg-background px-3 py-2 text-sm outline-hidden focus:border-primary";
 export function MyNeurons() {
   const neurons = useMyNeurons();
-  const client = useQueryClient();
-  const sendFeedback = useServerFn(submitFeedback);
   const [copied, setCopied] = useState(false);
   const [openQr, setOpenQr] = useState("");
-  const [slug, setSlug] = useState(""); const [rating, setRating] = useState(5); const [comment, setComment] = useState("");
-  const [busy, setBusy] = useState(false); const [feedbackNote, setFeedbackNote] = useState<{ ok: boolean; text: string } | null>(null);
   if (neurons.isPending) return <section className="cyber-panel mt-8 p-6"><p role="status" className="text-sm text-muted-foreground">Loading your Neurons…</p></section>;
   if (neurons.isError) return <section className="cyber-panel mt-8 p-6"><p role="alert">Your Neurons could not load.</p><Button variant="outline" className="mt-3" onClick={() => void neurons.refetch()}>Try again</Button></section>;
   const d = neurons.data;
@@ -25,17 +17,6 @@ export function MyNeurons() {
   const creator = creatorTier(d.creatorPoints, approvedCreator, d.creatorOfYear);
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/register?ref=${d.referralCode}`;
   const shareText = `Join me at Cerebrexia '27, IGIMS Patna! Register with my link: ${link}`;
-  const selected = slug || d.feedbackEvents[0]?.slug || "";
-  async function feedback() {
-    if (!selected) return;
-    setBusy(true); setFeedbackNote(null);
-    try {
-      const result = await sendFeedback({ data: { slug: selected, rating, comment } });
-      setFeedbackNote(result.ok ? { ok: true, text: "Thank you! +10 Neurons added." } : { ok: false, text: result.error });
-      if (result.ok) { setComment(""); setSlug(""); await client.invalidateQueries({ queryKey: ["festival-account", "neurons"] }); }
-    } catch { setFeedbackNote({ ok: false, text: "Feedback could not be saved. Try again." }); }
-    finally { setBusy(false); }
-  }
   return <section aria-labelledby="my-neurons" className="cyber-panel mt-8 p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 id="my-neurons" className="flex items-center gap-3 font-display text-xl font-bold"><Brain aria-hidden className="text-primary" />MY NEURONS</h2>
@@ -66,18 +47,6 @@ export function MyNeurons() {
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Referral code · <span className="font-mono">{d.referralCode}</span></p>
     </div>
-
-    {d.feedbackEvents.length > 0 && <form className="mt-8 border-t border-border pt-6" onSubmit={e => { e.preventDefault(); void feedback(); }}>
-      <h3 className="font-semibold">Event feedback · +10 Neurons</h3>
-      <div className="mt-3 grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div><label htmlFor="feedback-event" className="text-sm text-muted-foreground">Event</label><select id="feedback-event" className={field} value={selected} onChange={e => setSlug(e.target.value)}>{d.feedbackEvents.map(e => <option key={e.slug} value={e.slug}>{e.title || e.slug.replaceAll("-", " ")}</option>)}</select></div>
-        <div><label htmlFor="feedback-rating" className="text-sm text-muted-foreground">Rating</label><select id="feedback-rating" className={field} value={rating} onChange={e => setRating(Number(e.target.value))}>{[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} / 5</option>)}</select></div>
-      </div>
-      <label htmlFor="feedback-comment" className="mt-4 block text-sm text-muted-foreground">What should we know? (optional)</label>
-      <textarea id="feedback-comment" rows={3} maxLength={1000} className={field} value={comment} onChange={e => setComment(e.target.value)} />
-      <Button type="submit" className="mt-3" disabled={busy}><Send />{busy ? "Sending…" : "Send feedback"}</Button>
-      <div aria-live="polite">{feedbackNote && <p role={feedbackNote.ok ? "status" : "alert"} className={`mt-3 text-sm ${feedbackNote.ok ? "text-primary" : "text-destructive"}`}>{feedbackNote.text}</p>}</div>
-    </form>}
 
     <div className="mt-8 border-t border-border pt-6">
       <h3 className="font-semibold">Redeem Neurons</h3>
