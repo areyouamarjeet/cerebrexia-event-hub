@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AccountProvider } from "@/components/account/AccountContext";
+import { ReferralCapture } from "@/components/neurons/shared";
 import { FestivalConfigProvider, festivalConfigQuery } from "@/components/site/FestivalConfigContext";
 
 function NotFoundComponent() {
@@ -132,7 +133,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <FestivalConfigProvider><AccountProvider><Outlet /></AccountProvider></FestivalConfigProvider>
+      <FestivalConfigProvider><AccountProvider><ReferralCapture /><Outlet /></AccountProvider></FestivalConfigProvider>
     </QueryClientProvider>
   );
 }

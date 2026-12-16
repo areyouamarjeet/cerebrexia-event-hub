@@ -6,6 +6,7 @@ import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getBRPassTokens } from "@/lib/br-qr.functions";
 import { useAccountDetails } from "./AccountContext";
+import { MyTierBadge } from "@/components/neurons/shared";
 
 function PassQR({ token, code }: { token: string; code: string }) {
   const [png, setPng] = useState("");
@@ -25,7 +26,7 @@ export function BRPasses() {
   const ids = passes.filter(p => p.status === "active").map(p => p.id).sort();
   const tokens = useQuery({ queryKey: ["br-qr", account.user?.id, ids], enabled: Boolean(account.user && ids.length), queryFn: () => fetchTokens({ data: { passIds: ids } }), retry: false });
   if (!account.user || !passes.length) return null;
-  return <section className="mt-8 border-y border-border py-8"><h2 className="font-display text-xl font-bold">YOUR BR PASSES</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{passes.map(pass => {
+  return <section className="mt-8 border-y border-border py-8"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl font-bold">YOUR BR PASSES</h2><MyTierBadge /></div><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{passes.map(pass => {
     const token = tokens.data?.find(t => t.passId === pass.id)?.token;
     return <article key={pass.id} className="rounded-sm border border-border bg-card p-5"><p className="text-sm font-semibold">{pass.status.toUpperCase()}</p>{token ? <PassQR token={token} code={pass.br_code} /> : <><p className="mt-3 break-all font-mono text-sm">{pass.br_code}</p>{pass.status === "active" && <p className="mt-3 text-sm text-muted-foreground">{tokens.isError ? "QR passes could not load." : tokens.isPending ? "Loading QR…" : "Pass is not paid and active."}</p>}</>}</article>;
   })}</div>{tokens.isError && <Button variant="outline" className="mt-4" onClick={() => void tokens.refetch()}>Retry QR passes</Button>}</section>;

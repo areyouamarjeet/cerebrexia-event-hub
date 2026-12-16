@@ -236,6 +236,224 @@ export type Database = {
         }
         Relationships: []
       }
+      neuron_event_feedback: {
+        Row: {
+          comment: string
+          created_at: string
+          event_slug: string
+          rating: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string
+          created_at?: string
+          event_slug: string
+          rating: number
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          event_slug?: string
+          rating?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_event_feedback_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_ledger: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          note: string | null
+          points: number
+          reason: string
+          source_ref: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          note?: string | null
+          points: number
+          reason: string
+          source_ref: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          note?: string | null
+          points?: number
+          reason?: string
+          source_ref?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_ledger_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_redemptions: {
+        Row: {
+          code: string
+          cost: number
+          created_at: string
+          id: string
+          reward_id: string
+          reward_name: string
+          status: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          cost: number
+          created_at?: string
+          id?: string
+          reward_id: string
+          reward_name: string
+          status?: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code?: string
+          cost?: number
+          created_at?: string
+          id?: string
+          reward_id?: string
+          reward_name?: string
+          status?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_redemptions_reward_id_fkey"
+            columns: ["reward_id"]
+            isOneToOne: false
+            referencedRelation: "neuron_rewards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "neuron_redemptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_rewards: {
+        Row: {
+          active: boolean
+          category: string
+          cost: number
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          name: string
+          sort_order: number
+          stock: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          category?: string
+          cost: number
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          sort_order?: number
+          stock?: number
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          cost?: number
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          sort_order?: number
+          stock?: number
+        }
+        Relationships: []
+      }
+      neuron_submissions: {
+        Row: {
+          content_type: string
+          created_at: string
+          featured: boolean
+          id: string
+          kind: string
+          referral_link: string | null
+          reviewed_at: string | null
+          status: string
+          url: string
+          user_id: string
+          view_bracket: number
+        }
+        ComputedFields: never
+        Insert: {
+          content_type: string
+          created_at?: string
+          featured?: boolean
+          id?: string
+          kind: string
+          referral_link?: string | null
+          reviewed_at?: string | null
+          status?: string
+          url: string
+          user_id: string
+          view_bracket?: number
+        }
+        Update: {
+          content_type?: string
+          created_at?: string
+          featured?: boolean
+          id?: string
+          kind?: string
+          referral_link?: string | null
+          reviewed_at?: string | null
+          status?: string
+          url?: string
+          user_id?: string
+          view_bracket?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_submissions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           college: string | null
@@ -275,9 +493,12 @@ export type Database = {
           br_code: string | null
           br_requested_at: string | null
           created_at: string
+          creator_of_year: boolean
           paid_at: string | null
           payment_status: string
           razorpay_payment_id: string | null
+          referral_code: string
+          referred_by: string | null
           user_code: string
           user_id: string
         }
@@ -286,9 +507,12 @@ export type Database = {
           br_code?: string | null
           br_requested_at?: string | null
           created_at?: string
+          creator_of_year?: boolean
           paid_at?: string | null
           payment_status?: string
           razorpay_payment_id?: string | null
+          referral_code?: string
+          referred_by?: string | null
           user_code?: string
           user_id: string
         }
@@ -296,13 +520,23 @@ export type Database = {
           br_code?: string | null
           br_requested_at?: string | null
           created_at?: string
+          creator_of_year?: boolean
           paid_at?: string | null
           payment_status?: string
           razorpay_payment_id?: string | null
+          referral_code?: string
+          referred_by?: string | null
           user_code?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "registration_credentials_referred_by_fkey"
+            columns: ["referred_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "registration_credentials_user_id_fkey"
             columns: ["user_id"]
@@ -376,7 +610,25 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      neuron_balances: {
+        Row: {
+          balance: number | null
+          creator_points: number | null
+          earned: number | null
+          tier: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "neuron_ledger_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       attach_basic_registration_razorpay_order: {
@@ -407,6 +659,21 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      award_neurons: {
+        Args: {
+          p_created_by?: string
+          p_note?: string
+          p_points: number
+          p_reason: string
+          p_source_ref: string
+          p_user: string
+        }
+        Returns: boolean
+      }
+      claim_neuron_referral: {
+        Args: { p_code: string; p_user: string }
+        Returns: string
       }
       consume_admin_attempt: { Args: { p_key: string }; Returns: boolean }
       create_basic_registration_order: {
@@ -442,6 +709,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      gen_referral_code: { Args: Record<PropertyKey, never>; Returns: string }
       issue_registration_br_codes: {
         Args: { p_count: number }
         Returns: string[]
@@ -450,15 +718,70 @@ export type Database = {
         Args: { p_order_id: string; p_payment_id?: string }
         Returns: boolean
       }
+      neuron_college_leaderboard: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          college: string
+          members: number
+          place: number
+          points: number
+        }[]
+      }
+      neuron_creator_tier: {
+        Args: { p_approved: number; p_of_year: boolean; p_points: number }
+        Returns: string
+      }
+      neuron_creators_wall: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          college: string
+          content_type: string
+          created_at: string
+          creator_tier: string
+          featured: boolean
+          id: string
+          name: string
+          url: string
+        }[]
+      }
+      neuron_fraud_watch: {
+        Args: { p_threshold?: number }
+        Returns: {
+          entries: number
+          latest: string
+          name: string
+          points: number
+          user_code: string
+          user_id: string
+        }[]
+      }
+      neuron_leaderboard: {
+        Args: { p_track?: string }
+        Returns: {
+          college: string
+          name: string
+          place: number
+          points: number
+          tier: string
+        }[]
+      }
+      neuron_tier: { Args: { p_total: number }; Returns: string }
+      redeem_neuron_reward: {
+        Args: { p_reward: string; p_user: string }
+        Returns: Json
+      }
       request_basic_registration: {
         Args: Record<PropertyKey, never>
         Returns: {
           br_code: string | null
           br_requested_at: string | null
           created_at: string
+          creator_of_year: boolean
           paid_at: string | null
           payment_status: string
           razorpay_payment_id: string | null
+          referral_code: string
+          referred_by: string | null
           user_code: string
           user_id: string
         }
@@ -469,6 +792,20 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      review_neuron_submission: {
+        Args: {
+          p_admin: string
+          p_approve: boolean
+          p_featured: boolean
+          p_id: string
+        }
+        Returns: string
+      }
+      set_neuron_view_bonus: {
+        Args: { p_admin: string; p_bracket: number; p_id: string }
+        Returns: string
+      }
+      use_neuron_redemption: { Args: { p_code: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

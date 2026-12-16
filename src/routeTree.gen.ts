@@ -15,13 +15,16 @@ import { Route as AccommodationRouteImport } from './routes/accommodation'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BasicRegistrationRouteImport } from './routes/basic-registration'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CreatorsRouteImport } from './routes/creators'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as PronitesRouteImport } from './routes/pronites'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as SponsorsRouteImport } from './routes/sponsors'
 import { Route as AdminGateRouteImport } from './routes/admin_.gate'
 import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
@@ -56,6 +59,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreatorsRoute = CreatorsRouteImport.update({
+  id: '/creators',
+  path: '/creators',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -76,6 +84,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliciesRoute = PoliciesRouteImport.update({
   id: '/policies',
   path: '/policies',
@@ -89,6 +102,11 @@ const PronitesRoute = PronitesRouteImport.update({
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SponsorsRoute = SponsorsRouteImport.update({
@@ -115,13 +133,16 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/rewards': typeof RewardsRoute
   '/sponsors': typeof SponsorsRoute
   '/admin/gate': typeof AdminGateRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
@@ -133,13 +154,16 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/rewards': typeof RewardsRoute
   '/sponsors': typeof SponsorsRoute
   '/admin/gate': typeof AdminGateRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
@@ -152,13 +176,16 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/basic-registration': typeof BasicRegistrationRoute
   '/contact': typeof ContactRoute
+  '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/policies': typeof PoliciesRoute
   '/pronites': typeof PronitesRoute
   '/register': typeof RegisterRoute
+  '/rewards': typeof RewardsRoute
   '/sponsors': typeof SponsorsRoute
   '/admin_/gate': typeof AdminGateRoute
   '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
@@ -172,13 +199,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/basic-registration'
     | '/contact'
+    | '/creators'
     | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
+    | '/leaderboard'
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/rewards'
     | '/sponsors'
     | '/admin/gate'
     | '/api/public/razorpay-webhook'
@@ -190,13 +220,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/basic-registration'
     | '/contact'
+    | '/creators'
     | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
+    | '/leaderboard'
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/rewards'
     | '/sponsors'
     | '/admin/gate'
     | '/api/public/razorpay-webhook'
@@ -208,13 +241,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/basic-registration'
     | '/contact'
+    | '/creators'
     | '/dashboard'
     | '/events'
     | '/faq'
     | '/gallery'
+    | '/leaderboard'
     | '/policies'
     | '/pronites'
     | '/register'
+    | '/rewards'
     | '/sponsors'
     | '/admin_/gate'
     | '/api/public/razorpay-webhook'
@@ -227,13 +263,16 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   BasicRegistrationRoute: typeof BasicRegistrationRoute
   ContactRoute: typeof ContactRoute
+  CreatorsRoute: typeof CreatorsRoute
   DashboardRoute: typeof DashboardRoute
   EventsRoute: typeof EventsRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
+  LeaderboardRoute: typeof LeaderboardRoute
   PoliciesRoute: typeof PoliciesRoute
   PronitesRoute: typeof PronitesRoute
   RegisterRoute: typeof RegisterRoute
+  RewardsRoute: typeof RewardsRoute
   SponsorsRoute: typeof SponsorsRoute
   AdminGateRoute: typeof AdminGateRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
@@ -283,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/creators': {
+      id: '/creators'
+      path: '/creators'
+      fullPath: '/creators'
+      preLoaderRoute: typeof CreatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -311,6 +357,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/policies': {
       id: '/policies'
       path: '/policies'
@@ -330,6 +383,13 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sponsors': {
@@ -363,13 +423,16 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   BasicRegistrationRoute: BasicRegistrationRoute,
   ContactRoute: ContactRoute,
+  CreatorsRoute: CreatorsRoute,
   DashboardRoute: DashboardRoute,
   EventsRoute: EventsRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
+  LeaderboardRoute: LeaderboardRoute,
   PoliciesRoute: PoliciesRoute,
   PronitesRoute: PronitesRoute,
   RegisterRoute: RegisterRoute,
+  RewardsRoute: RewardsRoute,
   SponsorsRoute: SponsorsRoute,
   AdminGateRoute: AdminGateRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,

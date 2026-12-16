@@ -1,5 +1,6 @@
 import { VideoBackground } from "./VideoBackground";
 import { BrainGallery } from "./BrainGallery";
+import { NeuronsTeaser } from "@/components/neurons/NeuronPages";
 import { useFestivalConfig } from "./FestivalConfigContext";
 import { Link } from "@tanstack/react-router";
 import eventCrown from "@/assets/event-crown-frame.svg.asset.json";
@@ -26,6 +27,9 @@ const nav = [
   { to: "/gallery", label: "Gallery" },
 ] as const;
 const moreNav = [
+  { to: "/rewards", label: "Rewards" },
+  { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/creators", label: "Creators" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
@@ -430,7 +434,7 @@ export function SiteLayout({ children, loader = false }: { children: ReactNode; 
 export function Home() {
   return (
     <SiteLayout loader>
-      <Hero /><Lore /><Access showRegistration={false} /><Stats /><Gallery /><Sponsors /><Closing />
+      <Hero /><Lore /><Access showRegistration={false} /><Stats /><NeuronsTeaser /><Gallery /><Sponsors /><Closing />
     </SiteLayout>
   );
 }

@@ -11,6 +11,7 @@ import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { pronites } from "@/components/site/content";
 import { FestivalBookingList } from "./FestivalRegistration";
 import { BRPasses } from "./BRPasses";
+import { MyNeurons } from "@/components/neurons/MyNeurons";
 
 const formatFee = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
 
@@ -44,6 +45,7 @@ export function Dashboard() {
       </article>
     </div>
     {(editing || !complete) && <RegisterPanel startEditing />}
+    <MyNeurons />
     <BRPasses />
     <section className="mt-12 border-y border-border py-8">
       <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="flex items-center gap-3 font-display text-xl font-bold"><Trophy className="text-primary" />MY EVENTS</h2><Button asChild variant="outline"><Link to="/events">Explore events<ArrowRight /></Link></Button></div>
