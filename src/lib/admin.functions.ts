@@ -31,6 +31,6 @@ export const saveAdminConfig = createServerFn({ method: "POST" }).inputValidator
 export const saveAdminPromo = createServerFn({ method: "POST" }).inputValidator(promoSchema).handler(async ({ data }) => {
   const { requireAdmin } = await import("./admin.server"); await requireAdmin();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { error } = await supabaseAdmin.from("registration_promo_codes").upsert(data);
+  const { error } = await supabaseAdmin.from("registration_promo_codes").upsert({ code: data.code, discount_type: data.discount_type, percent_off: data.percent_off, amount_off: data.amount_off, active: data.active });
   if (error) throw new Error("Promo code could not be saved"); return { ok: true };
 });

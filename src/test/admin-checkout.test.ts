@@ -8,7 +8,7 @@ beforeEach(() => {
   m.insert.mockReturnValue({ select: () => ({ single: async () => ({ data: null, error: new Error("stop-after-price-persist") }) }) });
   m.from.mockImplementation((table: string) => {
     if (table === "profiles") return { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { full_name: "Participant", college: "IGIMS", location: "Patna", mobile: "9876543210" }, error: null }) }) }) };
-    if (table === "registration_promo_codes") return { select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.promo.active ? m.promo : null, error: null }) }) }) }) };
+    if (table === "registration_promo_codes") return { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { ...m.promo, ambassador_id: null }, error: null }) }) }) };
     return { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }), insert: m.insert };
   });
 });
