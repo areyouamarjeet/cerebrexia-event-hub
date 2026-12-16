@@ -3,7 +3,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 import { quoteRegistration } from "@/components/account/registration";
 import { readFestivalConfig } from "./festival-config.server";
-import { discountRupees, promoSchema } from "./festival-config";
+import { discountRupees, type ManagedPromo } from "./festival-config";
+import { recordCodeUse, resolvePromo } from "./promo.server";
 
 type Order = Database["public"]["Tables"]["basic_registration_orders"]["Row"];
 type CheckoutResult =
@@ -221,17 +222,13 @@ export async function startBasicRegistrationCheckout(input: {
   }
 
   let percentOff = 0;
-  let selectedPromo = null;
+  let selectedPromo: ManagedPromo | null = null;
+  let creatorCode = false;
   if (promoCode) {
-    const { data: promo, error: promoError } = await supabaseAdmin
-      .from("registration_promo_codes")
-      .select("code,percent_off,discount_type,amount_off,active")
-      .eq("code", promoCode)
-      .eq("active", true)
-      .maybeSingle();
-    if (promoError) throw promoError;
-    if (!promo) throw new Error("Invalid or inactive promo code");
-    selectedPromo = promoSchema.parse(promo);
+    const resolved = await resolvePromo(promoCode, input.userId, "br", input.orderId);
+    if (!resolved) throw new Error("Invalid or inactive promo code");
+    selectedPromo = resolved.promo;
+    creatorCode = resolved.ambassador;
     percentOff = selectedPromo.discount_type === "percentage" ? selectedPromo.percent_off : 0;
   }
 
@@ -290,6 +287,7 @@ export async function startBasicRegistrationCheckout(input: {
         br_code: brCode,
       })));
     if (passesError) throw passesError;
+    if (creatorCode && promoCode) await recordCodeUse(promoCode, input.userId, "br", order.id, Math.round(promoDiscount * 100));
 
     if (!credentials?.br_code) {
       const firstCode = codes[0];

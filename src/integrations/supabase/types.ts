@@ -33,6 +33,183 @@ export type Database = {
         }
         Relationships: []
       }
+      ambassador_applications: {
+        Row: {
+          admin_note: string | null
+          city: string
+          college: string
+          course_year: string
+          created_at: string
+          desired_code: string
+          email: string
+          full_name: string
+          id: string
+          id_proof_path: string
+          instagram_followers: number
+          instagram_handle: string
+          phone: string
+          pitch: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+          youtube_channel: string | null
+          youtube_subscribers: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          city: string
+          college: string
+          course_year: string
+          created_at?: string
+          desired_code: string
+          email: string
+          full_name: string
+          id?: string
+          id_proof_path: string
+          instagram_followers: number
+          instagram_handle: string
+          phone: string
+          pitch: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+          youtube_channel?: string | null
+          youtube_subscribers?: number | null
+        }
+        Update: {
+          admin_note?: string | null
+          city?: string
+          college?: string
+          course_year?: string
+          created_at?: string
+          desired_code?: string
+          email?: string
+          full_name?: string
+          id?: string
+          id_proof_path?: string
+          instagram_followers?: number
+          instagram_handle?: string
+          phone?: string
+          pitch?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+          youtube_channel?: string | null
+          youtube_subscribers?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ambassador_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ambassador_code_uses: {
+        Row: {
+          ambassador_id: string
+          buyer_id: string
+          code: string
+          created_at: string
+          discount_paise: number
+          id: string
+          item_type: string
+          order_ref: string
+          paid_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          ambassador_id: string
+          buyer_id: string
+          code: string
+          created_at?: string
+          discount_paise?: number
+          id?: string
+          item_type: string
+          order_ref: string
+          paid_at?: string | null
+          status?: string
+        }
+        Update: {
+          ambassador_id?: string
+          buyer_id?: string
+          code?: string
+          created_at?: string
+          discount_paise?: number
+          id?: string
+          item_type?: string
+          order_ref?: string
+          paid_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ambassador_code_uses_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ambassador_code_uses_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ambassador_code_uses_code_fkey"
+            columns: ["code"]
+            isOneToOne: false
+            referencedRelation: "registration_promo_codes"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      ambassadors: {
+        Row: {
+          approved_at: string
+          code: string
+          fulfilled_levels: string[]
+          top3: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          code: string
+          fulfilled_levels?: string[]
+          top3?: boolean
+          user_id: string
+        }
+        Update: {
+          approved_at?: string
+          code?: string
+          fulfilled_levels?: string[]
+          top3?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ambassadors_code_fkey"
+            columns: ["code"]
+            isOneToOne: true
+            referencedRelation: "registration_promo_codes"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "ambassadors_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       basic_registration_orders: {
         Row: {
           buyer_id: string
@@ -174,6 +351,8 @@ export type Database = {
           item_title: string
           kind: string
           paid_at: string | null
+          promo_code: string | null
+          promo_discount_paise: number
           razorpay_order_id: string | null
           status: string
           total_paise: number
@@ -189,6 +368,8 @@ export type Database = {
           item_title: string
           kind: string
           paid_at?: string | null
+          promo_code?: string | null
+          promo_discount_paise?: number
           razorpay_order_id?: string | null
           status?: string
           total_paise: number
@@ -203,6 +384,8 @@ export type Database = {
           item_title?: string
           kind?: string
           paid_at?: string | null
+          promo_code?: string | null
+          promo_discount_paise?: number
           razorpay_order_id?: string | null
           status?: string
           total_paise?: number
@@ -233,6 +416,116 @@ export type Database = {
           config?: NonNullable<Json>
           id?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      neuron_cashouts: {
+        Row: {
+          admin_note: string | null
+          created_at: string
+          id: string
+          method: string
+          payout_detail: string
+          points: number
+          reviewed_at: string | null
+          status: string
+          user_id: string
+          value_inr: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          created_at?: string
+          id?: string
+          method: string
+          payout_detail: string
+          points: number
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+          value_inr?: number | null
+        }
+        Update: {
+          admin_note?: string | null
+          created_at?: string
+          id?: string
+          method?: string
+          payout_detail?: string
+          points?: number
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+          value_inr?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_cashouts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_double_hours: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          label: string
+          starts_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at: string
+          id?: string
+          label?: string
+          starts_at: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          label?: string
+          starts_at?: string
+        }
+        Relationships: []
+      }
+      neuron_drops: {
+        Row: {
+          active: boolean
+          claims: number
+          code: string
+          created_at: string
+          ends_at: string
+          id: string
+          label: string
+          max_claims: number
+          starts_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          claims?: number
+          code?: string
+          created_at?: string
+          ends_at: string
+          id?: string
+          label: string
+          max_claims: number
+          starts_at: string
+        }
+        Update: {
+          active?: boolean
+          claims?: number
+          code?: string
+          created_at?: string
+          ends_at?: string
+          id?: string
+          label?: string
+          max_claims?: number
+          starts_at?: string
         }
         Relationships: []
       }
@@ -268,6 +561,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      neuron_hunt_codes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          id: string
+          label: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          id?: string
+          label: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          id?: string
+          label?: string
+        }
+        Relationships: []
       }
       neuron_ledger: {
         Row: {
@@ -310,6 +628,74 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      neuron_prediction_picks: {
+        Row: {
+          created_at: string
+          pick: string
+          prediction_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          pick: string
+          prediction_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          pick?: string
+          prediction_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_prediction_picks_prediction_id_fkey"
+            columns: ["prediction_id"]
+            isOneToOne: false
+            referencedRelation: "neuron_predictions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "neuron_prediction_picks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_predictions: {
+        Row: {
+          created_at: string
+          id: string
+          locks_at: string
+          options: string[]
+          status: string
+          title: string
+          winner: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          locks_at: string
+          options: string[]
+          status?: string
+          title: string
+          winner?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          locks_at?: string
+          options?: string[]
+          status?: string
+          title?: string
+          winner?: string | null
+        }
+        Relationships: []
       }
       neuron_redemptions: {
         Row: {
@@ -402,6 +788,137 @@ export type Database = {
           stock?: number
         }
         Relationships: []
+      }
+      neuron_settings: {
+        Row: {
+          ambassador_discount_cap_inr: number
+          ambassador_discount_percent: number
+          cards_enabled: boolean
+          cashout_min_neurons: number
+          creator_budget_inr: number
+          double_hours_enabled: boolean
+          drops_enabled: boolean
+          fest_end_date: string | null
+          fest_start_date: string | null
+          hunt_enabled: boolean
+          id: string
+          life_saver_enabled: boolean
+          neuron_value_inr: number
+          predict_enabled: boolean
+          squads_enabled: boolean
+          streak_enabled: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ambassador_discount_cap_inr?: number
+          ambassador_discount_percent?: number
+          cards_enabled?: boolean
+          cashout_min_neurons?: number
+          creator_budget_inr?: number
+          double_hours_enabled?: boolean
+          drops_enabled?: boolean
+          fest_end_date?: string | null
+          fest_start_date?: string | null
+          hunt_enabled?: boolean
+          id?: string
+          life_saver_enabled?: boolean
+          neuron_value_inr?: number
+          predict_enabled?: boolean
+          squads_enabled?: boolean
+          streak_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          ambassador_discount_cap_inr?: number
+          ambassador_discount_percent?: number
+          cards_enabled?: boolean
+          cashout_min_neurons?: number
+          creator_budget_inr?: number
+          double_hours_enabled?: boolean
+          drops_enabled?: boolean
+          fest_end_date?: string | null
+          fest_start_date?: string | null
+          hunt_enabled?: boolean
+          id?: string
+          life_saver_enabled?: boolean
+          neuron_value_inr?: number
+          predict_enabled?: boolean
+          squads_enabled?: boolean
+          streak_enabled?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      neuron_squad_members: {
+        Row: {
+          joined_at: string
+          squad_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          joined_at?: string
+          squad_id: string
+          user_id: string
+        }
+        Update: {
+          joined_at?: string
+          squad_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_squad_members_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "neuron_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "neuron_squad_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      neuron_squads: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          created_by: string
+          id: string
+          invite_code: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          invite_code?: string
+          name: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          invite_code?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "neuron_squads_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       neuron_submissions: {
         Row: {
@@ -549,30 +1066,47 @@ export type Database = {
       registration_promo_codes: {
         Row: {
           active: boolean
+          ambassador_id: string | null
           amount_off: number
           code: string
           created_at: string
+          custom_discount: boolean
           discount_type: string
+          max_off: number | null
           percent_off: number
         }
         ComputedFields: never
         Insert: {
           active?: boolean
+          ambassador_id?: string | null
           amount_off?: number
           code: string
           created_at?: string
+          custom_discount?: boolean
           discount_type?: string
+          max_off?: number | null
           percent_off: number
         }
         Update: {
           active?: boolean
+          ambassador_id?: string | null
           amount_off?: number
           code?: string
           created_at?: string
+          custom_discount?: boolean
           discount_type?: string
+          max_off?: number | null
           percent_off?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "registration_promo_codes_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sponsors: {
         Row: {
@@ -608,6 +1142,25 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       neuron_balances: {
@@ -631,6 +1184,10 @@ export type Database = {
       }
     }
     Functions: {
+      approve_ambassador: {
+        Args: { p_app: string; p_code: string; p_note: string }
+        Returns: string
+      }
       attach_basic_registration_razorpay_order: {
         Args: { p_order_id: string; p_razorpay_order_id: string }
         Returns: {
@@ -660,6 +1217,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      award_life_saver: { Args: { p_user: string }; Returns: string }
       award_neurons: {
         Args: {
           p_created_by?: string
@@ -674,6 +1232,10 @@ export type Database = {
       claim_neuron_referral: {
         Args: { p_code: string; p_user: string }
         Returns: string
+      }
+      claim_neuron_scan: {
+        Args: { p_code: string; p_user: string }
+        Returns: Json
       }
       consume_admin_attempt: { Args: { p_key: string }; Returns: boolean }
       create_basic_registration_order: {
@@ -709,10 +1271,25 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_neuron_squad: {
+        Args: { p_name: string; p_user: string }
+        Returns: string
+      }
       gen_referral_code: { Args: Record<PropertyKey, never>; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       issue_registration_br_codes: {
         Args: { p_count: number }
         Returns: string[]
+      }
+      join_neuron_squad: {
+        Args: { p_code: string; p_user: string }
+        Returns: string
       }
       mark_basic_registration_order_paid: {
         Args: { p_order_id: string; p_payment_id?: string }
@@ -727,6 +1304,7 @@ export type Database = {
           points: number
         }[]
       }
+      neuron_creator_budget: { Args: Record<PropertyKey, never>; Returns: Json }
       neuron_creator_tier: {
         Args: { p_approved: number; p_of_year: boolean; p_points: number }
         Returns: string
@@ -744,6 +1322,8 @@ export type Database = {
           url: string
         }[]
       }
+      neuron_daily_checkin: { Args: { p_user: string }; Returns: Json }
+      neuron_feature_on: { Args: { p: string }; Returns: boolean }
       neuron_fraud_watch: {
         Args: { p_threshold?: number }
         Returns: {
@@ -766,9 +1346,27 @@ export type Database = {
         }[]
       }
       neuron_tier: { Args: { p_total: number }; Returns: string }
+      pick_neuron_prediction: {
+        Args: { p_id: string; p_pick: string; p_user: string }
+        Returns: string
+      }
+      record_ambassador_code_use: {
+        Args: {
+          p_buyer: string
+          p_code: string
+          p_discount_paise: number
+          p_item_type: string
+          p_order_ref: string
+        }
+        Returns: string
+      }
       redeem_neuron_reward: {
         Args: { p_reward: string; p_user: string }
         Returns: Json
+      }
+      rename_ambassador_code: {
+        Args: { p_code: string; p_user: string }
+        Returns: string
       }
       request_basic_registration: {
         Args: Record<PropertyKey, never>
@@ -792,6 +1390,28 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      request_neuron_cashout: {
+        Args: {
+          p_detail: string
+          p_method: string
+          p_points: number
+          p_user: string
+        }
+        Returns: string
+      }
+      resolve_ambassador_code: {
+        Args: {
+          p_buyer: string
+          p_code: string
+          p_item_type: string
+          p_order_ref?: string
+        }
+        Returns: Json
+      }
+      review_neuron_cashout: {
+        Args: { p_approve: boolean; p_id: string; p_note: string }
+        Returns: string
+      }
       review_neuron_submission: {
         Args: {
           p_admin: string
@@ -805,10 +1425,15 @@ export type Database = {
         Args: { p_admin: string; p_bracket: number; p_id: string }
         Returns: string
       }
+      settle_neuron_prediction: {
+        Args: { p_id: string; p_winner: string }
+        Returns: number
+      }
+      settle_neuron_squad: { Args: { p_squad: string }; Returns: boolean }
       use_neuron_redemption: { Args: { p_code: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "ambassador"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -935,6 +1560,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["ambassador"],
+    },
   },
 } as const

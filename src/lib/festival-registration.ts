@@ -36,6 +36,7 @@ export const bookingInput = z.object({
   kind: z.enum(["event", "accommodation"]),
   slug: z.string().min(1).max(100).regex(/^[a-z0-9-]+$/),
   answers: z.record(z.string().max(100), z.union([z.string().trim().max(1000), z.array(z.string().max(200)).max(20)])),
+  promoCode: z.string().trim().max(40).optional(),
 });
 export type BookingInput = z.infer<typeof bookingInput>;
 

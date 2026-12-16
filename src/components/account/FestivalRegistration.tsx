@@ -9,7 +9,7 @@ import { useAccountDetails, useAccount } from "./AccountContext";
 import { RegisterPanel, detailsSchema } from "@/components/site/RegisterPanel";
 import { supabase } from "@/integrations/supabase/client";
 import { bookingFeePaise, bookingInput, hasPaidBR, eventIncludedWithBR, formsForEvent, validateAnswers, validIdBytes, ID_BUCKET, ID_TYPES, MAX_ID_BYTES, STAY_DATES, type Answers, type EventForm, type FormField } from "@/lib/festival-registration";
-import { startFestivalCheckout, confirmFestivalPayment } from "@/lib/festival-bookings.functions";
+import { startFestivalCheckout, confirmFestivalPayment, previewEventCode } from "@/lib/festival-bookings.functions";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import { useFestivalConfig } from "@/components/site/FestivalConfigContext";
 
@@ -42,14 +42,29 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
   const [uploading, setUploading] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const previewCode = useServerFn(previewEventCode);
+  const [codeInput, setCodeInput] = useState("");
+  const [applied, setApplied] = useState<{ code: string; discountPaise: number } | null>(null);
+  const [codeError, setCodeError] = useState<string | null>(null);
   useEffect(() => {
     if (kind === "event") setAnswers(initialAnswers(form, account.data?.profile));
-    setOrderId(null); setMessage(null); setError(null);
+    setOrderId(null); setMessage(null); setError(null); setApplied(null); setCodeError(null);
   }, [slug, kind, form, account.data?.profile]);
-  function change(key: string, value: string | string[]) { setAnswers(current => ({ ...current, [key]: value })); setOrderId(null); setMessage(null); }
+  function change(key: string, value: string | string[]) { setAnswers(current => ({ ...current, [key]: value })); setOrderId(null); setMessage(null); setApplied(null); }
   let total: number | null = null;
   const includedWithBR = kind === "event" && hasPaidBR(account.data?.orders ?? [], account.data?.credentials) && eventIncludedWithBR(slug, config);
   try { total = bookingFeePaise(kind, slug, answers, includedWithBR, config); } catch { /* Await required pricing selections. */ }
+  const payable = total === null ? null : total - (applied?.discountPaise ?? 0);
+  async function applyCode() {
+    if (!total || !codeInput.trim()) return;
+    setBusy(true); setCodeError(null);
+    try {
+      const result = await previewCode({ data: { code: codeInput, amountPaise: total } });
+      if (!result.valid) { setApplied(null); setCodeError(result.error); }
+      else { setApplied({ code: result.code, discountPaise: result.discountPaise }); setOrderId(null); }
+    } catch { setApplied(null); setCodeError("Code could not be checked. Try again."); }
+    finally { setBusy(false); }
+  }
   async function upload(field: FormField, file: File | undefined) {
     if (!file || !account.user) return;
     setUploading(field.entry_id); setError(null);
@@ -79,7 +94,7 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
     try {
       validateAnswers(kind, slug, answers, config);
       const id = orderId ?? crypto.randomUUID();
-      const data = bookingInput.parse({ orderId: id, kind, slug, answers });
+      const data = bookingInput.parse({ orderId: id, kind, slug, answers, ...(applied ? { promoCode: applied.code } : {}) });
       setBusy(true); setOrderId(id);
       const result = await start({ data });
       if (result.status === "error") throw new Error(result.error);
@@ -112,8 +127,9 @@ function RegistrationForm({ kind, slug, form }: { kind: "event" | "accommodation
       <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 accent-primary" checked={answers["rules"] === "accepted"} onChange={e => change("rules", e.target.checked ? "accepted" : "")} /><span>I accept the hostel rules and will carry my original college ID or Aadhaar at check-in.</span></label>
       {!hasBR && <p role="alert" className="text-sm text-accent">An active paid Basic Registration is required before booking accommodation.</p>}
     </>}
-    <div className="border-y border-border py-5"><div className="flex items-center justify-between gap-4"><h3 className="font-display text-sm font-bold text-accent">REGISTRATION FEE</h3><p className="font-display text-2xl font-bold text-primary">{total === null ? "—" : money(total)}</p></div><p className="mt-2 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0 text-primary" />{total === 0 ? "Free registration · No payment required" : "Pay securely with Razorpay · UPI, cards and netbanking"}</p></div>
-    <Button type="submit" className="w-full" disabled={busy || Boolean(uploading) || total === null || (kind === "accommodation" && !hasBR)}>{total === 0 ? <Check /> : <CreditCard />}{busy ? "Processing…" : total === 0 ? "Register free" : `Pay ${total === null ? "" : money(total)} & ${kind === "event" ? "register" : "book stay"}`}</Button>
+    {kind === "event" && total !== null && total > 0 && <div><label htmlFor={`creator-code-${slug}`} className="text-sm font-semibold">Have a creator code?</label><div className="mt-2 flex gap-2"><input id={`creator-code-${slug}`} className="min-w-0 flex-1 rounded-sm border border-border bg-background/70 px-3 py-2.5 font-mono text-sm uppercase outline-hidden focus:border-primary" value={codeInput} maxLength={40} autoComplete="off" placeholder="Enter code" onChange={e => { setCodeInput(e.target.value.toUpperCase()); setApplied(null); setCodeError(null); }} /><Button type="button" variant="outline" disabled={busy || !codeInput.trim()} onClick={() => void applyCode()}>Apply</Button></div>{applied && <p role="status" className="mt-2 text-xs text-primary">{applied.code} applied · you save {money(applied.discountPaise)}</p>}{codeError && <p role="alert" className="mt-2 text-xs text-destructive">{codeError}</p>}</div>}
+    <div className="border-y border-border py-5"><div className="flex items-center justify-between gap-4"><h3 className="font-display text-sm font-bold text-accent">REGISTRATION FEE</h3><p className="font-display text-2xl font-bold text-primary">{payable === null ? "—" : money(payable)}</p></div><p className="mt-2 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0 text-primary" />{total === 0 ? "Free registration · No payment required" : "Pay securely with Razorpay · UPI, cards and netbanking"}</p></div>
+    <Button type="submit" className="w-full" disabled={busy || Boolean(uploading) || total === null || (kind === "accommodation" && !hasBR)}>{total === 0 ? <Check /> : <CreditCard />}{busy ? "Processing…" : total === 0 ? "Register free" : `Pay ${payable === null ? "" : money(payable)} & ${kind === "event" ? "register" : "book stay"}`}</Button>
     {orderId && total !== 0 && <Button type="button" className="w-full" variant="outline" disabled={busy} onClick={() => void checkPayment(orderId)}>Check payment</Button>}
     {message && <p role="status" className="text-sm text-primary">{message}</p>}
     {error && <p role="alert" className="break-words text-sm text-destructive">{error}</p>}

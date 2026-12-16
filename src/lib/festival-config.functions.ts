@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { configSchema, defaultFestivalConfig, discountRupees, promoSchema } from "./festival-config";
+import { configSchema, defaultFestivalConfig, discountRupees } from "./festival-config";
 import { quoteRegistration } from "@/components/account/registration";
 
 export const getFestivalConfig = createServerFn({ method: "GET" }).handler(async () => {
@@ -18,11 +18,11 @@ export const previewBRQuote = createServerFn({ method: "POST" }).inputValidator(
   const config = await readFestivalConfig();
   const quote = quoteRegistration(data.quantity, config.brFee);
   const code = data.code.toUpperCase();
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const result = await supabaseAdmin.from("registration_promo_codes").select("code,discount_type,percent_off,amount_off,active").eq("code", code).eq("active", true).maybeSingle();
-  if (result.error) throw new Error("Promo code could not be checked");
-  if (!result.data) return { valid: false as const };
-  const promo = promoSchema.parse(result.data); const subtotal = quote.subtotal - quote.groupDiscount;
+  const { resolvePromo } = await import("./promo.server");
+  let resolved: Awaited<ReturnType<typeof resolvePromo>>;
+  try { resolved = await resolvePromo(code, null, "br"); } catch { return { valid: false as const }; }
+  if (!resolved) return { valid: false as const };
+  const promo = resolved.promo; const subtotal = quote.subtotal - quote.groupDiscount;
   const discount = discountRupees(subtotal, promo);
   return { valid: true as const, promo, discount, total: subtotal - discount };
 });

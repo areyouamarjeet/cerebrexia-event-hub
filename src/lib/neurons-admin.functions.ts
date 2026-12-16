@@ -117,7 +117,7 @@ export const getScanTargets = createServerFn({ method: "GET" }).handler(async ()
 type Scan = { result: "AWARDED" | "ALREADY AWARDED" | "REDEEMED" | "ALREADY USED" | "INVALID"; holder: string | null; detail: string | null; at: string | null };
 const redemption = z.object({ result: z.enum(["ok", "already_used", "invalid"]), reward: z.string().optional(), user_id: z.string().optional(), at: z.string().optional() });
 export const scanNeurons = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ mode: z.enum(["attendance", "stall", "redeem"]), target: z.string().max(100).optional(), token: z.string().max(200).optional(), code: z.string().trim().min(1).max(200).optional() }).refine(d => Boolean(d.token) !== Boolean(d.code), "Provide a QR or a code"))
+  .inputValidator(z.object({ mode: z.enum(["attendance", "stall", "redeem", "lifesaver"]), target: z.string().max(100).optional(), token: z.string().max(200).optional(), code: z.string().trim().min(1).max(200).optional() }).refine(d => Boolean(d.token) !== Boolean(d.code), "Provide a QR or a code"))
   .handler(async ({ data }): Promise<Scan> => {
     const db = await adminDb();
     const { resolveMember, memberName, eventTargets, stallTargets } = await import("./neurons.server");
@@ -129,9 +129,9 @@ export const scanNeurons = createServerFn({ method: "POST" })
       if (r.result === "invalid") return invalid("Redemption code not found.");
       return { result: r.result === "ok" ? "REDEEMED" : "ALREADY USED", holder: r.user_id ? await memberName(r.user_id) : null, detail: r.reward ?? null, at: r.at ?? null };
     }
-    const targets = data.mode === "attendance" ? (await eventTargets()).map(e => ({ id: e.slug, label: e.title })) : (await stallTargets()).map(s => ({ id: s.id, label: s.name }));
+    const targets = data.mode === "lifesaver" ? [] : data.mode === "attendance" ? (await eventTargets()).map(e => ({ id: e.slug, label: e.title })) : (await stallTargets()).map(s => ({ id: s.id, label: s.name }));
     const target = targets.find(t => t.id === data.target);
-    if (!target) return invalid(data.mode === "attendance" ? "Choose an event first." : "Choose a stall first.");
+    if (!target && data.mode !== "lifesaver") return invalid(data.mode === "attendance" ? "Choose an event first." : "Choose a stall first.");
     let member: { id: string; name: string } | null = null;
     if (data.token) {
       const secret = process.env['ADMIN_SESSION_SECRET'];
@@ -144,6 +144,12 @@ export const scanNeurons = createServerFn({ method: "POST" })
       if (pass) member = { id: pass.buyer_id, name: await memberName(pass.buyer_id) };
     } else member = await resolveMember(data.code ?? "");
     if (!member) return invalid("No member found for that pass or code.");
+    if (data.mode === "lifesaver" || !target) {
+      const { data: result, error } = await db.rpc("award_life_saver", { p_user: member.id });
+      if (error) throw new Error("Life Saver bonus could not be saved");
+      if (result === "off") return invalid("The Life Saver bonus is switched off.");
+      return { result: result === "ok" ? "AWARDED" : "ALREADY AWARDED", holder: member.name, detail: result === "ok" ? "+150 Neurons · Life Saver badge" : "Life Saver badge", at: result === "ok" ? new Date().toISOString() : null };
+    }
     const award = data.mode === "attendance" ? { points: 30, reason: "event_attendance" } : { points: 15, reason: "stall_visit" };
     const { data: added, error } = await db.rpc("award_neurons", { p_user: member.id, p_points: award.points, p_reason: award.reason, p_source_ref: target.id, p_created_by: ADMIN });
     if (error) throw new Error("Neurons could not be saved");

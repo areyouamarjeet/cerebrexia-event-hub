@@ -25,11 +25,13 @@ export function configuredBRIncluded(slug: string, config: FestivalConfig) {
   const event = config.events.find(e => e.variants.some(v => v.slug === slug));
   return Boolean(event && event.cat !== "Sports" && !["suture-workshop", "trauma-code-bls-acls-workshop"].includes(slug));
 }
-export const promoSchema = z.object({ code: z.string().trim().toUpperCase().min(1).max(40).regex(/^[A-Z0-9_-]+$/), discount_type: z.enum(["percentage", "amount"]), percent_off: z.number().min(0).max(100), amount_off: fee, active: z.boolean() }).refine(v => v.discount_type === "percentage" ? v.percent_off > 0 : v.amount_off > 0, { message: "Use a percentage up to 100, or a positive rupee discount" });
+export const promoSchema = z.object({ code: z.string().trim().toUpperCase().min(1).max(40).regex(/^[A-Z0-9_-]+$/), discount_type: z.enum(["percentage", "amount"]), percent_off: z.number().min(0).max(100), amount_off: fee, active: z.boolean(), max_off: fee.nullable().optional() }).refine(v => v.discount_type === "percentage" ? v.percent_off > 0 : v.amount_off > 0, { message: "Use a percentage up to 100, or a positive rupee discount" });
 export type ManagedPromo = z.infer<typeof promoSchema>;
 export function discountRupees(subtotal: number, promo: ManagedPromo | null) {
   if (!promo || !promo.active) return 0;
-  const discount = promo.discount_type === "amount" ? promo.amount_off : subtotal * promo.percent_off / 100;
+  const raw = promo.discount_type === "amount" ? promo.amount_off : subtotal * promo.percent_off / 100;
+  // Creator codes carry a rupee cap on percentage discounts.
+  const discount = promo.discount_type === "percentage" && promo.max_off != null ? Math.min(raw, promo.max_off) : raw;
   // Razorpay needs a positive order; keep at least ₹1 payable for BR.
   return Math.min(Math.max(0, subtotal - 1), Math.round(discount * 100) / 100);
 }

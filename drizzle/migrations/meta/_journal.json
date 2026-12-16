@@ -92,6 +92,13 @@
       "when": 1797402267598,
       "tag": "0012_neurons_rewards_system",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797416709244,
+      "tag": "0013_neurons_ambassadors_engagement",
+      "breakpoints": true
     }
   ]
 }

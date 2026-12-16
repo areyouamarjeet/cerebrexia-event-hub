@@ -31,3 +31,8 @@
 - [x] Copy all 85 legacy images into project storage with original filenames; verify every image, all five affected pages, and clean build
 - [x] Add Heroku deployment files (Procfile, Node 22 pin, HEROKU.md guide)
 - [ ] Push the site to Heroku and verify it there (requires the user's Heroku account, credentials, and a codebase export)
+- [x] Neurons rewards: ledger, automatic awards, tiers, leaderboards, rewards catalogue, redemptions, creator submissions, admin tools, scanner modes
+- [ ] Neurons v2: remove event-feedback reward; 1 Neuron = ₹0.25 admin setting with rupee equivalents; new default catalogue prices
+- [ ] Ambassador programme: /ambassador application with private ID upload, admin approval, ambassador role, creator codes with admin-only discount, code awards and reversals, Creator Dashboard, levels and perks, cash-out, payout budget
+- [ ] Engagement features behind admin toggles (default off): Neural Hunt, Mystery Drops, Synapse Squads, Double Neuron Hours, daily streak, Predict & Win, Life Saver, collectible cards
+- [ ] Tests for the Neurons v2 rules; verify pages in the preview

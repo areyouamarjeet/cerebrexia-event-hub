@@ -3,6 +3,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { bookingInput, bookingFeePaise, hasPaidBR, validateAnswers, ID_BUCKET, MAX_ID_BYTES, validIdBytes, type BookingInput } from "./festival-registration";
 import { readFestivalConfig } from "./festival-config.server";
 import { razorpay, razorpayEnv } from "./razorpay.server";
+import { discountRupees } from "./festival-config";
+import { recordCodeUse, resolvePromo } from "./promo.server";
 
 const orderSchema = z.object({ id: z.string(), amount: z.number().int(), amount_paid: z.number().int(), currency: z.string(), status: z.string() });
 const paymentSchema = z.object({ id: z.string(), status: z.string(), amount: z.number().int(), currency: z.string() });
@@ -50,7 +52,17 @@ export async function startFestivalBooking(raw: BookingInput, userId: string) {
     if (credentials.error) throw credentials.error;
     paidBR = hasPaidBR(orders.data ?? [], credentials.data);
   }
-  const amount = bookingFeePaise(input.kind, input.slug, input.answers, paidBR, config);
+  const fee = bookingFeePaise(input.kind, input.slug, input.answers, paidBR, config);
+  let promoCode: string | null = null;
+  let promoDiscount = 0;
+  if (input.promoCode && input.kind === "event" && fee > 0) {
+    // Only creator codes apply to events; the discount always comes from stored admin settings.
+    const resolved = await resolvePromo(input.promoCode, userId, "event", input.orderId);
+    if (!resolved?.ambassador) throw new Error("That creator code is invalid or inactive.");
+    promoCode = resolved.promo.code;
+    promoDiscount = Math.round(discountRupees(fee / 100, resolved.promo) * 100);
+  }
+  const amount = fee - promoDiscount;
   const { data: profile, error: profileError } = await supabaseAdmin.from("profiles").select("full_name,college,location,mobile").eq("id", userId).single();
   if (profileError) throw profileError;
   if (!profile.full_name?.trim() || !profile.college?.trim() || !profile.location?.trim() || !profile.mobile) throw new Error("Complete your profile before payment");
@@ -70,12 +82,16 @@ export async function startFestivalBooking(raw: BookingInput, userId: string) {
   }
   const { data: existing, error: readError } = await supabaseAdmin.from("festival_bookings").select("*").eq("id", input.orderId).maybeSingle();
   if (readError) throw readError;
-  if (existing && (existing.buyer_id !== userId || existing.kind !== input.kind || existing.item_slug !== input.slug || existing.total_paise !== amount || JSON.stringify(existing.answers, Object.keys(input.answers).sort()) !== JSON.stringify(input.answers, Object.keys(input.answers).sort()))) throw new Error("Booking details changed; start a new checkout");
+  if (existing && (existing.buyer_id !== userId || existing.kind !== input.kind || existing.item_slug !== input.slug || existing.total_paise !== amount || (existing.promo_code ?? null) !== promoCode || JSON.stringify(existing.answers, Object.keys(input.answers).sort()) !== JSON.stringify(input.answers, Object.keys(input.answers).sort()))) throw new Error("Booking details changed; start a new checkout");
   let booking = existing;
   if (!booking) {
-    const { data, error } = await supabaseAdmin.from("festival_bookings").insert({ id: input.orderId, buyer_id: userId, kind: input.kind, item_slug: input.slug, item_title: input.kind === "accommodation" ? "Campus accommodation" : form?.title ?? input.slug, answers: input.answers, total_paise: amount }).select().single();
+    const { data, error } = await supabaseAdmin.from("festival_bookings").insert({ id: input.orderId, buyer_id: userId, kind: input.kind, item_slug: input.slug, item_title: input.kind === "accommodation" ? "Campus accommodation" : form?.title ?? input.slug, answers: input.answers, total_paise: amount, promo_code: promoCode, promo_discount_paise: promoDiscount }).select().single();
     if (error) throw error;
     booking = data;
+    if (promoCode) {
+      try { await recordCodeUse(promoCode, userId, "event", booking.id, promoDiscount); }
+      catch (caught) { await supabaseAdmin.from("festival_bookings").delete().eq("id", booking.id).eq("status", "pending"); throw caught; }
+    }
   }
   if (booking.status === "paid") return { status: "paid" as const, orderId: booking.id };
   if (booking.total_paise === 0) {

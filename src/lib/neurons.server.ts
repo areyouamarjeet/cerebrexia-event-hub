@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { readFestivalConfig } from "./festival-config.server";
+import type { NeuronSettings } from "./neurons";
 
 /** Finds a member by festival user ID (CRX-…), BR code (BR-…) or email. */
 export async function resolveMember(identifier: string): Promise<{ id: string; name: string } | null> {
@@ -34,4 +35,34 @@ export async function stallTargets() {
   const { data, error } = await supabaseAdmin.from("sponsors").select("id,name").eq("active", true).order("sort_order").order("created_at");
   if (error) throw new Error("Stalls could not load");
   return data ?? [];
+}
+
+export async function readNeuronSettings() {
+  const { data, error } = await supabaseAdmin.from("neuron_settings").select("*").eq("id", "site").single();
+  if (error) throw new Error("Neurons settings could not load");
+  return data;
+}
+/** The settings that are safe to show to everyone; the payout budget stays private. */
+export async function publicNeuronSettings(): Promise<NeuronSettings> {
+  const s = await readNeuronSettings();
+  let doubleNow = false;
+  if (s.double_hours_enabled) {
+    const now = new Date().toISOString();
+    const { data } = await supabaseAdmin.from("neuron_double_hours").select("id").lte("starts_at", now).gt("ends_at", now).limit(1);
+    doubleNow = Boolean(data?.length);
+  }
+  return {
+    valueInr: Number(s.neuron_value_inr), discountPercent: s.ambassador_discount_percent, discountCapInr: Number(s.ambassador_discount_cap_inr),
+    festStart: s.fest_start_date, festEnd: s.fest_end_date, cashoutMin: s.cashout_min_neurons, doubleNow,
+    features: { hunt: s.hunt_enabled, drops: s.drops_enabled, squads: s.squads_enabled, double_hours: s.double_hours_enabled, streak: s.streak_enabled, predict: s.predict_enabled, life_saver: s.life_saver_enabled, cards: s.cards_enabled },
+  };
+}
+export async function memberNames(ids: string[]) {
+  const names = new Map<string, string>();
+  const unique = [...new Set(ids)];
+  if (!unique.length) return names;
+  const { data, error } = await supabaseAdmin.from("profiles").select("id,full_name").in("id", unique);
+  if (error) throw new Error("Member names could not load");
+  for (const p of data ?? []) names.set(p.id, p.full_name?.trim() || "Name unavailable");
+  return names;
 }

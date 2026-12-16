@@ -18,7 +18,7 @@ export const getAdminData = createServerFn({ method: "GET" }).handler(async () =
   const { requireAdmin } = await import("./admin.server"); await requireAdmin();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { readFestivalConfig } = await import("./festival-config.server");
-  const [config, promos] = await Promise.all([readFestivalConfig(), supabaseAdmin.from("registration_promo_codes").select("code,discount_type,percent_off,amount_off,active").order("code")]);
+  const [config, promos] = await Promise.all([readFestivalConfig(), supabaseAdmin.from("registration_promo_codes").select("code,discount_type,percent_off,amount_off,active").is("ambassador_id", null).order("code")]);
   if (promos.error) throw new Error("Promo codes could not load");
   return { config, promos: (promos.data ?? []).map(p => promoSchema.parse(p)) };
 });
