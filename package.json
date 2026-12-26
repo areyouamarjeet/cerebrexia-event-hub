@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "heroku-postbuild": "NITRO_PRESET=node-server npm run build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

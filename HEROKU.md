@@ -25,17 +25,12 @@ heroku create your-app-name
 heroku buildpacks:set heroku/nodejs
 ```
 
-## 3. Tell the build to target a Node server
+## 3. Build for Heroku's Node server
 
-The build normally targets Cloudflare. Naming the Node preset switches it to a standalone Node
-server that the `Procfile` in this repository starts.
-
-```bash
-heroku config:set NITRO_PRESET=node-server
-```
-
-Inside Lovable's own build environment this variable is ignored on purpose, so the preview keeps
-building for Cloudflare.
+The build normally targets Cloudflare. The `heroku-postbuild` script in `package.json` sets the
+Node preset for Heroku builds, producing the standalone server started by this repository's
+`Procfile`. Lovable's own build environment does not run this Heroku-specific script, so previews
+keep building for Cloudflare.
 
 ## 4. Set the environment variables
 
