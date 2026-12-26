@@ -37,3 +37,4 @@
 - [ ] Ambassador programme (database, server rules and checkout codes done; screens not built): /ambassador application with private ID upload, admin approval, ambassador role, creator codes with admin-only discount, code awards and reversals, Creator Dashboard, levels and perks, cash-out, payout budget
 - [ ] Engagement features behind admin toggles (default off; database and server rules done, screens not built): Neural Hunt, Mystery Drops, Synapse Squads, Double Neuron Hours, daily streak, Predict & Win, Life Saver, collectible cards
 - [ ] Tests for the Neurons v2 rules; verify pages in the preview
+- [ ] Replace Lovable Cloud with the user's external Supabase project, preserving accounts, records, RLS, functions, private uploads and payment/QR behaviour (waiting for the Cloud project-data export, destination restore/admin access, and destination Google sign-in configuration; keep Cloud active until verified; do not publish)

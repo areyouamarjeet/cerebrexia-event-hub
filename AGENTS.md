@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Site structure
+- External backend migration is pending: preserve the current Lovable Cloud connection until the destination's schema, records, auth, private storage and server credentials are restored and verified together — changing only public connection values would break owner-scoped and privileged operations.
 - Homepage sections live in src/components/site/Home.tsx; copy and image URLs in src/components/site/content.ts — keeps text edits in one place.
 - Uploaded brand artwork and copied legacy photos use CDN asset pointers; legacy-images resolves catalogue filenames and saved public image addresses without altering stored settings — preserves the original images without relying on the previous website.
 - The opening logo transition waits for the new emblem image before animating and removes itself after completion — prevents a blank reveal on slow connections.
